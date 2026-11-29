@@ -29,7 +29,7 @@ export const releaseGate: Project = {
   ],
   reproduce: {
     commands: ["docker compose up --build", "pytest", "cd frontend && npm ci && npm test"],
-    note: "The app then runs on localhost. The files in data/ are byte-identical copies of the benchmark's result files.",
+    note: "The app then runs on localhost. The files in data/ are copies of the benchmark's result files, the same apart from line endings.",
   },
   sources: {
     ci: ciRun(repo, "46298078664"),

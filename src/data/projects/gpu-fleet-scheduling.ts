@@ -10,7 +10,7 @@ export const gpuFleetScheduling: Project = {
   commit,
   summary: {
     en: "Replaying Alibaba's GPU cluster trace: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main}, in a simulator first checked against queueing theory.",
-    de: "Replay des GPU-Cluster-Traces von Alibaba: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Laufzeit um {53 %|main}, in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe.",
+    de: "Replay des GPU-Cluster-Traces von Alibaba: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit um {53 %|main}, in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe.",
   },
   question:
     "On a fleet that mixes old and new GPUs, how much sooner do jobs finish when the scheduler knows which job runs best on which GPU type?",
@@ -51,7 +51,7 @@ export const gpuFleetScheduling: Project = {
       en: "Gain of the type-aware scheduler as the speed gaps are scaled",
       de: "Gewinn des typbewussten Schedulers, wenn die Geschwindigkeitsunterschiede skaliert werden",
     },
-    unit: { en: "% shorter mean completion time", de: "% kürzere mittlere Laufzeit" },
+    unit: { en: "% shorter mean completion time", de: "% kürzere mittlere Durchlaufzeit" },
     scale: "linear",
     data: [
       {

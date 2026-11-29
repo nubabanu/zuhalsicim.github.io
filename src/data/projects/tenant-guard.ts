@@ -20,7 +20,7 @@ export const tenantGuard: Project = {
     "{3 tenants|isolation} with {3 roles|isolation} each. Every tenant attacks every other tenant's records: list, get, change, delete, and a chat request with a spoofed tenant header. The buggy endpoints run raw SQL or an ORM query that opts out of the filter.",
     "Four configurations: filter plus row-level security (shipped), row-level security only, filter only, and neither. Neither is the harness check: there, {72 of 72|isolation} reads must get through, and they do.",
     "The application connects as a PostgreSQL role that is not a superuser and cannot bypass row-level security. Each transaction sets the tenant with SET LOCAL.",
-    "Bad tokens: expired, not yet valid, wrong issuer, wrong audience, wrong tenant claim, signed with an old key after rotation, and more. Sent to a real Keycloak in CI.",
+    "Bad tokens sent to a real Keycloak in CI: expired, wrong issuer, wrong audience, alg=none, a user without a tenant, a payload with the tenant switched, signed with an old key after rotation, and more.",
     "Overhead: the same endpoint with and without the guard, {3,000|overhead} requests each.",
   ],
   limits: [

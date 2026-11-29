@@ -31,8 +31,8 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     url: "https://github.com/PrunaAI/pruna/pull/805",
     state: "open",
     what: {
-      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log an error. I reported the bug in #800.",
-      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken einen Fehler ins Log. Den Bug habe ich in #800 gemeldet.",
+      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800.",
+      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet.",
     },
   },
   {

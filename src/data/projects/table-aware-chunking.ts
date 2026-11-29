@@ -20,7 +20,7 @@ export const tableAwareChunking: Project = {
     "Three chunkers at the same budgets: fixed token windows, a recursive splitter that prefers paragraph and line breaks, and a structure-aware chunker that keeps each table whole or splits it into groups of whole rows with the header repeated.",
     "Same embedding model for all (multilingual-e5-small), searched against all {2,789|manifest} pages. Evidence recall@5: the share of a question's annotated evidence found in the top five chunks.",
     "Comparisons are paired per question. The intervals are bootstrap intervals clustered by page, because questions on the same page are not independent.",
-    "The comparisons were planned before the run. One more variant, a context sentence before each table piece, is marked in the results as added after the run.",
+    "The comparisons were planned before the run. One more comparison, the variant with a context sentence before each table piece against the recursive splitter, is marked in the results as added after the run.",
   ],
   limits: [
     "One domain (financial reports), one small embedding model, English only.",

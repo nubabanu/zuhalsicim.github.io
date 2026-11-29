@@ -136,7 +136,7 @@ export const RESULTS: readonly Result[] = [
     id: "gpu-fleet",
     claim: {
       en: "Replaying the Alibaba PAI GPU trace ({6,742 GPUs|fleet}): a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} ({95 % CI 52 to 54 %|main}) against a type-blind one. The per-type speeds are assumed from published benchmarks; with every gap halved, the gain is {30.5 %|sensitivity}.",
-      de: "Replay des GPU-Traces von Alibaba PAI ({6.742 GPUs|fleet}): Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Laufzeit um {53 %|main} ({95-%-KI 52 bis 54 %|main}) gegenüber einem typblinden. Die Geschwindigkeiten je Typ sind aus veröffentlichten Benchmarks angenommen; halbiert man jeden Abstand, bleiben {30,5 %|sensitivity}.",
+      de: "Replay des GPU-Traces von Alibaba PAI ({6.742 GPUs|fleet}): Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit um {53 %|main} ({95-%-KI 52 bis 54 %|main}) gegenüber einem typblinden. Die Geschwindigkeiten je Typ sind aus veröffentlichten Benchmarks angenommen; halbiert man jeden Abstand, bleiben {30,5 %|sensitivity}.",
     },
     sources: PROJECTS["gpu-fleet-scheduling"].sources,
     proof: ["main", "sensitivity"],
