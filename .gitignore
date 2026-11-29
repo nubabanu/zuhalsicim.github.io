@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-ssr/
+public/hero-poster.png
+test-results/
+playwright-report/
+.lighthouseci/

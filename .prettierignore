@@ -1,0 +1,9 @@
+dist
+dist-ssr
+package-lock.json
+public/*.pdf
+public/*.png
+src/fonts
+playwright-report
+test-results
+.lighthouseci
