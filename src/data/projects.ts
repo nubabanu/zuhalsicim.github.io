@@ -1,0 +1,22 @@
+import { coolingSurrogate } from "./projects/cooling-surrogate.ts";
+import { differentiableOptics } from "./projects/differentiable-optics.ts";
+import { gpuFleetScheduling } from "./projects/gpu-fleet-scheduling.ts";
+import { mixedPrecisionStencils } from "./projects/mixed-precision-stencils.ts";
+import { releaseGate } from "./projects/release-gate.ts";
+import { sqlUnderCompression } from "./projects/sql-under-compression.ts";
+import { tableAwareChunking } from "./projects/table-aware-chunking.ts";
+import { tenantGuard } from "./projects/tenant-guard.ts";
+import { PROJECT_SLUGS, type Project, type ProjectSlug } from "./types.ts";
+
+export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
+  "sql-under-compression": sqlUnderCompression,
+  "release-gate": releaseGate,
+  "table-aware-chunking": tableAwareChunking,
+  "tenant-guard": tenantGuard,
+  "gpu-fleet-scheduling": gpuFleetScheduling,
+  "cooling-surrogate": coolingSurrogate,
+  "mixed-precision-stencils": mixedPrecisionStencils,
+  "differentiable-optics": differentiableOptics,
+};
+
+export const projectList: readonly Project[] = PROJECT_SLUGS.map((slug) => PROJECTS[slug]);

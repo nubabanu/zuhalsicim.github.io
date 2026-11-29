@@ -1,0 +1,88 @@
+import type { Localized } from "./types.ts";
+
+export interface PullRequest {
+  readonly repo: string;
+  readonly number: number;
+  readonly url: string;
+  readonly state: "merged" | "open";
+  /** ISO date, set for merged pull requests. */
+  readonly merged?: string;
+  readonly what: Localized<string>;
+}
+
+/** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
+export const PR_STATES_CHECKED = "2026-11-29";
+
+export const PULL_REQUESTS: readonly PullRequest[] = [
+  {
+    repo: "llama.cpp",
+    number: 33312,
+    url: "https://github.com/ggml-org/llama.cpp/pull/33312",
+    state: "merged",
+    merged: "2026-11-29",
+    what: {
+      en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
+      de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
+    },
+  },
+  {
+    repo: "pruna",
+    number: 805,
+    url: "https://github.com/PrunaAI/pruna/pull/805",
+    state: "open",
+    what: {
+      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log an error. I reported the bug in #800.",
+      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken einen Fehler ins Log. Den Bug habe ich in #800 gemeldet.",
+    },
+  },
+  {
+    repo: "solver-benchmark",
+    number: 691,
+    url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
+    state: "open",
+    what: {
+      en: "Keeps reference-benchmark rows of old-format CSVs out of the results; they broke the runtime variability check.",
+      de: "Hält Referenz-Benchmark-Zeilen aus CSVs im alten Format aus den Ergebnissen heraus; sie brachen den Check der Laufzeitschwankung.",
+    },
+  },
+  {
+    repo: "langfuse-python",
+    number: 2175,
+    url: "https://github.com/langfuse/langfuse-python/pull/2175",
+    state: "open",
+    what: {
+      en: "Stops a child's exception from being recorded on its parent span when the parent catches it.",
+      de: "Verhindert, dass die Exception eines Kind-Spans am Eltern-Span landet, wenn der Eltern-Span sie abfängt.",
+    },
+  },
+  {
+    repo: "parselmouth",
+    number: 105,
+    url: "https://github.com/prefix-dev/parselmouth/pull/105",
+    state: "open",
+    what: {
+      en: "Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.",
+      de: "Ordnet Pakete für free-threaded Python und für Python 3.15 unter Windows ihren PyPI-Namen zu; bisher hatten sie keine.",
+    },
+  },
+  {
+    repo: "restate sdk-python",
+    number: 327,
+    url: "https://github.com/restatedev/sdk-python/pull/327",
+    state: "open",
+    what: {
+      en: "Adds a dependency licence check in CI, for Rust and Python.",
+      de: "Fügt der CI eine Lizenzprüfung der Abhängigkeiten hinzu, für Rust und Python.",
+    },
+  },
+  {
+    repo: "kraftkit",
+    number: 2993,
+    url: "https://github.com/unikraft/kraftkit/pull/2993",
+    state: "open",
+    what: {
+      en: 'Formats float64 values as plain numbers, so unquoted numbers in a v0.7 Kraftfile reach Kconfig instead of "%!s(float64=128)".',
+      de: 'Formatiert float64-Werte als einfache Zahlen, damit Zahlen ohne Anführungszeichen in einem Kraftfile v0.7 als Zahl in Kconfig ankommen statt als "%!s(float64=128)".',
+    },
+  },
+];

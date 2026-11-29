@@ -1,0 +1,146 @@
+import { ciRun, pinned } from "./github.ts";
+import { PROJECTS } from "./projects.ts";
+import type { Claim, Localized, ProjectSlug, Sources } from "./types.ts";
+
+export interface Result {
+  readonly id: string;
+  readonly claim: Localized<Claim>;
+  readonly sources: Sources;
+  /** The source ids listed as proof next to the claim, in this order. */
+  readonly proof: readonly string[];
+  readonly project?: ProjectSlug;
+  /** Draw the project's chart under the claim. */
+  readonly chart?: true;
+}
+
+const sql = PROJECTS["sql-under-compression"].sources;
+
+const masking = "d6034a16041816bc9f11971b881350347b3135d9";
+const retrieval = "47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a";
+
+export const RESULTS: readonly Result[] = [
+  {
+    id: "llama-cpp",
+    claim: {
+      en: "My change to the GGUF converter of llama.cpp was reviewed and merged on {29 November 2026|pr}. The converter could dequantize per-channel FP8 weights without a word, which makes the output file larger; now it warns.",
+      de: "Meine Änderung am GGUF-Konverter von llama.cpp wurde geprüft und am {29. November 2026|pr} gemerged. Der Konverter konnte FP8-Gewichte mit Skalierung pro Kanal stillschweigend dequantisieren, wodurch die Ausgabedatei größer wird; jetzt warnt er.",
+    },
+    sources: {
+      pr: { label: "llama.cpp #33312", url: "https://github.com/ggml-org/llama.cpp/pull/33312" },
+    },
+    proof: ["pr"],
+  },
+  {
+    id: "sql-accuracy",
+    claim: {
+      en: "4-bit (q4_k_m) costs Qwen2.5-Coder-1.5B-Instruct {3.2 points|accuracyRun} of execution accuracy on all {1,034|full} Spider dev questions: {614 against 647|q4Full} right, {59 lost and 26 gained|q4Full}, {p < 0.001|q4Full} in an exact sign test. My first run on {200|speedFiles} questions could not see this loss ({p = 0.42|q4First}).",
+      de: "4-Bit (q4_k_m) kostet Qwen2.5-Coder-1.5B-Instruct {3,2 Punkte|accuracyRun} Execution Accuracy auf allen {1.034|full} Spider-Dev-Fragen: {614 gegenüber 647|q4Full} richtig, {59 verloren und 26 gewonnen|q4Full}, {p < 0,001|q4Full} im exakten Vorzeichentest. Mein erster Lauf mit {200|speedFiles} Fragen konnte diesen Verlust nicht sehen ({p = 0,42|q4First}).",
+    },
+    sources: {
+      ...sql,
+      answers: {
+        label: "every answer, Hugging Face",
+        url: "https://huggingface.co/datasets/ZuhalSicim/sql-under-compression",
+      },
+    },
+    proof: ["accuracyRun", "full", "answers"],
+    project: "sql-under-compression",
+    chart: true,
+  },
+  {
+    id: "sql-size",
+    claim: {
+      en: "The same 4-bit file is {a third of the f16 size|speedFiles} ({0.99 against 3.09 GB|speedFiles}) and generates {2.6 times the tokens per second|speedRun} on a machine with {2|speedFiles} vCPUs. It still needs more RAM than the 5-bit file ({2.03 against 1.56 GB|speedFiles}), because llama.cpp keeps a repacked copy of its weights.",
+      de: "Dieselbe 4-Bit-Datei ist {ein Drittel so groß wie f16|speedFiles} ({0,99 gegenüber 3,09 GB|speedFiles}) und erzeugt {2,6-mal so viele Tokens pro Sekunde|speedRun} auf einer Maschine mit {2|speedFiles} vCPUs. Trotzdem braucht sie mehr RAM als die 5-Bit-Datei ({2,03 gegenüber 1,56 GB|speedFiles}), weil llama.cpp eine umgepackte Kopie der Gewichte im Speicher hält.",
+    },
+    sources: sql,
+    proof: ["speedRun", "speedFiles", "q4Load"],
+    project: "sql-under-compression",
+  },
+  {
+    id: "release-gate",
+    claim: {
+      en: "release-gate turns those results into a release decision with its reasons: q8_0 ship, q5_k_m cannot tell, q4_k_m hold. {107 tests|ci} ({91 backend, 16 frontend|ci}) pass in CI.",
+      de: "release-gate macht aus diesen Ergebnissen eine Release-Entscheidung mit Begründung: q8_0 freigeben, q5_k_m nicht entscheidbar, q4_k_m zurückhalten. {107 Tests|ci} ({91 Backend, 16 Frontend|ci}) laufen grün in der CI.",
+    },
+    sources: PROJECTS["release-gate"].sources,
+    proof: ["ci"],
+    project: "release-gate",
+  },
+  {
+    id: "resumable-eval",
+    claim: {
+      en: "In CI, the worker of a benchmark run over {1,034|ci} questions (a Temporal workflow) is killed after {400 results|ci}. The run still counts every question once and ends with the same results and spend as a run without the crash.",
+      de: "In der CI wird der Worker eines Benchmark-Laufs über {1.034|ci} Fragen (ein Temporal-Workflow) nach {400 Ergebnissen|ci} beendet. Der Lauf zählt trotzdem jede Frage genau einmal und endet mit denselben Ergebnissen und Kosten wie ein Lauf ohne Absturz.",
+    },
+    sources: { ci: ciRun("resumable-eval", "45837678497") },
+    proof: ["ci"],
+  },
+  {
+    id: "tenant-guard",
+    claim: {
+      en: "Tenant isolation: with PostgreSQL row-level security on, {0 of 252|isolation} cross-tenant reads and writes got through; with the app's query filter alone, {108|isolation} did. Real Keycloak tokens: {13 of 13|tokens} bad ones rejected, key rotation included.",
+      de: "Mandantentrennung: Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Lese- und Schreibversuchen durch, mit dem Query-Filter der App allein {108|isolation}. Echte Keycloak-Tokens: {13 von 13|tokens} ungültigen abgelehnt, Schlüsselrotation eingeschlossen.",
+    },
+    sources: PROJECTS["tenant-guard"].sources,
+    proof: ["isolation", "tokens", "ci"],
+    project: "tenant-guard",
+  },
+  {
+    id: "masking",
+    claim: {
+      en: "Masking personal data before an LLM, on {48|detection} German and English texts with {176|detection} labelled values: rules plus spaCy still let {14 values (8.0 %)|detection} through, all of them names. The model returned {95.1 %|roundtrip} of the placeholders unchanged, {98.7 %|roundtrip} when the prompt asked it to.",
+      de: "Personenbezogene Daten vor dem LLM maskieren, auf {48|detection} deutschen und englischen Texten mit {176|detection} markierten Werten: Regeln plus spaCy lassen noch {14 Werte (8,0 %)|detection} durch, alles Namen. Das Modell gab {95,1 %|roundtrip} der Platzhalter unverändert zurück, {98,7 %|roundtrip}, wenn der Prompt darum bat.",
+    },
+    sources: {
+      detection: pinned("masking-roundtrip", masking, "results/detection.json"),
+      roundtrip: pinned("masking-roundtrip", masking, "results/roundtrip.json"),
+    },
+    proof: ["detection", "roundtrip"],
+  },
+  {
+    id: "chunking",
+    claim: {
+      en: "Keeping tables whole when chunking finds the evidence more often: {+9.3|cmp} recall@5 points at {256 tokens|cmp} and {+11.7|cmp} at {128 tokens|cmp} against fixed windows, on {1,147|cmp} FinQA test questions. Against a recursive splitter it only pays at {128 tokens|cmp} ({+3.3|cmp}).",
+      de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+9,3|cmp} Punkte recall@5 bei {256 Tokens|cmp} und {+11,7|cmp} bei {128 Tokens|cmp} gegenüber festen Fenstern, auf {1.147|cmp} FinQA-Testfragen. Gegenüber einem rekursiven Splitter lohnt es sich nur bei {128 Tokens|cmp} ({+3,3|cmp}).",
+    },
+    sources: PROJECTS["table-aware-chunking"].sources,
+    proof: ["cmp"],
+    project: "table-aware-chunking",
+    chart: true,
+  },
+  {
+    id: "retrieval",
+    claim: {
+      en: "German retrieval on {1,025|cmp} GermanDPR questions: e5-small encodes the corpus {3.8 times as fast|encode} as e5-base, and the {1.4-point|cmp} nDCG@10 gap between them is not significant ({p = 0.059|cmp}). int8 passage vectors are {4 times smaller|quant} with no measurable loss.",
+      de: "Deutsches Retrieval auf {1.025|cmp} GermanDPR-Fragen: e5-small kodiert den Korpus {3,8-mal so schnell|encode} wie e5-base, und der Abstand von {1,4 Punkten|cmp} nDCG@10 ist nicht signifikant ({p = 0,059|cmp}). int8-Passagenvektoren sind {4-mal kleiner|quant}, ohne messbaren Verlust.",
+    },
+    sources: {
+      cmp: pinned("retrieval-model-choice", retrieval, "results/comparisons.json"),
+      encode: pinned("retrieval-model-choice", retrieval, "results/retrieval/"),
+      quant: pinned("retrieval-model-choice", retrieval, "results/quantization/e5-small.json"),
+    },
+    proof: ["cmp", "encode", "quant"],
+  },
+  {
+    id: "cooling",
+    claim: {
+      en: "A neural surrogate for a cooling solver I verified against the exact solution: {0.055 %|evaluation} mean cooling-time error, {1,266 times|speed} faster per request. My promotion gate blocked its int8 copy, which failed a physics check in {749 of 1,000|evaluation} test cases.",
+      de: "Ein neuronales Surrogat für einen Abkühl-Solver, den ich gegen die exakte Lösung geprüft habe: {0,055 %|evaluation} mittlerer Fehler der Kühlzeit, {1.266-mal|speed} schneller pro Anfrage. Mein Promotion-Gate hat die int8-Kopie blockiert, die in {749 von 1.000|evaluation} Testfällen einen Physik-Check verletzte.",
+    },
+    sources: PROJECTS["cooling-surrogate"].sources,
+    proof: ["evaluation", "speed", "gate"],
+    project: "cooling-surrogate",
+  },
+  {
+    id: "gpu-fleet",
+    claim: {
+      en: "Replaying the Alibaba PAI GPU trace ({6,742 GPUs|fleet}): a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} ({95 % CI 52 to 54 %|main}) against a type-blind one. The per-type speeds are assumed from published benchmarks; with every gap halved, the gain is {30.5 %|sensitivity}.",
+      de: "Replay des GPU-Traces von Alibaba PAI ({6.742 GPUs|fleet}): Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Laufzeit um {53 %|main} ({95-%-KI 52 bis 54 %|main}) gegenüber einem typblinden. Die Geschwindigkeiten je Typ sind aus veröffentlichten Benchmarks angenommen; halbiert man jeden Abstand, bleiben {30,5 %|sensitivity}.",
+    },
+    sources: PROJECTS["gpu-fleet-scheduling"].sources,
+    proof: ["main", "sensitivity"],
+    project: "gpu-fleet-scheduling",
+    chart: true,
+  },
+];

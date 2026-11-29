@@ -1,0 +1,88 @@
+export type Lang = "en" | "de";
+
+export type Localized<T> = Readonly<Record<Lang, T>>;
+
+/**
+ * A sentence whose figures carry their proof. `{3.2 points|accuracy}` is the figure "3.2 points",
+ * proven by the source with the id "accuracy". Digits outside braces are only allowed in names
+ * such as q4_k_m (see IDENTIFIERS_WITH_DIGITS in claims.test.ts); a test enforces this.
+ */
+export type Claim = string;
+
+export interface Source {
+  /** Short and language-neutral: a run id, a file name, a pull request number. */
+  readonly label: string;
+  /** A permalink: a commit-pinned file, a CI run or a pull request, never a moving branch. */
+  readonly url: string;
+}
+
+export type Sources = Readonly<Record<string, Source>>;
+
+/** One bar or dot of a chart. `value` is drawn, `label` is shown, `source` proves it. */
+interface Datum {
+  /** A plain string where the name reads the same in both languages, such as q4_k_m. */
+  readonly name: string | Localized<string>;
+  readonly value: number;
+  readonly label: string;
+  readonly source: string;
+  readonly low?: number;
+  readonly high?: number;
+}
+
+/** Two counts of one row drawn from a shared axis, such as questions lost and gained. */
+interface Pair {
+  readonly name: string;
+  readonly left: number;
+  readonly right: number;
+  readonly source: string;
+}
+
+interface ChartText {
+  readonly title: Localized<string>;
+  readonly unit: Localized<string>;
+}
+
+export interface ValueChart extends ChartText {
+  readonly kind: "bars" | "dots";
+  readonly scale: "linear" | "log";
+  readonly data: readonly Datum[];
+  /** A vertical reference line, for example zero difference or "as large as the scheme's error". */
+  readonly reference?: { readonly value: number; readonly label: Localized<string> };
+}
+
+export interface DivergingChart extends ChartText {
+  readonly kind: "diverging";
+  readonly legend: Localized<readonly [string, string]>;
+  readonly data: readonly Pair[];
+}
+
+export type ChartSpec = ValueChart | DivergingChart;
+
+export const PROJECT_SLUGS = [
+  "sql-under-compression",
+  "release-gate",
+  "table-aware-chunking",
+  "tenant-guard",
+  "gpu-fleet-scheduling",
+  "cooling-surrogate",
+  "mixed-precision-stencils",
+  "differentiable-optics",
+] as const;
+
+export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
+
+export interface Project {
+  readonly slug: ProjectSlug;
+  readonly area: "llm" | "science";
+  /** The commit every results link on the page points at. */
+  readonly commit: string;
+  readonly summary: Localized<Claim>;
+  readonly question: Claim;
+  readonly answer: Claim;
+  readonly measured: readonly Claim[];
+  readonly limits: readonly Claim[];
+  readonly reproduce: { readonly commands: readonly string[]; readonly note: Claim };
+  readonly sources: Sources;
+  readonly chart: ChartSpec;
+  readonly stack: readonly string[];
+}

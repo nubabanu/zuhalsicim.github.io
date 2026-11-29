@@ -1,0 +1,132 @@
+import type { Localized } from "./types.ts";
+
+export const PERSON = {
+  name: "Zuhal Karadavut",
+  birthName: "Sicim",
+  email: "sicimzuhal@gmail.com",
+  github: "https://github.com/zuhalsicim",
+  linkedin: "https://www.linkedin.com/in/zuhal-sicim-70908b167",
+  huggingface: "https://huggingface.co/ZuhalSicim",
+  cv: "/Zuhal_Karadavut_CV.pdf",
+} as const;
+
+export const ROLE: Localized<string> = {
+  en: "ML engineer: LLM inference, evaluation, scientific computing",
+  de: "ML Engineer: LLM-Inferenz, Evaluation, wissenschaftliches Rechnen",
+};
+
+export const PLACE: Localized<string> = {
+  en: "Marburg, Germany. Open to remote work or to moving within Germany.",
+  de: "Marburg. Offen für Remote-Arbeit oder einen Umzug innerhalb Deutschlands.",
+};
+
+export const INTRO: Localized<string> = {
+  en: "Each project below asks one question, answers it with a number, and links that number to the file, CI run or pull request it comes from.",
+  de: "Jedes Projekt hier stellt eine Frage, beantwortet sie mit einer Zahl und verlinkt diese Zahl mit der Datei, dem CI-Lauf oder dem Pull Request, aus dem sie stammt.",
+};
+
+export const WORK_INTRO: Localized<string> = {
+  en: "Since November 2025 I build LLM systems in production as a software developer in Marburg, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL.",
+  de: "Seit November 2025 baue ich als Softwareentwicklerin in Marburg LLM-Systeme für den Produktivbetrieb, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL.",
+};
+
+export const WORK: readonly Localized<string>[] = [
+  {
+    en: "I built the evaluation tool for our LLM agents: fixed tests plus an LLM judge that I checked against human labels, on a golden dataset I built. It runs in CI on every change, has caught regressions before a release, and is how we compare models and prompt versions before choosing one. It replaced checking answers by hand.",
+    de: "Ich habe das Evaluationswerkzeug für unsere LLM-Agenten gebaut: feste Tests plus ein LLM als Richter, den ich gegen menschliche Labels geprüft habe, auf einem Golden Dataset, das ich aufgebaut habe. Es läuft bei jeder Änderung in der CI, hat Regressionen vor einem Release gefunden, und mit ihm vergleichen wir Modelle und Prompt-Versionen, bevor wir uns entscheiden. Es hat das Prüfen von Hand ersetzt.",
+  },
+  {
+    en: "I built the search and question tools of an agent, connected over MCP, and co-developed its orchestrator. Staff at customers use it every day: they ask in plain language, and each answer shows the passage it came from.",
+    de: "Ich habe die Such- und Frage-Tools eines Agenten gebaut, angebunden über MCP, und seinen Orchestrator mitentwickelt. Mitarbeitende bei Kunden nutzen ihn täglich: Sie fragen in normaler Sprache, und jede Antwort zeigt die Textstelle, aus der sie stammt.",
+  },
+  {
+    en: "I designed a chunking algorithm alone. It cuts documents by structure instead of length, so tables and lists stay whole, and retrieval answers got better. It runs in production.",
+    de: "Einen Chunking-Algorithmus habe ich allein entworfen. Er schneidet Dokumente nach ihrer Struktur statt nach Länge, sodass Tabellen und Listen ganz bleiben, und die Antworten im Retrieval wurden besser. Er läuft produktiv.",
+  },
+  {
+    en: "I serve quantized open models with vLLM on GPUs in Kubernetes (OpenShift), chose and set up how they are made smaller, and operate parts of the cluster. Data stays in-house and there is no cost per request. When GPU memory ran out under load, I found the cause in the traces and fixed it.",
+    de: "Ich betreibe quantisierte offene Modelle mit vLLM auf GPUs in Kubernetes (OpenShift), habe ausgewählt und eingerichtet, wie sie verkleinert werden, und betreue Teile des Clusters. Die Daten bleiben im Haus, und es gibt keine Kosten pro Anfrage. Als unter Last der GPU-Speicher ausging, habe ich die Ursache in den Traces gefunden und behoben.",
+  },
+  {
+    en: "For a web app that turns scanned tables into data, I chose the architecture and built the AI backend and middleware. It is in use at customers: values are no longer typed off scans, and there are fewer mistakes.",
+    de: "Für eine Web-App, die gescannte Tabellen in Daten verwandelt, habe ich die Architektur gewählt und das KI-Backend und die Middleware gebaut. Sie ist bei Kunden im Einsatz: Werte werden nicht mehr von Scans abgetippt, und es gibt weniger Fehler.",
+  },
+  {
+    en: "I built a step that masks personal data in any language before a text reaches a model, so nobody has to black out names by hand.",
+    de: "Ich habe einen Schritt gebaut, der personenbezogene Daten in jeder Sprache maskiert, bevor ein Text ein Modell erreicht, sodass niemand mehr Namen von Hand schwärzen muss.",
+  },
+];
+
+export const WORK_NOTE: Localized<string> = {
+  en: "This is customer work, so there are no links here. The projects test the same kind of questions in public.",
+  de: "Das ist Kundenarbeit, deshalb gibt es hier keine Links. Die Projekte prüfen dieselbe Art von Fragen öffentlich.",
+};
+
+export interface MoreRepo {
+  readonly name: string;
+  readonly what: Localized<string>;
+}
+
+export const MORE_REPOS: readonly MoreRepo[] = [
+  {
+    name: "resumable-eval",
+    what: {
+      en: "An LLM benchmark as a Temporal workflow with retries, a fallback model and a budget; it survives a killed worker and a killed server.",
+      de: "Ein LLM-Benchmark als Temporal-Workflow mit Retries, Fallback-Modell und Budget; er übersteht einen beendeten Worker und einen beendeten Server.",
+    },
+  },
+  {
+    name: "masking-roundtrip",
+    what: {
+      en: "How much personal data gets past rules plus spaCy, and whether the model hands the placeholders back unchanged.",
+      de: "Wie viele personenbezogene Daten an Regeln plus spaCy vorbeikommen und ob das Modell die Platzhalter unverändert zurückgibt.",
+    },
+  },
+  {
+    name: "retrieval-model-choice",
+    what: {
+      en: "e5-small against e5-base on German questions: faster encoding, no proven quality gap.",
+      de: "e5-small gegen e5-base auf deutschen Fragen: schnellere Kodierung, kein nachgewiesener Qualitätsunterschied.",
+    },
+  },
+  {
+    name: "sim-tools-mcp",
+    what: {
+      en: "MCP tools that let an agent use the cooling solver and its surrogate without ever getting a surrogate number it should not trust.",
+      de: "MCP-Tools, mit denen ein Agent den Abkühl-Solver und sein Surrogat nutzt, ohne je eine Surrogat-Zahl zu bekommen, der er nicht trauen sollte.",
+    },
+  },
+  {
+    name: "quantum-vs-classical",
+    what: {
+      en: "A quantum classifier and a quantum kernel against tuned classical models on four datasets; the quantum models won on none.",
+      de: "Ein Quanten-Klassifikator und ein Quanten-Kernel gegen getunte klassische Modelle auf vier Datensätzen; die Quantenmodelle gewannen auf keinem.",
+    },
+  },
+  {
+    name: "Text-2-SQL",
+    what: {
+      en: "My bachelor thesis: open 7B to 15B models on 1,163 clinical database questions (MIMIC-IV). As reported in the thesis: best Execution F1 33.14 %, and the 14B model scored below its 7B version.",
+      de: "Meine Bachelorarbeit: offene Modelle mit 7B bis 15B Parametern auf 1.163 Fragen an eine klinische Datenbank (MIMIC-IV). Laut Arbeit: beste Execution F1 33,14 %, und das 14B-Modell schnitt schlechter ab als seine 7B-Version.",
+    },
+  },
+];
+
+export const EDUCATION: readonly Localized<string>[] = [
+  {
+    en: "B.Sc. Computer Science, Philipps-Universität Marburg, 2022 to 2025. Thesis on text-to-SQL for clinical data.",
+    de: "B.Sc. Informatik, Philipps-Universität Marburg, 2022 bis 2025. Abschlussarbeit zu Text-to-SQL für klinische Daten.",
+  },
+  {
+    en: "Top 0.5 % in Turkey's national university entrance exam (YKS 2019).",
+    de: "Unter den besten 0,5 % in der türkischen Hochschulaufnahmeprüfung (YKS 2019).",
+  },
+  {
+    en: "PhysioNet credentialed researcher, with access to protected clinical databases such as MIMIC-IV.",
+    de: "Bei PhysioNet als Forscherin zugelassen, mit Zugang zu geschützten klinischen Datenbanken wie MIMIC-IV.",
+  },
+  {
+    en: "German C2 (DSH-3; I studied for my degree in German), English C1, Turkish native.",
+    de: "Deutsch C2 (DSH-3; mein Studium war auf Deutsch), Englisch C1, Türkisch Muttersprache.",
+  },
+];
