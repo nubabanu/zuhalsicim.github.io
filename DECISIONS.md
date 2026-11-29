@@ -234,8 +234,12 @@ answer that differs and for no answer at all.
 ### Checks of the built output
 
 `scripts/verify-dist.ts` fails on a missing CSP, referrer policy, title, description or canonical,
-on inline styles, on any inline script but the hashed one, on a page missing from the sitemap, and
-on text that must never be published (her current employer's name, em dashes, placeholders).
+on inline styles, on any inline script but the hashed one, on a page missing from the sitemap, on a
+`robots.txt` that blocks crawlers or does not name the sitemap, and on text that must never be
+published (her current employer's name, em dashes, placeholders) in the HTML, scripts, styles and
+text files; the CV PDF is not read. Lighthouse skips its own `robots.txt` audit: it fetches the file
+from inside the page, which the CSP rightly refuses, since `connect-src` allows only the results
+API. Crawlers fetch the file on their own.
 
 ### Adopted GitHub Actions, adapted
 

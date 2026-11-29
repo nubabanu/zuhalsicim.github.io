@@ -4,6 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const DIST = "dist";
+const SITE = "https://zuhalsicim.github.io";
 
 /** Text that must never be published, with the reason. Matched case-insensitively. */
 const FORBIDDEN: readonly (readonly [RegExp, string])[] = [
@@ -52,12 +53,21 @@ for (const file of pages) {
   }
 }
 
+// Lighthouse cannot check robots.txt: it fetches the file from inside the page, and the CSP allows
+// no connection to this origin. Crawlers fetch it on their own, so the check is done here.
+const robots = await readFile(join(DIST, "robots.txt"), "utf8");
+const robotsLines = robots.split(/\r?\n/).filter((line) => line !== "");
+const expectedRobots = ["User-agent: *", "Allow: /", `Sitemap: ${SITE}/sitemap.xml`];
+if (robotsLines.join("\n") !== expectedRobots.join("\n")) {
+  problems.push("robots.txt: must allow every crawler everything and name the sitemap");
+}
+
 const sitemap = await readFile(join(DIST, "sitemap.xml"), "utf8");
 for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
   const path = `/${relative(DIST, file)
     .replaceAll("\\", "/")
     .replace(/index\.html$/, "")}`;
-  if (!sitemap.includes(`https://zuhalsicim.github.io${path}<`)) {
+  if (!sitemap.includes(`${SITE}${path}<`)) {
     problems.push(`sitemap.xml: missing ${path}`);
   }
 }

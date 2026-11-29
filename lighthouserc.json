@@ -8,7 +8,8 @@
         "http://localhost:4173/de/",
         "http://localhost:4173/projects/sql-under-compression/"
       ],
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "settings": { "skipAudits": ["robots-txt"] }
     },
     "assert": {
       "assertions": {
