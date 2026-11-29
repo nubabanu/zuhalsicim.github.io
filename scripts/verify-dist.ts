@@ -8,7 +8,7 @@ const DIST = "dist";
 /** Text that must never be published, with the reason. Matched case-insensitively. */
 const FORBIDDEN: readonly (readonly [RegExp, string])[] = [
   [/inosoft/i, "her current employer is never named on the site"],
-  [/—/, "no em dashes in her texts"],
+  [/\u2014/, "no em dashes in her texts"],
   [/lorem ipsum|TODO|FIXME/i, "no placeholder text"],
 ];
 
