@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./api.ts";
 
 /** The site's layout-shift budget; Lighthouse checks the same number. */
 const MAX_LAYOUT_SHIFT = 0.05;

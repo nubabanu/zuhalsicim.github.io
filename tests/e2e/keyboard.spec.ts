@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./api.ts";
 
 test.skip(({ isMobile }) => isMobile, "keyboard use is tested on desktop");
 

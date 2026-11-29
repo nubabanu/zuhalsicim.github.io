@@ -18,6 +18,14 @@ test("without JavaScript the figures show their proven values", async ({ page })
   await expect(page.getByRole("link", { name: "0 of 252" }).first()).toBeAttached();
 });
 
+test("without JavaScript the live table shows its numbers and claims no check", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".live").getByRole("link", { name: "614 / 1,034" })).toBeAttached();
+  await expect(page.locator(".live-status")).toBeHidden();
+});
+
 test("without JavaScript a project page is complete", async ({ page }) => {
   await page.goto("/projects/differentiable-optics/");
   await expect(page.getByRole("heading", { name: "Reproduce it" })).toBeVisible();

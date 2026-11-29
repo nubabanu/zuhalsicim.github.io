@@ -1,74 +1,30 @@
 import { useEffect, useState } from "react";
 import { RESULTS_API } from "../config.ts";
-import { SQL_SUMMARY, type PrecisionSummary } from "../data/live.ts";
+import { SQL_PRINTED } from "../data/live.ts";
 import type { Lang } from "../data/types.ts";
-import { STRINGS } from "../i18n.ts";
+import { STRINGS, type Strings } from "../i18n.ts";
 import { localizeNumbers } from "../lib/numbers.ts";
+import { checkLive, type LiveCheck } from "../lib/results-api.ts";
+import { Figure } from "./Figure.tsx";
 
-type LiveCheck =
-  | { readonly state: "checking" }
-  | { readonly state: "same" }
-  | { readonly state: "differs"; readonly rows: readonly PrecisionSummary[] }
-  | { readonly state: "fallback" };
-
-function isSummary(value: unknown): value is { precisions: PrecisionSummary[] } {
-  if (typeof value !== "object" || value === null || !("precisions" in value)) return false;
-  const { precisions } = value;
-  return (
-    Array.isArray(precisions) &&
-    precisions.every(
-      (row: unknown) =>
-        typeof row === "object" &&
-        row !== null &&
-        "precision" in row &&
-        typeof row.precision === "string" &&
-        "correct" in row &&
-        Number.isInteger(row.correct) &&
-        "total" in row &&
-        Number.isInteger(row.total),
-    )
-  );
-}
-
-/**
- * Asks the results API for the benchmark summary and compares it with the committed files. Any
- * failure, a timeout or an answer of the wrong shape means "fallback": the page keeps its numbers.
- */
-export async function checkLive(
-  fetcher: typeof fetch,
-  url: string,
-  timeoutMs: number,
-): Promise<LiveCheck> {
-  try {
-    const response = await fetcher(url, { signal: AbortSignal.timeout(timeoutMs) });
-    if (!response.ok) return { state: "fallback" };
-    const body: unknown = await response.json();
-    if (!isSummary(body)) return { state: "fallback" };
-    const same = SQL_SUMMARY.every((expected) =>
-      body.precisions.some(
-        (row) =>
-          row.precision === expected.precision &&
-          row.correct === expected.correct &&
-          row.total === expected.total,
-      ),
-    );
-    return same ? { state: "same" } : { state: "differs", rows: body.precisions };
-  } catch {
-    // Network errors and the timeout both land here; the committed numbers stay on the page.
-    return { state: "fallback" };
+function statusText(check: LiveCheck, t: Strings): string {
+  switch (check.state) {
+    case "checking":
+      return t.liveChecking;
+    case "same":
+      return t.liveSame;
+    case "differs":
+      return `${t.liveDiffers} ${check.precisions.join(", ")}.`;
+    case "fallback":
+      return t.liveFallback;
   }
 }
 
-const STATUS_KEY = {
-  checking: "liveChecking",
-  same: "liveSame",
-  differs: "liveDiffers",
-  fallback: "liveFallback",
-} as const;
-
 /**
- * Rendered only while RESULTS_API.enabled is true. The table has the same rows before and after
- * the answer and the status line has a reserved height, so nothing on the page moves.
+ * The correct answers of every precision, each linked to its result file, and a check of these and
+ * the chart's counts against the results API. Whatever the API says, the table keeps the proven
+ * numbers: an answer that differs is named, not shown. The status line needs JavaScript and has a
+ * reserved height, so nothing on the page moves when the answer arrives.
  */
 export function LiveResults({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -76,19 +32,17 @@ export function LiveResults({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     let current = true;
-    void checkLive(
-      fetch,
-      `${RESULTS_API.origin}/v1/sql-under-compression/summary`,
-      RESULTS_API.timeoutMs,
-    ).then((answer) => {
-      if (current) setCheck(answer);
-    });
+    void checkLive(fetch, RESULTS_API.summaryUrl, RESULTS_API.timeoutMs, SQL_PRINTED).then(
+      (answer) => {
+        if (current) setCheck(answer);
+      },
+    );
     return () => {
       current = false;
     };
   }, []);
 
-  const rows = check.state === "differs" ? check.rows : SQL_SUMMARY;
+  const total = SQL_PRINTED.questions.toLocaleString("en");
   return (
     <section className="live" aria-labelledby="live-title">
       <h3 id="live-title">{t.liveTitle}</h3>
@@ -100,21 +54,21 @@ export function LiveResults({ lang }: { lang: Lang }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {SQL_PRINTED.precisions.map((row) => (
             <tr key={row.precision}>
               <th scope="row">{row.precision}</th>
               <td>
-                {localizeNumbers(
-                  `${String(row.correct)} / ${row.total.toLocaleString("en")}`,
-                  lang,
-                )}
+                <Figure
+                  text={localizeNumbers(`${String(row.correct)} / ${total}`, lang)}
+                  source={row.source}
+                />
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="live-status" role="status">
-        {t[STATUS_KEY[check.state]]}
+      <p className="live-status needs-js" role="status">
+        {statusText(check, t)}
       </p>
     </section>
   );

@@ -1,0 +1,42 @@
+{
+  "dataset": "ZuhalSicim/sql-under-compression",
+  "revision": "3f4a85fa1106850802e84dfce2946a255f623fa1",
+  "source_url": "https://huggingface.co/datasets/ZuhalSicim/sql-under-compression/tree/3f4a85fa1106850802e84dfce2946a255f623fa1",
+  "license": "CC-BY-SA-4.0",
+  "questions": 1034,
+  "baseline": "f16",
+  "precisions": [
+    {
+      "precision": "f16",
+      "correct": 647,
+      "accuracy_percent": 62.6,
+      "lost": 0,
+      "gained": 0,
+      "sign_test_p": null
+    },
+    {
+      "precision": "q8_0",
+      "correct": 646,
+      "accuracy_percent": 62.5,
+      "lost": 6,
+      "gained": 5,
+      "sign_test_p": 1.0
+    },
+    {
+      "precision": "q5_k_m",
+      "correct": 653,
+      "accuracy_percent": 63.2,
+      "lost": 14,
+      "gained": 20,
+      "sign_test_p": 0.39152830513194203
+    },
+    {
+      "precision": "q4_k_m",
+      "correct": 614,
+      "accuracy_percent": 59.4,
+      "lost": 59,
+      "gained": 26,
+      "sign_test_p": 0.0004471991792769285
+    }
+  ]
+}

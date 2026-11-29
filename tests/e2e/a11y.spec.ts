@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./api.ts";
 
 const PAGES = ["/", "/de/", "/projects/sql-under-compression/", "/no-such-page"];
 

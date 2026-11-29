@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
-import { projectList } from "./projects.ts";
+import { SQL_PRINTED } from "./live.ts";
+import { PROJECTS, projectList } from "./projects.ts";
 import { RESULTS } from "./results.ts";
 import type { Claim, Lang, Localized, Sources } from "./types.ts";
 
@@ -142,5 +143,38 @@ describe("charts", () => {
     for (const result of RESULTS) {
       for (const id of result.proof) expect(result.sources).toHaveProperty(id);
     }
+  });
+});
+
+describe("the live check compares the numbers the home page prints", () => {
+  const project = PROJECTS["sql-under-compression"];
+
+  it("lost and gained are the chart's, and zero for f16 against itself", () => {
+    if (project.chart.kind !== "diverging") throw new Error("expected the lost and gained chart");
+    const printed = SQL_PRINTED.precisions.map(({ precision, lost, gained }) => ({
+      precision,
+      lost,
+      gained,
+    }));
+    expect(printed).toEqual([
+      { precision: "f16", lost: 0, gained: 0 },
+      ...project.chart.data.map((pair) => ({
+        precision: pair.name,
+        lost: pair.left,
+        gained: pair.right,
+      })),
+    ]);
+  });
+
+  it("the question count is the one the claims state", () => {
+    const full = parseClaim(project.summary.en).find(
+      (segment) => segment.kind === "figure" && segment.source === "full",
+    );
+    expect(full && numbersIn(full.text, "en")).toEqual([SQL_PRINTED.questions]);
+  });
+
+  it("every count links to a result file of the project", () => {
+    const files = Object.values(project.sources).map((source) => source.url);
+    for (const row of SQL_PRINTED.precisions) expect(files).toContain(row.source.url);
   });
 });

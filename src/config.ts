@@ -1,16 +1,21 @@
 export const SITE_URL = "https://zuhalsicim.github.io";
 
 interface ResultsApi {
+  /** The only origin besides the site's own that the page may contact; the CSP allows it alone. */
   readonly origin: string;
-  /** Off until the API is deployed; the prerendered numbers are shown either way. */
+  readonly summaryUrl: string;
+  /** Off, the live table is not rendered and the CSP allows no connections at all. */
   readonly enabled: boolean;
   /** After this the check stops waiting and the committed numbers stay. */
   readonly timeoutMs: number;
 }
 
+const RESULTS_API_ORIGIN = "https://zuhalsicim-results-api.hf.space";
+
 export const RESULTS_API: ResultsApi = {
-  origin: "https://zuhalsicim-results-api.hf.space",
-  enabled: false,
+  origin: RESULTS_API_ORIGIN,
+  summaryUrl: `${RESULTS_API_ORIGIN}/v1/sql-under-compression/summary`,
+  enabled: true,
   timeoutMs: 3000,
 };
 

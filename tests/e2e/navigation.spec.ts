@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./api.ts";
 
 test("the language switch goes to German and back", async ({ page }) => {
   await page.goto("/");

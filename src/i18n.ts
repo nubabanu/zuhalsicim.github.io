@@ -47,11 +47,11 @@ const en = {
   heroCaption:
     "The damped wave equation, solved live with a leapfrog scheme. Move the pointer over it to disturb the field.",
   heroAlt: "Contour lines of a wave field spreading from several points.",
-  liveTitle: "Live check against the results API",
-  liveChecking: "Asking the results API.",
-  liveSame: "The API serves the same numbers as the committed result files.",
-  liveDiffers: "The API serves other numbers than the committed files; the table shows the API's.",
-  liveFallback: "The results API did not answer in time; the table shows the committed results.",
+  liveTitle: "Correct answers at each precision",
+  liveChecking: "Checking these numbers against the results API.",
+  liveSame: "The results API serves the same numbers as this page.",
+  liveDiffers: "The results API serves other numbers for",
+  liveFallback: "No usable answer from the results API; these are the committed numbers.",
   precision: "Precision",
   correct: "Correct",
 } as const;
@@ -105,13 +105,11 @@ const de: Strings = {
   heroCaption:
     "Die gedämpfte Wellengleichung, live gelöst mit einem Leapfrog-Verfahren. Mit dem Zeiger lässt sich das Feld anstoßen.",
   heroAlt: "Höhenlinien eines Wellenfelds, das sich von mehreren Punkten ausbreitet.",
-  liveTitle: "Live-Abgleich mit der Ergebnis-API",
-  liveChecking: "Frage die Ergebnis-API ab.",
-  liveSame: "Die API liefert dieselben Zahlen wie die eingecheckten Ergebnisdateien.",
-  liveDiffers:
-    "Die API liefert andere Zahlen als die eingecheckten Dateien; die Tabelle zeigt die der API.",
-  liveFallback:
-    "Die Ergebnis-API hat nicht rechtzeitig geantwortet; die Tabelle zeigt die eingecheckten Ergebnisse.",
+  liveTitle: "Richtige Antworten je Präzision",
+  liveChecking: "Diese Zahlen werden mit der Ergebnis-API abgeglichen.",
+  liveSame: "Die Ergebnis-API liefert dieselben Zahlen wie diese Seite.",
+  liveDiffers: "Die Ergebnis-API liefert andere Zahlen für",
+  liveFallback: "Keine verwertbare Antwort der Ergebnis-API; das sind die eingecheckten Zahlen.",
   precision: "Präzision",
   correct: "Richtig",
 };

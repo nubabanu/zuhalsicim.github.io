@@ -400,9 +400,9 @@
   padding: 0.2rem 1rem 0.2rem 0;
 }
 
-/* Reserves two lines, so a longer status never pushes the page down. */
+/* Reserves three lines, the longest status on a narrow phone, so the answer never moves the page. */
 .live-status {
-  min-height: 3.2em;
+  min-height: 4.8em;
   color: var(--ink-2);
 }
 

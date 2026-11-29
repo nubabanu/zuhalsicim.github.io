@@ -4,6 +4,21 @@ import type { Project } from "../types.ts";
 const repo = "sql-under-compression";
 const commit = "de7854c6c10dfb33b3329477a094388d0ccf203d";
 
+/** Exported on its own, so the live check can link its table without loading the project text. */
+export const sqlSources = {
+  accuracyRun: ciRun(repo, "45529640714"),
+  speedRun: ciRun(repo, "45508785082"),
+  full: pinned(repo, commit, "results-full-dev/"),
+  f16Full: pinned(repo, commit, "results-full-dev/f16.json"),
+  q8Full: pinned(repo, commit, "results-full-dev/q8_0.json"),
+  q5Full: pinned(repo, commit, "results-full-dev/q5_k_m.json"),
+  q4Full: pinned(repo, commit, "results-full-dev/q4_k_m.json"),
+  speedFiles: pinned(repo, commit, "results/"),
+  q4First: pinned(repo, commit, "results/q4_k_m.json"),
+  q4Load: pinned(repo, commit, "results/q4_k_m.llama_load.txt"),
+  commit: commitSource(repo, commit),
+} as const;
+
 export const sqlUnderCompression: Project = {
   slug: repo,
   area: "llm",
@@ -38,19 +53,7 @@ export const sqlUnderCompression: Project = {
     ],
     note: "Or in the Actions tab: run the benchmark workflow with all questions and the four precisions. The published accuracy run took {1 hour 41 minutes|accuracyRun} on four GitHub machines at once.",
   },
-  sources: {
-    accuracyRun: ciRun(repo, "45529640714"),
-    speedRun: ciRun(repo, "45508785082"),
-    full: pinned(repo, commit, "results-full-dev/"),
-    f16Full: pinned(repo, commit, "results-full-dev/f16.json"),
-    q8Full: pinned(repo, commit, "results-full-dev/q8_0.json"),
-    q5Full: pinned(repo, commit, "results-full-dev/q5_k_m.json"),
-    q4Full: pinned(repo, commit, "results-full-dev/q4_k_m.json"),
-    speedFiles: pinned(repo, commit, "results/"),
-    q4First: pinned(repo, commit, "results/q4_k_m.json"),
-    q4Load: pinned(repo, commit, "results/q4_k_m.llama_load.txt"),
-    commit: commitSource(repo, commit),
-  },
+  sources: sqlSources,
   chart: {
     kind: "diverging",
     title: {
