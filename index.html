@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuhal Karadavut: ML systems engineer, LLM inference and evaluation</title>
+<meta name="description" content="ML systems engineer in Marburg, Germany. Results with their proof: a change merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, LLM evaluation in CI.">
+<meta name="author" content="Zuhal Karadavut">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zuhalsicim.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d3fbf'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3EZK%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Zuhal Karadavut">
+<meta property="og:title" content="Zuhal Karadavut: ML systems engineer, LLM inference and evaluation">
+<meta property="og:description" content="Results with their proof: a change merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, LLM evaluation in CI. Marburg, Germany.">
+<meta property="og:url" content="https://zuhalsicim.github.io/">
+<meta property="og:image" content="https://zuhalsicim.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zuhal Karadavut, ML systems engineer, with three checkable results">
+<meta property="og:locale" content="en_GB">
+<meta property="profile:first_name" content="Zuhal">
+<meta property="profile:last_name" content="Karadavut">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zuhal Karadavut: ML systems engineer, LLM inference and evaluation">
+<meta name="twitter:description" content="Results with their proof: a change merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, LLM evaluation in CI.">
+<meta name="twitter:image" content="https://zuhalsicim.github.io/og.png">
+<meta name="twitter:image:alt" content="Zuhal Karadavut, ML systems engineer, with three checkable results">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Zuhal Karadavut",
+  "alternateName": "Zuhal Sicim",
+  "jobTitle": "ML systems engineer",
+  "url": "https://zuhalsicim.github.io/",
+  "email": "mailto:sicimzuhal@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Marburg",
+    "addressCountry": "DE"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Philipps-Universität Marburg"
+  },
+  "knowsLanguage": ["de", "en", "tr"],
+  "knowsAbout": [
+    "LLM inference",
+    "LLM evaluation",
+    "Quantization",
+    "llama.cpp",
+    "vLLM",
+    "Retrieval-augmented generation",
+    "Text-to-SQL",
+    "Kubernetes",
+    "Python",
+    "FastAPI",
+    "Statistics for model comparison"
+  ],
+  "sameAs": [
+    "https://github.com/zuhalsicim",
+    "https://www.linkedin.com/in/zuhal-sicim-70908b167/",
+    "https://huggingface.co/ZuhalSicim"
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #101317;
+    --ink-2: #474d56;
+    --hair: #d9dde2;
+    --rule: #101317;
+    --accent: #1d3fbf;
+    --row: #f5f6f8;
+    --ok: #1a6b3a;
+    --sans: "Segoe UI", "Segoe UI Variable Text", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216;
+      --ink: #e9ebee;
+      --ink-2: #aab1bb;
+      --hair: #2c3139;
+      --rule: #e9ebee;
+      --accent: #93a6ff;
+      --row: #171a20;
+      --ok: #7fd49c;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-variant-numeric: lining-nums;
+  }
+  .wrap { max-width: 54rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
+
+  a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  header { border-bottom: 3px solid var(--rule); padding-bottom: 1.25rem; }
+  h1 { font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+  h1 .nee { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); white-space: nowrap; margin-left: 0.4rem; }
+  .role { font-size: 1.2rem; margin: 0.6rem 0 0; font-weight: 600; }
+  .place { margin: 0.35rem 0 0; color: var(--ink-2); }
+  nav ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; }
+  nav a { font-weight: 600; }
+
+  h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin: 2.4rem 0 0.4rem;
+  }
+  h3 { font-size: 1.05rem; margin: 1.4rem 0 0.3rem; }
+  .lede { margin: 0 0 0.9rem; color: var(--ink-2); }
+  p { margin: 0.4rem 0; }
+
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+  caption { text-align: left; }
+  th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem; border-top: 1px solid var(--hair); }
+  thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); font-weight: 600; border-top: 0; padding-top: 0; padding-bottom: 0.4rem; }
+  tbody tr:nth-child(odd) { background: var(--row); }
+  td.proof { width: 13.5rem; font-size: 0.92rem; }
+  td.proof ul { list-style: none; margin: 0; padding: 0; }
+  td.proof li + li { margin-top: 0.15rem; }
+  td strong { font-weight: 700; }
+  .results td:first-child { padding-left: 0.6rem; }
+
+  ul.plain { margin: 0.3rem 0 0; padding-left: 1.15rem; }
+  ul.plain li { margin: 0.35rem 0; }
+  ul.plain li::marker { color: var(--ink-2); }
+  .note { color: var(--ink-2); font-size: 0.95rem; }
+
+  .oss td.state { white-space: nowrap; font-size: 0.92rem; }
+  .oss td:first-child { white-space: nowrap; }
+  .merged { color: var(--ok); font-weight: 700; }
+
+  .cv { display: inline-block; margin-top: 0.3rem; font-weight: 600; }
+
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--hair); color: var(--ink-2); font-size: 0.92rem; }
+
+  @media (max-width: 40rem) {
+    .wrap { padding-top: 1.6rem; }
+    h1 { font-size: 2.1rem; }
+    h1 .nee { display: block; margin: 0.35rem 0 0; }
+    .role { font-size: 1.08rem; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody tr { border-top: 1px solid var(--hair); padding: 0.6rem 0.6rem 0.7rem; }
+    th, td { border-top: 0; padding: 0; }
+    td.proof { width: auto; margin-top: 0.45rem; }
+    td.proof ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+    td.proof li + li { margin-top: 0; }
+    .results td:first-child { padding-left: 0; }
+    .oss td + td { margin-top: 0.25rem; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --ink: #000; --ink-2: #333; --hair: #bbb; --rule: #000; --accent: #000; --row: #fff; --ok: #000; }
+    body { font-size: 10pt; }
+    .wrap { max-width: none; padding: 0; }
+    a { color: #000; text-decoration: none; }
+    td.proof a::after, .oss a::after { content: " " attr(href); font-size: 7pt; word-break: break-all; color: #333; }
+    tr, li { break-inside: avoid; }
+    h2 { break-after: avoid; margin-top: 1.4rem; }
+    footer { margin-top: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Zuhal Karadavut <span class="nee">née Sicim</span></h1>
+  <p class="role">ML systems engineer: LLM inference, evaluation, measured trade-offs</p>
+  <p class="place">Marburg, Germany. Open to remote work or relocation within Germany.</p>
+  <nav aria-label="Contact and profiles">
+    <ul>
+      <li><a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a></li>
+      <li><a href="https://github.com/zuhalsicim">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/zuhal-sicim-70908b167/">LinkedIn</a></li>
+      <li><a href="https://huggingface.co/ZuhalSicim">Hugging Face</a></li>
+      <li><a href="Zuhal_Karadavut_CV.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<section aria-labelledby="results">
+  <h2 id="results">Results you can check</h2>
+  <p class="lede">Every number here links to the CI run, result file or pull request it comes from.</p>
+  <table class="results">
+    <thead>
+      <tr><th scope="col">Result</th><th scope="col">Proof</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>My change to the GGUF converter of <strong>llama.cpp was approved and merged</strong> on 29 November 2026. The converter could dequantize per-channel FP8 weights without a word, which makes the output file larger; now it warns.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/ggml-org/llama.cpp/pull/33312">Pull request #33312</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>4-bit (q4_k_m) costs Qwen2.5-Coder-1.5B <strong>3.2 points</strong> of execution accuracy on all 1,034 Spider dev questions: 614 against 647 right, 59 questions lost and 26 gained, p&nbsp;&lt;&nbsp;0.001 (exact sign test). My first run on 200 questions could not see this loss (p&nbsp;=&nbsp;0.42).</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/sql-under-compression/actions/runs/45529640714">CI run 45529640714</a></li>
+          <li><a href="https://github.com/zuhalsicim/sql-under-compression/tree/1dfa47d9e649bb76e8549eb45c7ada8430b7e790/results-full-dev">Result files</a></li>
+          <li><a href="https://huggingface.co/datasets/ZuhalSicim/sql-under-compression">Every answer, on Hugging Face</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>The same 4-bit file is <strong>a third of the f16 size</strong> (0.99 against 3.09 GB) and generates <strong>2.6 times the tokens per second</strong> on a 2-vCPU machine. It still needs more RAM than the 5-bit file (2.03 against 1.56 GB), because llama.cpp keeps a repacked copy of its weights.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/sql-under-compression/actions/runs/45508785082">CI run 45508785082</a></li>
+          <li><a href="https://github.com/zuhalsicim/sql-under-compression/tree/1dfa47d9e649bb76e8549eb45c7ada8430b7e790/results">Result files</a></li>
+          <li><a href="https://github.com/zuhalsicim/sql-under-compression/blob/1dfa47d9e649bb76e8549eb45c7ada8430b7e790/results/q4_k_m.llama_load.txt">llama.cpp load log</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>release-gate turns those results into a release decision with its reasons: q8_0 <strong>ship</strong>, q5_k_m <strong>cannot tell</strong>, q4_k_m <strong>hold</strong>. <strong>107 tests</strong> (91 backend, 16 frontend) pass in CI.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/release-gate/actions/runs/45597742079">CI run 45597742079</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>In CI, the worker of a 1,034-question benchmark run (a Temporal workflow) is killed after <strong>400 results</strong>. The run still ends with every question counted once and with the same results and spend as a run without the crash.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/resumable-eval/actions/runs/45837678497">CI run 45837678497</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>Tenant isolation: with PostgreSQL row-level security on, <strong>0 of 252</strong> cross-tenant reads and writes got through; with the app's query filter alone, 108 did. Real Keycloak tokens: <strong>13 of 13</strong> bad ones rejected, key rotation included.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/tenant-guard/blob/3741907b4187f0300eb67756e422462a3f94c4a5/results/isolation_matrix.json">Isolation results</a></li>
+          <li><a href="https://github.com/zuhalsicim/tenant-guard/blob/3741907b4187f0300eb67756e422462a3f94c4a5/results/token_rejection_keycloak.json">Token results</a></li>
+          <li><a href="https://github.com/zuhalsicim/tenant-guard/actions/runs/46091987569">CI run 46091987569</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>Masking personal data before an LLM, 48 German and English texts with 176 labelled values: rules plus spaCy still let <strong>14 values (8.0&nbsp;%)</strong> through, all of them names. The model returned <strong>95.1&nbsp;%</strong> of placeholders unchanged, 98.7&nbsp;% when the prompt asked it to.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/masking-roundtrip/blob/d6034a16041816bc9f11971b881350347b3135d9/results/detection.json">Detection results</a></li>
+          <li><a href="https://github.com/zuhalsicim/masking-roundtrip/blob/d6034a16041816bc9f11971b881350347b3135d9/results/roundtrip.json">Round-trip results</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>Keeping tables whole when chunking finds the evidence more often: <strong>+9.3</strong> recall@5 points at 256 tokens and <strong>+11.7</strong> at 128 tokens against fixed windows, on 1,147 FinQA test questions. Against a recursive splitter it only pays at 128 tokens (+3.3).</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json">Paired comparisons</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>German retrieval on 1,025 GermanDPR questions: e5-small encodes the corpus <strong>3.8 times as fast</strong> as e5-base, and the 1.4-point nDCG@10 gap between them is not significant (p&nbsp;=&nbsp;0.059). int8 passage vectors are <strong>4 times smaller</strong> with no measurable loss.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/comparisons.json">Comparisons</a></li>
+          <li><a href="https://github.com/zuhalsicim/retrieval-model-choice/tree/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results">Result files</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>A neural surrogate for a cooling solver I verified against the exact solution: <strong>0.055&nbsp;%</strong> mean cooling-time error, <strong>1,266 times</strong> faster per request. My promotion gate blocked its int8 copy, which failed a physics check in 749 of 1,000 test cases.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/cooling-surrogate/blob/58b7397387e59713452d75d85f2714ef157b1e4d/results/evaluation.json">Accuracy results</a></li>
+          <li><a href="https://github.com/zuhalsicim/cooling-surrogate/blob/58b7397387e59713452d75d85f2714ef157b1e4d/results/speed.json">Speed results</a></li>
+          <li><a href="https://github.com/zuhalsicim/cooling-surrogate/blob/58b7397387e59713452d75d85f2714ef157b1e4d/results/gate-v3.json">Gate decision</a></li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td>Replaying the Alibaba PAI 2020 trace (6,742 GPUs, about 720,000 jobs): a scheduler that knows the GPU type cuts mean job completion time by <strong>53&nbsp;%</strong> (95&nbsp;% CI 52 to 54&nbsp;%) against a type-blind one. The per-type speeds are assumed from published benchmarks; with every gap halved, the gain is 30.5&nbsp;%.</td>
+        <td class="proof"><ul>
+          <li><a href="https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/c8a67bb866157baf21973c9af23aff3f66789d34/results/main.json">Main results</a></li>
+          <li><a href="https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/c8a67bb866157baf21973c9af23aff3f66789d34/results/sensitivity.json">Sensitivity</a></li>
+        </ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="work">
+  <h2 id="work">Production work</h2>
+  <p><strong>Software Developer at Inosoft AG, Marburg, since November 2025.</strong> LLM systems in production, in Python (async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL).</p>
+  <ul class="plain">
+    <li>I built the evaluation tool for our LLM agents: fixed tests plus an LLM judge that I checked against human labels, on a golden dataset I built. It runs in CI on every change, has caught regressions before a release, and is how we compare models and prompt versions before choosing one. It replaced checking answers by hand.</li>
+    <li>I built the search and question tools of an agent, connected over MCP, and co-developed its orchestrator. Staff at customers use it every day: they ask in plain language, and each answer shows the passage it came from.</li>
+    <li>I designed a chunking algorithm alone. It cuts documents by structure instead of length, so tables and lists stay whole, and retrieval answers got better. It runs in production.</li>
+    <li>I serve quantized open models with vLLM on GPUs in Kubernetes (OpenShift), chose and set up how they are made smaller, and operate parts of the cluster. Data stays in-house and there is no cost per request. When GPU memory ran out under load, I found the cause in the traces and fixed it.</li>
+    <li>For a web app that turns scanned tables into data, I chose the architecture and built the AI backend and middleware. It is in use at customers: values are no longer typed off scans, and there are fewer mistakes.</li>
+    <li>I built a step that masks personal data in any language before a text reaches a model, so nobody has to black out names by hand.</li>
+  </ul>
+  <p class="note">This is customer work, so there are no links here. The projects below test the same kind of questions in public.</p>
+</section>
+
+<section aria-labelledby="projects">
+  <h2 id="projects">Projects</h2>
+  <h3>LLM inference, evaluation and retrieval</h3>
+  <ul class="plain">
+    <li><a href="https://github.com/zuhalsicim/sql-under-compression">sql-under-compression</a>: one small code model at four llama.cpp precisions on 1,034 Spider questions; 4-bit costs 3.2 points, 8-bit costs nothing this run can see.</li>
+    <li><a href="https://github.com/zuhalsicim/release-gate">release-gate</a>: ship, hold or cannot tell for a model release, with the statistics behind each answer; FastAPI and React, 107 tests.</li>
+    <li><a href="https://github.com/zuhalsicim/resumable-eval">resumable-eval</a>: a 1,034-call LLM benchmark as a Temporal workflow with retries, a fallback model and a budget; survives a killed worker and a killed server.</li>
+    <li><a href="https://github.com/zuhalsicim/masking-roundtrip">masking-roundtrip</a>: 14 of 176 personal values get past rules plus spaCy; 95.1&nbsp;% of placeholders come back unchanged.</li>
+    <li><a href="https://github.com/zuhalsicim/retrieval-model-choice">retrieval-model-choice</a>: e5-small against e5-base on German questions; 3.8 times faster encoding, no proven quality gap.</li>
+    <li><a href="https://github.com/zuhalsicim/table-aware-chunking">table-aware-chunking</a>: +11.7 recall@5 points from keeping tables whole at 128 tokens.</li>
+    <li><a href="https://github.com/zuhalsicim/tenant-guard">tenant-guard</a>: multi-tenancy and OIDC auth for FastAPI; 0 of 252 cross-tenant attempts got through, 0.61 ms added per request at p50.</li>
+    <li><a href="https://github.com/zuhalsicim/Text-2-SQL">Text-2-SQL</a> (bachelor thesis): open 7B to 15B models on 1,163 clinical database questions (MIMIC-IV). As reported in the thesis: best Execution F1 33.14&nbsp;%, and the 14B model scored below its 7B version.</li>
+  </ul>
+  <h3>Simulation, numerics and systems</h3>
+  <ul class="plain">
+    <li><a href="https://github.com/zuhalsicim/cooling-surrogate">cooling-surrogate</a>: 0.055&nbsp;% mean error at 1,266 times the solver's speed, with an MLflow registry, a physics-checked promotion gate and a fallback to the solver.</li>
+    <li><a href="https://github.com/zuhalsicim/sim-tools-mcp">sim-tools-mcp</a>: MCP tools that let an agent use that solver and surrogate; of 694 calls the surrogate must not answer, it answered 0.</li>
+    <li><a href="https://github.com/zuhalsicim/gpu-fleet-scheduling">gpu-fleet-scheduling</a>: 53&nbsp;% shorter mean job completion time on the Alibaba PAI trace, from a simulator first checked against M/M/1, M/M/c and M/D/1 queues.</li>
+    <li><a href="https://github.com/zuhalsicim/mixed-precision-stencils">mixed-precision-stencils</a>: float32 rounds away 84.5&nbsp;% of the updates of 0.01 K on 288 K; storing T &minus; 288 K brings the error to 0.325&nbsp;% of the scheme's own discretisation error.</li>
+    <li><a href="https://github.com/zuhalsicim/differentiable-optics">differentiable-optics</a>: wave propagation in JAX that matches the exact Gaussian beam to 8.43e-16 (relative error, float64), then designs phase masks by gradient.</li>
+    <li><a href="https://github.com/zuhalsicim/quantum-vs-classical">quantum-vs-classical</a>: a quantum classifier and a quantum kernel against tuned classical models on four datasets; the quantum models won on none.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="oss">
+  <h2 id="oss">Open-source contributions</h2>
+  <p class="lede">State on 29 November 2026.</p>
+  <table class="oss">
+    <thead>
+      <tr><th scope="col">Pull request</th><th scope="col">What it does</th><th scope="col">State</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="https://github.com/ggml-org/llama.cpp/pull/33312">llama.cpp #33312</a></td>
+        <td>Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.</td>
+        <td class="state"><span class="merged">Merged</span>, 29 Nov</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/PrunaAI/pruna/pull/805">pruna #805</a></td>
+        <td>Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log an error. I reported the bug in #800.</td>
+        <td class="state">Open</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/open-energy-transition/solver-benchmark/pull/691">solver-benchmark #691</a></td>
+        <td>Keeps reference-benchmark rows of old-format CSVs out of the results; they broke the runtime variability check.</td>
+        <td class="state">Open</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/langfuse/langfuse-python/pull/2175">langfuse-python #2175</a></td>
+        <td>Stops a child's exception from being recorded on its parent span when the parent catches it.</td>
+        <td class="state">Open</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/prefix-dev/parselmouth/pull/105">parselmouth #105</a></td>
+        <td>Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.</td>
+        <td class="state">Open</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/restatedev/sdk-python/pull/327">restate sdk-python #327</a></td>
+        <td>Adds a dependency licence check in CI, for Rust and Python.</td>
+        <td class="state">Open</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/unikraft/kraftkit/pull/2993">kraftkit #2993</a></td>
+        <td>Formats float64 values as plain numbers, so unquoted numbers in a v0.7 Kraftfile reach Kconfig instead of "%!s(float64=128)".</td>
+        <td class="state">Open</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="honours">
+  <h2 id="honours">Education, honours and languages</h2>
+  <ul class="plain">
+    <li>B.Sc. Computer Science, Philipps-Universität Marburg, 2022 to 2025. Thesis on text-to-SQL for clinical data, <a href="https://github.com/zuhalsicim/Text-2-SQL">code on GitHub</a>.</li>
+    <li>Top 0.5&nbsp;% in Turkey's national university entrance exam (YKS 2019).</li>
+    <li>PhysioNet credentialed researcher, with access to protected clinical databases such as MIMIC-IV.</li>
+    <li>German C2 (DSH-3; I studied for my degree in German), English C1, Turkish native.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="cv">
+  <h2 id="cv">CV</h2>
+  <p><a class="cv" href="Zuhal_Karadavut_CV.pdf">CV (PDF)</a>, one page.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Zuhal Karadavut, Marburg, Germany. <a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a>. Updated 29 November 2026.</p>
+</footer>
+
+</div>
+</body>
+</html>
