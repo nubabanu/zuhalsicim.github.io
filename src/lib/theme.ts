@@ -5,12 +5,12 @@ export const THEME_CHOICES = ["system", "light", "dark"] as const;
 
 export type ThemeChoice = (typeof THEME_CHOICES)[number];
 
-/** public/theme.js reads the same key before the first paint, so a stored choice never flashes. */
+/** src/theme-boot.js reads the same key before the first paint, so a stored choice never flashes. */
 const STORAGE_KEY = "theme";
 
 const listeners = new Set<() => void>();
 
-/** Set by setTheme; until then the choice is whatever public/theme.js applied. */
+/** Set by setTheme; until then the choice is whatever src/theme-boot.js applied. */
 let chosen: ThemeChoice | undefined;
 
 function current(): ThemeChoice {

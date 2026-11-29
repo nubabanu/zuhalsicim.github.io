@@ -22,11 +22,11 @@ export default tseslint.config(
     extends: [reactHooks.configs.flat["recommended-latest"], jsxA11y.flatConfigs.strict],
   },
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx,js}"],
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ["scripts/**/*.ts", "tests/**/*.ts", "*.config.{js,ts}", "public/*.js"],
+    files: ["scripts/**/*.ts", "tests/**/*.ts", "*.config.{js,ts}"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {

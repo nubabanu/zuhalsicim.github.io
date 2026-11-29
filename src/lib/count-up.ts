@@ -16,10 +16,15 @@ function easeOutCubic(t: number): number {
 export function enhanceFigures(): void {
   if (prefersReducedMotion()) return;
   const lang = document.documentElement.lang === "de" ? "de" : "en";
-  for (const figure of document.querySelectorAll<HTMLElement>(".fig")) {
-    const text = figure.textContent;
-    if (!isCountable(text) || isInViewport(figure) || figure.getClientRects().length > 1) continue;
-    const frame = countUpFrame(text, lang);
+  // Every layout read comes before the first write, so the browser lays out the page once.
+  const counted = [...document.querySelectorAll<HTMLElement>(".fig")].filter(
+    (figure) =>
+      isCountable(figure.textContent) &&
+      !isInViewport(figure) &&
+      figure.getClientRects().length === 1,
+  );
+  for (const figure of counted) {
+    const frame = countUpFrame(figure.textContent, lang);
     figure.dataset.shown = frame(0);
     const stop = observeVisibility(figure, (visible) => {
       if (!visible) return;

@@ -82,7 +82,12 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string): WebG
 
 /** The field goes to the GPU as one byte per cell; the shader draws the contours per pixel. */
 function webgl(canvas: HTMLCanvasElement, width: number, height: number): Renderer | null {
-  const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true });
+  // Software WebGL would draw every pixel on the CPU; then the cheaper Canvas2D path runs instead.
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    premultipliedAlpha: true,
+    failIfMajorPerformanceCaveat: true,
+  });
   if (!gl) return null;
   const program = gl.createProgram();
   gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER));

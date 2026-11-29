@@ -5,7 +5,7 @@ import { UPDATED } from "./components/Layout.tsx";
 import { SITE_URL } from "./config.ts";
 import { Head } from "./head.tsx";
 import { ROUTES, langOf, pathOf } from "./routes.ts";
-import { CONTENT_SECURITY_POLICY, REFERRER_POLICY } from "./security.ts";
+import { REFERRER_POLICY, contentSecurityPolicy } from "./security.ts";
 
 export interface Page {
   readonly path: string;
@@ -28,10 +28,11 @@ export function renderPages(): Page[] {
   }));
 }
 
-export function securityTags(): string {
+/** `inlineScriptHash` is the CSP source for src/theme-boot.js, for example "sha256-…". */
+export function securityTags(inlineScriptHash: string): string {
   return renderToStaticMarkup(
     <>
-      <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
+      <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(inlineScriptHash)} />
       <meta name="referrer" content={REFERRER_POLICY} />
     </>,
   );

@@ -3,10 +3,13 @@ import { expect, test } from "@playwright/test";
 /** The site's layout-shift budget; Lighthouse checks the same number. */
 const MAX_LAYOUT_SHIFT = 0.05;
 
-test("the hero simulation runs, and pauses when it leaves the screen", async ({ page }) => {
+test("the hero waits for the visitor, runs, and pauses off screen", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator(".hero");
-  await expect(hero).toHaveAttribute("data-sim", "running", { timeout: 10_000 });
+  await page.waitForTimeout(500);
+  await expect(hero).toHaveAttribute("data-sim", "poster");
+  await page.keyboard.press("Shift");
+  await expect(hero).toHaveAttribute("data-sim", "running");
   await page.locator("#education").scrollIntoViewIfNeeded();
   await expect(hero).toHaveAttribute("data-sim", "paused");
   await page.locator("#name").scrollIntoViewIfNeeded();

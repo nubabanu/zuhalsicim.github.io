@@ -111,6 +111,17 @@ export function Head({ route }: { route: Route }) {
       {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
       {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
       {isHome && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
+      {/* The hero poster is the largest element on the home page; CSS alone would find it late.
+          Masks load in CORS mode, so the preload must be CORS too or the file downloads twice. */}
+      {isHome && (
+        <link
+          rel="preload"
+          href="/hero-poster.png"
+          as="image"
+          fetchPriority="high"
+          crossOrigin="anonymous"
+        />
+      )}
       <meta property="og:type" content={isHome ? "profile" : "website"} />
       <meta property="og:site_name" content={PERSON.name} />
       <meta property="og:title" content={meta.title} />

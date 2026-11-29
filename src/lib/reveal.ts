@@ -11,8 +11,11 @@ const REVEAL_MARGIN = "0px 0px -8% 0px";
  */
 export function enhanceReveals(): void {
   if (CSS.supports("animation-timeline: view()") || prefersReducedMotion()) return;
-  for (const element of document.querySelectorAll(".reveal")) {
-    if (isInViewport(element)) continue;
+  // Every layout read comes before the first write, so the browser lays out the page once.
+  const below = [...document.querySelectorAll(".reveal")].filter(
+    (element) => !isInViewport(element),
+  );
+  for (const element of below) {
     element.classList.add("is-pending");
     const stop = observeVisibility(
       element,

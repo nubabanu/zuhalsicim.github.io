@@ -77,7 +77,7 @@ table {
   white-space: nowrap;
 }
 
-/* Controls that only work with JavaScript; public/theme.js sets the class before the first paint. */
+/* Controls that only work with JavaScript; src/theme-boot.js sets the class before the first paint. */
 html:not(.js) .needs-js {
   display: none;
 }
