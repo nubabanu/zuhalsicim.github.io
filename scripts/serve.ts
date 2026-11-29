@@ -4,7 +4,7 @@
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { createGzip } from "node:zlib";
 
 const ROOT = "dist";
@@ -33,10 +33,22 @@ async function isFile(path: string): Promise<boolean> {
   );
 }
 
+/** The file a URL path names, or undefined for a malformed path or one that leaves dist/. */
+function fileFor(pathname: string): string | undefined {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return undefined;
+  }
+  const path = normalize(join(ROOT, decoded));
+  return path === ROOT || path.startsWith(ROOT + sep) ? path : undefined;
+}
+
 createServer((request, response) => {
   const url = new URL(request.url ?? "/", "http://localhost");
-  const path = normalize(join(ROOT, decodeURIComponent(url.pathname)));
-  if (!path.startsWith(normalize(ROOT))) {
+  const path = fileFor(url.pathname);
+  if (path === undefined) {
     response.writeHead(400).end();
     return;
   }
