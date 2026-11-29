@@ -1,0 +1,653 @@
+.intro {
+  margin-top: 3rem;
+}
+
+.intro h1 {
+  font-size: var(--step-4);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.nee {
+  display: inline-block;
+  font-size: var(--step--1);
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  vertical-align: middle;
+}
+
+.role {
+  margin-top: 1.1rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+}
+
+.place {
+  color: var(--ink-2);
+  margin-top: 0.2rem;
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  margin-top: 1.4rem;
+  max-width: 38rem;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+/* A figure: a measured value that is also the link to its proof. */
+.fig {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+}
+
+.fig:hover,
+.fig:focus-visible {
+  text-decoration-style: solid;
+}
+
+.hero {
+  margin: 3rem 0 0;
+}
+
+.hero-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+@media (min-width: 40rem) {
+  .hero-stage {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+.hero-poster,
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.8s ease;
+}
+
+.hero-poster {
+  background-color: var(--accent);
+  mask: url("/hero-poster.png") center / cover no-repeat;
+}
+
+.hero-canvas {
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.hero:not([data-sim="poster"]) .hero-canvas {
+  opacity: 1;
+}
+
+.hero:not([data-sim="poster"]) .hero-poster {
+  opacity: 0;
+}
+
+.hero-caption {
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.equation {
+  font-family: var(--mono);
+  color: var(--ink);
+  margin-right: 0.4rem;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.result {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--hair);
+}
+
+.result:first-child {
+  border-top: 0;
+  padding-top: 0.4rem;
+}
+
+.claim {
+  margin: 0;
+}
+
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.proof-label {
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card h4 {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.card h4 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card h4 a:hover {
+  text-decoration: underline;
+}
+
+.card > p:not(.card-links) {
+  flex: 1;
+  font-size: 0.97em;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.oss th,
+.oss td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.6rem 0.75rem 0;
+  border-top: 1px solid var(--hair);
+}
+
+.oss thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.oss td:first-child {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.state {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.state-merged {
+  color: var(--ok);
+}
+
+.state-merged::before {
+  content: "\25CF  ";
+  content: "\25CF  " / "";
+}
+
+.state-date {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 40rem) {
+  .oss thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .oss tr,
+  .oss td {
+    display: block;
+  }
+
+  .oss tr {
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .oss td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+}
+
+.cv {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.chart {
+  margin: 1.2rem 0 0;
+  max-width: 30rem;
+}
+
+.chart figcaption {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  margin-bottom: 0.3rem;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--mono);
+}
+
+.mark {
+  outline: none;
+}
+
+.mark-hit {
+  fill: transparent;
+  rx: 6px;
+}
+
+.mark:focus-visible .mark-hit {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.mark-name,
+.legend {
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+
+.mark-value {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.mark-source {
+  font-size: 11px;
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mark:hover .mark-source,
+.mark:focus-visible .mark-source {
+  opacity: 1;
+}
+
+.bar,
+.dot {
+  fill: var(--accent);
+  transition: opacity 0.2s ease;
+}
+
+.bar-left {
+  fill: var(--ink-3);
+}
+
+.mark:hover .bar,
+.mark:hover .dot {
+  opacity: 0.75;
+}
+
+.whisker {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.reference line {
+  stroke: var(--ink-3);
+  stroke-dasharray: 3 3;
+}
+
+.reference text {
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.live {
+  margin-top: 1.2rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.live h3 {
+  font-size: var(--step--1);
+  margin: 0 0 0.4rem;
+}
+
+.live th,
+.live td {
+  text-align: left;
+  padding: 0.2rem 1rem 0.2rem 0;
+}
+
+/* Reserves two lines, so a longer status never pushes the page down. */
+.live-status {
+  min-height: 3.2em;
+  color: var(--ink-2);
+}
+
+.segmented {
+  display: inline-flex;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+}
+
+.segmented label {
+  position: relative;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+
+.segmented input:checked + span {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.launcher {
+  font: inherit;
+  color: var(--ink-2);
+  background: none;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 0.2rem 0.4rem 0.2rem 0.75rem;
+  cursor: pointer;
+}
+
+.launcher kbd {
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: 0.8rem;
+}
+
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 20;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.status:not(:empty) {
+  opacity: 1;
+}
+
+.palette {
+  width: min(36rem, 100% - 2rem);
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    display 0.18s allow-discrete,
+    overlay 0.18s allow-discrete;
+}
+
+.palette::backdrop {
+  background: rgb(10 12 16 / 40%);
+}
+
+@starting-style {
+  .palette[open] {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+.palette-input {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.palette-input:focus {
+  outline: none;
+}
+
+.palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  max-height: min(60vh, 26rem);
+  overflow-y: auto;
+}
+
+.palette-option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.palette-option[aria-selected="true"] {
+  background: var(--bg-2);
+  color: var(--accent);
+}
+
+.palette-group {
+  flex: 0 0 6.5rem;
+  color: var(--ink-3);
+  font-size: 0.78rem;
+}
+
+.palette-empty {
+  padding: 0.6rem 1.1rem 1rem;
+  color: var(--ink-2);
+}
+
+.crumbs {
+  margin-top: 2.5rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+
+.project-head {
+  margin-top: 1.5rem;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project h1 {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 1.2rem + 2.6vw, 2.8rem);
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+.question {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  margin-top: 1.2rem;
+}
+
+.answer {
+  font-size: 1.05em;
+}
+
+.project section {
+  margin-top: 3rem;
+}
+
+.sources {
+  list-style: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  columns: 2 14rem;
+}
+
+.sources li {
+  margin: 0.3rem 0;
+  break-inside: avoid;
+}
+
+.commands {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  line-height: 1.55;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.tags li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.pager-label {
+  display: block;
+  color: var(--ink-3);
+}
+
+.pager a[rel="next"] {
+  text-align: right;
+}
+
+.not-found {
+  margin-top: 3rem;
+}
+
+.not-found h1 {
+  font-size: var(--step-4);
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,23 @@
+import type { ComponentType } from "react";
+import { Hero } from "./components/Hero.tsx";
+import { LiveResults } from "./components/LiveResults.tsx";
+import { PaletteLauncher } from "./components/PaletteLauncher.tsx";
+import { ThemeSwitch } from "./components/ThemeSwitch.tsx";
+import type { Lang } from "./data/types.ts";
+
+/**
+ * The only parts of the page that React hydrates. Everything else is static HTML: hydrating text
+ * that never changes would send every sentence a second time, inside the JavaScript.
+ */
+export const ISLANDS = {
+  hero: Hero,
+  live: LiveResults,
+  palette: PaletteLauncher,
+  theme: ThemeSwitch,
+} as const satisfies Record<string, ComponentType<{ lang: Lang }>>;
+
+export type IslandName = keyof typeof ISLANDS;
+
+export function isIslandName(name: string): name is IslandName {
+  return name in ISLANDS;
+}

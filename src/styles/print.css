@@ -1,0 +1,153 @@
+/*
+ * Printed, the home page becomes a one-page summary in two columns: who, results, projects,
+ * contributions, work and education. Everything interactive or decorative is left out.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 12mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-2: #fff;
+    --ink: #000;
+    --ink-2: #333;
+    --ink-3: #555;
+    --hair: #bbb;
+    --accent: #000;
+    --ok: #000;
+  }
+
+  body {
+    font-size: 7.6pt;
+    line-height: 1.3;
+  }
+
+  .skip,
+  .topbar,
+  .hero,
+  .chart,
+  .live,
+  .proof,
+  .card-links,
+  .status,
+  .footer,
+  #more,
+  .note,
+  .oss thead,
+  .lede {
+    display: none;
+  }
+
+  a,
+  .fig {
+    color: inherit;
+    text-decoration: none;
+    font-size: inherit;
+  }
+
+  main {
+    display: block;
+    columns: 2;
+    column-gap: 7mm;
+  }
+
+  .intro {
+    column-span: all;
+    margin: 0 0 3mm;
+  }
+
+  .intro h1 {
+    font-size: 17pt;
+  }
+
+  .role,
+  .place {
+    margin: 0.6mm 0 0;
+  }
+
+  .contact {
+    margin-top: 1mm;
+    gap: 0 4mm;
+  }
+
+  .contact a[href^="http"]::after {
+    content: " " attr(href);
+  }
+
+  section {
+    margin-top: 2.4mm;
+  }
+
+  section > h2 {
+    font-size: 7pt;
+    padding-bottom: 0.6mm;
+    margin-bottom: 1mm;
+    break-after: avoid;
+  }
+
+  section h3 {
+    font-size: 7.6pt;
+    margin: 1.2mm 0 0.6mm;
+  }
+
+  .result {
+    padding: 0.8mm 0;
+    border: 0;
+    break-inside: avoid;
+  }
+
+  .cards {
+    display: block;
+  }
+
+  .card {
+    display: block;
+    padding: 0;
+    border: 0;
+    margin: 0 0 0.8mm;
+    break-inside: avoid;
+  }
+
+  .card h4 {
+    display: inline;
+    font-size: inherit;
+    font-weight: 600;
+  }
+
+  .card h4::after {
+    content: ": ";
+  }
+
+  .card > p:not(.card-links) {
+    display: inline;
+    margin: 0;
+  }
+
+  .oss th,
+  .oss td {
+    padding: 0.4mm 1.5mm 0.4mm 0;
+    border: 0;
+  }
+
+  .state-date {
+    display: none;
+  }
+
+  ul.plain li {
+    margin: 0.5mm 0;
+    break-inside: avoid;
+  }
+
+  p {
+    margin: 0.5mm 0;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
