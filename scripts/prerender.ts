@@ -1,0 +1,48 @@
+// Turns the client build into one static HTML file per route. Runs after both Vite builds:
+// dist/ holds the client bundle and its index.html template, dist-ssr/ the server bundle.
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const DIST = "dist";
+const SERVER = "dist-ssr";
+
+/** Fonts used above the fold. Preloading them lets the text render in its final face at once. */
+const PRELOADED_FONTS = [
+  /^source-serif-4-latin-400-normal-.*\.woff2$/,
+  /^source-serif-4-latin-600-normal-.*\.woff2$/,
+  /^ibm-plex-mono-latin-400-normal-.*\.woff2$/,
+];
+
+type Server = typeof import("../src/entry-server.tsx");
+
+/** Replaces a placeholder that must occur exactly once; a changed template fails the build. */
+function fill(html: string, marker: string, value: string): string {
+  const parts = html.split(marker);
+  if (parts.length !== 2) throw new Error(`index.html must contain ${marker} exactly once`);
+  return parts.join(value);
+}
+
+const server = (await import(pathToFileURL(join(SERVER, "entry-server.js")).href)) as Server;
+const template = await readFile(join(DIST, "index.html"), "utf8");
+const assets = await readdir(join(DIST, "assets"));
+const preloads = PRELOADED_FONTS.map((pattern) => {
+  const file = assets.find((name) => pattern.test(name));
+  if (!file) throw new Error(`No built font matches ${String(pattern)}`);
+  return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`;
+}).join("");
+
+for (const page of server.renderPages()) {
+  let html = fill(template, '<html lang="en">', `<html lang="${page.lang}">`);
+  html = fill(html, "<!--security-->", server.securityTags());
+  html = fill(html, "<!--head-->", page.head + preloads);
+  html = fill(html, "<!--app-->", page.body);
+  const file = page.path.endsWith(".html")
+    ? join(DIST, page.path)
+    : join(DIST, page.path, "index.html");
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html);
+}
+
+await writeFile(join(DIST, "sitemap.xml"), server.sitemap());
+await rm(SERVER, { recursive: true });
