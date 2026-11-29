@@ -23,28 +23,32 @@
 }
 
 /*
- * Local fonts scaled to the metrics of the web fonts, so the swap from one to the other moves no
- * text. The values were measured in a browser (see DECISIONS.md, "Fonts").
+ * Local fonts scaled to the metrics of the web fonts, so the swap from one to the other moves
+ * almost no text. Measured with canvas measureText on the loaded fonts (Chrome on Windows), against
+ * Georgia and Courier New, which Windows and macOS both ship.
  */
 @font-face {
   font-family: "Serif Fallback";
-  src: local("Georgia"), local("Times New Roman");
-  size-adjust: 96%;
-  ascent-override: 95%;
-  descent-override: 30%;
+  src: local("Georgia");
+  size-adjust: 106.9%;
+  ascent-override: 97.3%;
+  descent-override: 31.8%;
   line-gap-override: 0%;
 }
 
 @font-face {
   font-family: "Mono Fallback";
-  src: local("Courier New"), local("Menlo"), local("DejaVu Sans Mono");
+  src: local("Courier New");
   size-adjust: 100%;
-  ascent-override: 102%;
-  descent-override: 27%;
+  ascent-override: 103%;
+  descent-override: 28%;
   line-gap-override: 0%;
 }
 
-/* Colours are hex on purpose: the hero simulation reads --accent and --ink-3 and parses them. */
+/*
+ * Colours are hex on purpose: the hero simulation reads --accent and --ink-3 and parses them.
+ * --ink-3 is for lines, bars and markers only; it is too faint for text.
+ */
 :root {
   color-scheme: light;
   --bg: #f7f6f2;

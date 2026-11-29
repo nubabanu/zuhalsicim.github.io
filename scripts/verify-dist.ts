@@ -1,0 +1,69 @@
+// Checks the built site for rules a unit test cannot see, because they hold for the output:
+// the security tags, the head of every page, and the content rules. Fails with one line per problem.
+import { readFile, readdir } from "node:fs/promises";
+import { join, relative } from "node:path";
+
+const DIST = "dist";
+
+/** Text that must never be published, with the reason. Matched case-insensitively. */
+const FORBIDDEN: readonly (readonly [RegExp, string])[] = [
+  [/inosoft/i, "her current employer is never named on the site"],
+  [/—/, "no em dashes in her texts"],
+  [/lorem ipsum|TODO|FIXME/i, "no placeholder text"],
+];
+
+async function filesIn(directory: string): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true, recursive: true });
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
+const problems: string[] = [];
+const files = await filesIn(DIST);
+const pages = files.filter((file) => file.endsWith(".html"));
+
+for (const file of files.filter((name) => /\.(html|js|css|xml|txt)$/.test(name))) {
+  const text = await readFile(file, "utf8");
+  for (const [pattern, reason] of FORBIDDEN) {
+    if (pattern.test(text)) problems.push(`${relative(DIST, file)}: ${reason}`);
+  }
+}
+
+for (const file of pages) {
+  const html = await readFile(file, "utf8");
+  const name = relative(DIST, file);
+  const expect = (ok: boolean, what: string) => {
+    if (!ok) problems.push(`${name}: ${what}`);
+  };
+  const csp = html.indexOf('http-equiv="Content-Security-Policy"');
+  expect(csp > 0 && csp < html.indexOf("<title>"), "the CSP meta tag comes before anything else");
+  expect(html.includes('<meta name="referrer"'), "has a referrer policy");
+  expect(/<html lang="(en|de)">/.test(html), "declares its language");
+  expect(/<title>[^<]{10,}<\/title>/.test(html), "has a title");
+  expect(/<meta name="description" content="[^"]{50,}"/.test(html), "has a description");
+  expect(!/\sstyle="/.test(html), "no inline style attributes (the CSP blocks them)");
+  expect(!html.includes("<style"), "no inline <style> (the CSP blocks it)");
+  const inlineScripts = html.match(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g);
+  expect(inlineScripts?.length === 1, "exactly one inline script, the hashed theme boot");
+  if (name !== "404.html") {
+    expect(html.includes('<link rel="canonical"'), "has a canonical link");
+    expect(html.includes('property="og:image"'), "has an Open Graph image");
+  }
+}
+
+const sitemap = await readFile(join(DIST, "sitemap.xml"), "utf8");
+for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
+  const path = `/${relative(DIST, file)
+    .replaceAll("\\", "/")
+    .replace(/index\.html$/, "")}`;
+  if (!sitemap.includes(`https://zuhalsicim.github.io${path}<`)) {
+    problems.push(`sitemap.xml: missing ${path}`);
+  }
+}
+
+if (problems.length > 0) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log(`dist/ is clean: ${String(pages.length)} pages, ${String(files.length)} files.`);

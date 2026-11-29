@@ -18,9 +18,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "verify:dist": "node scripts/verify-dist.ts",
-    "links": "node scripts/check-links.ts",
     "budget": "node scripts/check-budget.ts",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "pr-states": "node scripts/check-pr-states.ts"
   },
   "dependencies": {
     "react": "^19.2.0",

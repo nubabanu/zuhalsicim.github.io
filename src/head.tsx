@@ -84,7 +84,8 @@ function metaFor(route: Route): PageMeta {
     case "notFound":
       return {
         title: "Page not found | Zuhal Karadavut",
-        description: "This page does not exist.",
+        description:
+          "This page does not exist. The home page lists every result with its proof, in English and German.",
         lang: "en",
         index: false,
         jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Page not found" },
