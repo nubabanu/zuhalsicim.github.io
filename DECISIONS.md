@@ -25,7 +25,7 @@ app (empty HTML for crawlers) and vite-ssg-style plugins (a dependency for what 
 The content is static HTML. React hydrates only four parts that change: the theme switch, the
 command palette, the hero and the live results check (`src/islands.tsx`). Hydrating everything
 would ship every sentence twice, once in the HTML and once in the JavaScript: 95 KB gzipped,
-over the budget. With islands the home page loads 71 KB before any interaction, almost all of it
+over the budget. With islands the home page loads 72 KB before any interaction, almost all of it
 React itself. Rejected: full hydration, and Preact (the brief said React).
 
 ### No client router
@@ -44,9 +44,8 @@ Every result and project lives in `src/data/` as typed TypeScript. A figure is w
 `src/data/claims.test.ts` fails if any digit outside a figure is not a known name such as
 `q4_k_m`, if a source is missing, if a link is not a permalink (a commit-pinned file, a CI run or a
 pull request), if a project file is not pinned to that project's commit, or if the German text
-states other numbers than the English one. Rejected: zod, because nothing here is untrusted input
-read at run time; types plus a test cover it without a dependency. Rejected: Markdown or MDX,
-where a number could not be forced to carry its proof.
+states other numbers than the English one. Rejected: Markdown or MDX, where a number could not be
+forced to carry its proof.
 
 ### Numbers only from result files and CI runs
 
@@ -91,10 +90,13 @@ pages of the PDF. Rejected: a separate print page that could drift from the site
 
 ## Motion
 
-### Only transform and opacity, and never with reduced motion
+### Only transform and opacity, and nothing moves with reduced motion
 
-The browser animates those two without layout. Everything sits in
-`@media (prefers-reduced-motion: no-preference)`; with reduced motion nothing moves.
+The browser animates those two without layout. Every animation and every transform transition
+sits in `@media (prefers-reduced-motion: no-preference)` in `src/styles/motion.css`; a Playwright
+test fails if any element animates or transitions a transform under reduced motion. It found two:
+the card lift on hover and the palette dropping in. Short opacity fades stay (hover labels in the
+charts, the "copied" notice), because nothing moves in them.
 
 ### Scroll-driven reveals with an observer fallback
 
@@ -150,13 +152,28 @@ Ctrl+K or Cmd+K opens a `<dialog>`: the browser traps focus, closes it on Escape
 The input is an ARIA combobox and arrow keys move through the list. The palette is a separate 1.5 KB
 chunk fetched when it first opens. Rejected: cmdk and similar libraries.
 
-### Live results behind a flag
+### A live check against the results API
 
-`src/components/LiveResults.tsx` can ask the results API for the benchmark summary. It is off
-(`RESULTS_API.enabled` in `src/config.ts`) until the API exists. When on, it waits at most 3 s,
-accepts only an answer of the expected shape, and otherwise keeps the committed numbers; the table
-has the same rows before and after, so nothing moves. The expected answer is
-`{"precisions": [{"precision": "f16", "correct": 647, "total": 1034}, ...]}`.
+Under the accuracy result, a table prints the correct answers of all four precisions, each a figure
+linked to its result file. In the browser, `src/components/LiveResults.tsx` asks
+`GET https://zuhalsicim-results-api.hf.space/v1/sql-under-compression/summary` and compares the
+answer with the numbers the page prints: the question count, and correct, lost and gained for every
+precision (lost and gained are in the chart above the table). If they agree, the status line says
+so in one sentence; if not, it names the precisions that differ. The table keeps the proven numbers
+either way, because a number on this site must pass the data test first; `claims.test.ts` checks
+that the table's numbers are the chart's and the claims'.
+
+The answer is the one input the site reads at run time, so `src/lib/results-api.ts` checks it
+strictly: `questions` a positive integer, and every row with `precision`, `correct`,
+`accuracy_percent`, `lost`, `gained` and `sign_test_p` (between 0 and 1, or null for the
+baseline), each of the right type and in range; the baseline must be one of the rows and no
+precision may appear twice. Anything else, an HTTP error, a body that is not JSON or no answer
+within 3 s gives the fallback: the page keeps its numbers and says it could not check them. Fields
+the API adds later are ignored. The status line needs JavaScript, so a page without it never claims
+a check, and it reserves three lines, so the answer moves nothing. `RESULTS_API.enabled` in
+`src/config.ts` turns the table and the CSP permission off together. Rejected: zod, a dependency
+for one object; the parser is 40 lines with tests for a good answer, each missing field, wrong
+types, ranges and the timeout.
 
 ### Pending demos and article are not rendered
 
@@ -168,9 +185,12 @@ hidden HTML, which crawlers and link checkers still follow.
 
 ### Content-Security-Policy in a meta tag
 
-GitHub Pages cannot send headers, so the policy is the first tag in every page (`src/security.ts`):
-everything from this origin only, `connect-src` adds the results API, no objects, frames, forms,
-workers or base URL changes. `require-trusted-types-for 'script'` makes the browser refuse HTML
+GitHub Pages cannot send headers, so the policy is the first tag in every page (`src/security.ts`).
+`default-src 'none'` blocks every kind of request, and each directive after it allows one kind the
+site makes: scripts, styles, images and fonts from this origin, and `connect-src` the results API
+alone (the site fetches nothing from itself). `worker-src 'none'` is written out because workers
+fall back to `script-src`, not to `default-src`; `object-src 'none'` because scanners look for
+it. Forms and base URL changes are off too, since those two do not fall back at all. `require-trusted-types-for 'script'` makes the browser refuse HTML
 injected as strings. The only inline script, the theme boot, is allowed by its SHA-256 hash, which
 the build computes. A meta tag cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages
 sends no `X-Content-Type-Options`; the site has no forms or logins, so framing cannot trick a visitor
@@ -199,6 +219,13 @@ Vitest runs in the same Vite pipeline as the build. Playwright drives Chromium, 
 phone (Pixel 7) and Chromium with JavaScript off, and runs axe in light and dark mode. Rejected:
 Jest (a second transform setup) and Cypress (no WebKit).
 
+### Browser tests answer the API from a recording
+
+`tests/e2e/api.ts` gives every test page the API answer of 29 November 2026
+(`tests/fixtures/results-api-summary.json`, the same file the unit tests read). No browser test
+depends on the Hugging Face Space being awake, and the live-check tests route the URL again for an
+answer that differs and for no answer at all.
+
 ### A local server that behaves like GitHub Pages
 
 `scripts/serve.ts` serves `dist/` with Pages' rules (index files, trailing-slash redirects,
@@ -221,14 +248,26 @@ to write); the Nu Html Checker validates the HTML from its own image pinned by d
 review, CodeQL and Scorecard (results unpublished until the score is known) run on their own.
 Adapted: the checks and the deploy sit in one `ci.yml`, so a deploy needs every check to pass, and
 instead of the new `cache-mode` key no job uses the Actions cache at all. Every action is pinned to
-a commit SHA and every job starts with no permissions. CSS is not validated: the W3C CSS validator
-does not know scroll-driven animations or `@starting-style` yet.
+a commit SHA and every job starts with no permissions. actionlint finds nothing, and zizmor finds
+nothing above its informational level (jobs without a display name). CSS is not validated: the W3C
+CSS validator does not know scroll-driven animations or `@starting-style` yet.
+
+### Deploying from GitHub Actions, after one manual step
+
+On a push to `main` that passes every check, `ci.yml` builds `dist/`, uploads it with
+`actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`. Only the build job
+may write attestations and only the deploy job may write to Pages. One step cannot be done in code:
+in the repository's Settings, under Pages, Build and deployment, the Source must be switched from
+"Deploy from a branch" to "GitHub Actions", once, before this branch reaches `main`. Otherwise
+Pages goes on serving the files of the `main` branch as they are, which after the merge would be the
+unbuilt `index.html` template, not the site. Rejected: a `gh-pages` branch, which puts built files
+into the history.
 
 ## Budgets and constants
 
 | What                                       | Value                     | Where                                           |
 | ------------------------------------------ | ------------------------- | ----------------------------------------------- |
-| JavaScript before any interaction, gzipped | at most 90 KB (now 71 KB) | `scripts/check-budget.ts`                       |
+| JavaScript before any interaction, gzipped | at most 90 KB (now 72 KB) | `scripts/check-budget.ts`                       |
 | Lighthouse, mobile, each category          | at least 95               | `lighthouserc.json`                             |
 | Cumulative layout shift                    | below 0.05                | `lighthouserc.json`, `tests/e2e/motion.spec.ts` |
 | Largest contentful paint, simulated mobile | at most 2.5 s             | `lighthouserc.json`                             |

@@ -25,7 +25,7 @@ src/data/*.ts ─────────► src/pages/*.tsx ──► scripts/p
 Each route is rendered to static HTML at build time, so search engines and
 applicant tracking systems read the whole page without JavaScript. In the browser, React hydrates
 only the four parts that change ("islands"). The page text is not shipped a second time inside the
-JavaScript, which keeps the home page at 71 KB of gzipped JavaScript before any interaction.
+JavaScript, which keeps the home page at 72 KB of gzipped JavaScript before any interaction.
 
 ### Data with proof
 
@@ -40,11 +40,15 @@ The hero solves the damped 2D wave equation live (`src/sim/`). It draws contour 
 falls back to Canvas2D without a hardware GPU, and starts on the first interaction. Without JavaScript
 or with reduced motion, a poster rendered at build time by the same solver is shown.
 
-### Live results
+### Live check
 
-`src/components/LiveResults.tsx` can compare the committed numbers with a results
-API. It is off until the API exists; when on, it waits at most 3 s and falls back to the committed
-numbers on any error, without moving the layout.
+Under the accuracy result, `src/components/LiveResults.tsx` asks the results API
+(`zuhalsicim-results-api.hf.space`) for the benchmark summary and compares it with the numbers the
+page prints: the question count, and correct, lost and gained for each precision. It says so when
+they agree and names the precisions that differ when they do not. `src/lib/results-api.ts` refuses
+any answer that is not of the documented shape; on that, an error or no answer within 3 s, the page
+keeps its numbers and says it could not check them. The table always shows the proven numbers, and
+nothing on the page moves when the answer arrives.
 
 ### Without JavaScript
 
@@ -55,9 +59,9 @@ the language switch and the poster. JavaScript adds the theme switch, the comman
 ## Security
 
 The Content-Security-Policy sits in a `<meta>` tag, because GitHub Pages cannot set headers.
-Scripts, styles, images and fonts come from this origin only, `connect-src` adds the results API,
-objects, frames, forms and workers are off, and Trusted Types stop any string from being injected
-as HTML. The one inline script, which applies a stored theme before the first paint, is allowed by
+Everything is blocked by default; scripts, styles, images and fonts may come from this origin only,
+the one connection allowed is to the results API, objects, workers and forms are off, and Trusted
+Types stop any string from being injected as HTML. The one inline script, which applies a stored theme before the first paint, is allowed by
 its SHA-256 hash.
 
 A meta policy cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages sends no
@@ -100,8 +104,12 @@ npm run lighthouse     # mobile, at least 95 in every category, CLS below 0.05
 npm run pr-states      # open-source table against GitHub
 ```
 
+The browser tests answer the results API with a recorded answer
+(`tests/fixtures/results-api-summary.json`), so they pass without network access to it.
+
 CI (`.github/workflows/ci.yml`) runs all of these, the Nu Html Checker and an internal link check on
-every push, and deploys `main` to GitHub Pages only when all of them pass. A weekly run checks every
+every push, and deploys `main` to GitHub Pages only when all of them pass. The deploy needs the
+repository's Pages source set to "GitHub Actions" (Settings, Pages), once. A weekly run checks every
 external link and the pull request states.
 
 The reasons behind each choice are in [DECISIONS.md](DECISIONS.md).
