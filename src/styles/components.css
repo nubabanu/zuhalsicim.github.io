@@ -62,6 +62,25 @@
   text-decoration-style: solid;
 }
 
+/*
+ * During a count-up (src/lib/count-up.ts) the real text turns invisible but keeps its place and
+ * underline, and data-shown is drawn over it. The overlay has an empty alternative text, so it never
+ * reaches the accessible name.
+ */
+.fig[data-shown] {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+.fig[data-shown]::after {
+  content: attr(data-shown);
+  content: attr(data-shown) / "";
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentcolor;
+  white-space: pre;
+}
+
 .hero {
   margin: 3rem 0 0;
 }
@@ -150,7 +169,7 @@
 }
 
 .proof-label {
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -537,7 +556,7 @@
 
 .palette-group {
   flex: 0 0 6.5rem;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: 0.78rem;
 }
 
@@ -550,7 +569,7 @@
   margin-top: 2.5rem;
   font-family: var(--mono);
   font-size: var(--step--1);
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .project-head {
@@ -600,8 +619,10 @@
   break-inside: avoid;
 }
 
+/* Long commands wrap instead of scrolling, so the block needs no keyboard scrolling of its own. */
 .commands {
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 1rem 1.1rem;
   border-radius: var(--radius);
   background: var(--bg-2);
@@ -636,7 +657,7 @@
 
 .pager-label {
   display: block;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .pager a[rel="next"] {

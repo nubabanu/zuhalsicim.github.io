@@ -28,23 +28,25 @@ interface MarkProps {
   readonly name: string;
   readonly source: Source;
   readonly row: number;
-  readonly description: string;
   readonly children: ReactNode;
 }
 
-/** One row as a link to the file that proves it; hover or focus reveals that file's name. */
-function Mark({ name, source, row, description, children }: MarkProps) {
+/**
+ * One row as a link to the file that proves it; hover or focus reveals that file's name. The
+ * link's accessible name is its text in document order: name, values, then the proof.
+ */
+function Mark({ name, source, row, children }: MarkProps) {
   return (
-    <a href={source.url} className="mark" aria-label={`${name}: ${description}. ${source.label}`}>
+    <a href={source.url} className="mark">
       <g transform={`translate(0 ${String(TOP + row * ROW)})`}>
         <rect className="mark-hit" x="0" y="0" width={WIDTH} height={ROW} />
         <text className="mark-name" x="0" y={LABEL_Y}>
           {name}
         </text>
+        {children}
         <text className="mark-source" x={WIDTH} y={LABEL_Y} textAnchor="end">
           {source.label}
         </text>
-        {children}
       </g>
     </a>
   );
@@ -75,9 +77,6 @@ function ValueRows({ spec, lang, sources }: { spec: ValueChart; lang: Lang; sour
       datum.low === undefined || datum.high === undefined
         ? undefined
         : { low: datum.low, high: datum.high };
-    const description = interval
-      ? `${label} (${localizeNumbers(`${String(interval.low)} to ${String(interval.high)}`, lang)})`
-      : label;
     const valueAt = Math.max(x(interval?.high ?? datum.value), origin + MIN_BAR) + VALUE_GAP;
     return (
       <Mark
@@ -85,7 +84,6 @@ function ValueRows({ spec, lang, sources }: { spec: ValueChart; lang: Lang; sour
         name={name}
         source={sourceOf(sources, datum.source)}
         row={row}
-        description={description}
       >
         {spec.kind === "bars" ? (
           <rect
@@ -153,13 +151,7 @@ function DivergingRows({
         {`${rightName} →`}
       </text>
       {spec.data.map((pair, row) => (
-        <Mark
-          key={pair.name}
-          name={pair.name}
-          source={sourceOf(sources, pair.source)}
-          row={row}
-          description={`${String(pair.left)} ${leftName}, ${String(pair.right)} ${rightName}`}
-        >
+        <Mark key={pair.name} name={pair.name} source={sourceOf(sources, pair.source)} row={row}>
           <rect
             className="bar bar-left"
             x={centre - length(pair.left)}

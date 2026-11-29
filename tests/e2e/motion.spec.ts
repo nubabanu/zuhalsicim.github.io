@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+
+/** The site's layout-shift budget; Lighthouse checks the same number. */
+const MAX_LAYOUT_SHIFT = 0.05;
+
+test("the hero simulation runs, and pauses when it leaves the screen", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  await expect(hero).toHaveAttribute("data-sim", "running", { timeout: 10_000 });
+  await page.locator("#education").scrollIntoViewIfNeeded();
+  await expect(hero).toHaveAttribute("data-sim", "paused");
+  await page.locator("#name").scrollIntoViewIfNeeded();
+  await expect(hero).toHaveAttribute("data-sim", "running");
+});
+
+test("with reduced motion there is no simulation, only the poster", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".hero-poster")).toBeVisible();
+  await expect(page.locator(".hero canvas")).toHaveCount(0);
+  await expect(page.locator(".hero")).toHaveAttribute("data-sim", "poster");
+});
+
+test("scrolling through the whole page stays within the layout-shift budget", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "layout-shift entries exist in Chromium only");
+  await page.addInitScript(() => {
+    const shifts: number[] = [];
+    Object.assign(window, { layoutShifts: shifts });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries() as (PerformanceEntry & {
+        value: number;
+        hadRecentInput: boolean;
+      })[]) {
+        if (!entry.hadRecentInput) shifts.push(entry.value);
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.goto("/");
+  for (let step = 0; step < 14; step++) {
+    await page.evaluate(() => {
+      window.scrollBy(0, 800);
+    });
+    await page.waitForTimeout(150);
+  }
+  await page.waitForTimeout(1200);
+  const total = await page.evaluate(() =>
+    (window as unknown as { layoutShifts: number[] }).layoutShifts.reduce((a, b) => a + b, 0),
+  );
+  expect(total).toBeLessThan(MAX_LAYOUT_SHIFT);
+});
+
+test("no page scrolls sideways", async ({ page }) => {
+  for (const path of ["/", "/de/", "/projects/gpu-fleet-scheduling/"]) {
+    await page.goto(path);
+    const tooWide = await page.evaluate(() => {
+      const width = document.documentElement.clientWidth;
+      return [...document.querySelectorAll("body *")]
+        .filter((element) => element.getBoundingClientRect().right > width + 0.5)
+        .map(
+          (element) => `${element.tagName.toLowerCase()}.${element.getAttribute("class") ?? ""}`,
+        );
+    });
+    expect(tooWide, path).toEqual([]);
+  }
+});
+
+test("printed, the home page fits on one A4 page", async ({ page, browserName, isMobile }) => {
+  test.skip(browserName !== "chromium" || isMobile, "page.pdf exists in desktop Chromium only");
+  await page.goto("/");
+  await page.emulateMedia({ media: "print" });
+  const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
+  const pages = pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? [];
+  expect(pages).toHaveLength(1);
+});

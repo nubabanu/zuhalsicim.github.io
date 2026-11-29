@@ -85,7 +85,7 @@ section > h2 {
 section > h2::before {
   content: counter(section, decimal-leading-zero) "  ";
   content: counter(section, decimal-leading-zero) "  " / "";
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 section h3 {

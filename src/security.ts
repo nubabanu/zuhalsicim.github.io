@@ -18,7 +18,6 @@ export const CONTENT_SECURITY_POLICY = [
   "frame-src 'none'",
   "worker-src 'none'",
   "manifest-src 'none'",
-  "upgrade-insecure-requests",
   "require-trusted-types-for 'script'",
   "trusted-types 'none'",
 ].join("; ");

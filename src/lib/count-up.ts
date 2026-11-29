@@ -8,26 +8,31 @@ function easeOutCubic(t: number): number {
 }
 
 /**
- * Figures below the fold count up from zero the first time they scroll into view. The HTML holds
- * the exact proven text, the last frame restores it, and with reduced motion nothing changes.
- * Figures already on screen are left alone, so the first view never flickers.
+ * Figures below the fold count up from zero the first time they scroll into view. The count runs
+ * in data-shown, which CSS draws over the figure; the figure's own text never changes, so copying,
+ * printing, searching and screen readers always get the proven value. Figures already on screen,
+ * figures that wrap onto two lines, and visitors who prefer reduced motion get no count.
  */
 export function enhanceFigures(): void {
   if (prefersReducedMotion()) return;
   const lang = document.documentElement.lang === "de" ? "de" : "en";
   for (const figure of document.querySelectorAll<HTMLElement>(".fig")) {
     const text = figure.textContent;
-    if (!isCountable(text) || isInViewport(figure)) continue;
+    if (!isCountable(text) || isInViewport(figure) || figure.getClientRects().length > 1) continue;
     const frame = countUpFrame(text, lang);
-    figure.textContent = frame(0);
+    figure.dataset.shown = frame(0);
     const stop = observeVisibility(figure, (visible) => {
       if (!visible) return;
       stop();
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / COUNT_UP_MS);
-        figure.textContent = frame(easeOutCubic(progress));
-        if (progress < 1) requestAnimationFrame(tick);
+        if (progress < 1) {
+          figure.dataset.shown = frame(easeOutCubic(progress));
+          requestAnimationFrame(tick);
+        } else {
+          delete figure.dataset.shown;
+        }
       };
       requestAnimationFrame(tick);
     });

@@ -21,8 +21,8 @@
   }
 
   body {
-    font-size: 7.6pt;
-    line-height: 1.3;
+    font-size: 7.2pt;
+    line-height: 1.28;
   }
 
   .skip,
@@ -37,7 +37,11 @@
   #more,
   .note,
   .oss thead,
-  .lede {
+  .section-lede,
+  .oss td:nth-child(2),
+  .lede,
+  .cv,
+  .contact li:has(a[href$=".pdf"]) {
     display: none;
   }
 
@@ -46,6 +50,27 @@
     color: inherit;
     text-decoration: none;
     font-size: inherit;
+  }
+
+  .role,
+  .contact,
+  .oss td,
+  .state,
+  .nee {
+    font-size: inherit;
+  }
+
+  .results {
+    margin-top: 0;
+  }
+
+  /* A count-up still waiting below the fold prints its real value. */
+  .fig[data-shown] {
+    -webkit-text-fill-color: currentcolor;
+  }
+
+  .fig[data-shown]::after {
+    display: none;
   }
 
   main {

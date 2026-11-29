@@ -1,0 +1,25 @@
+import { expect, test } from "@playwright/test";
+
+test("without JavaScript the whole page is readable and nothing is hidden", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Results you can check" })).toBeVisible();
+  const results = page.locator(".result");
+  await expect(results).toHaveCount(11);
+  await results.last().scrollIntoViewIfNeeded();
+  await expect(results.last()).toBeVisible();
+  await expect(page.locator(".hero-poster")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Jump to/ })).toBeHidden();
+  await expect(page.locator(".segmented")).toBeHidden();
+});
+
+test("without JavaScript the figures show their proven values", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "3.2 points" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "0 of 252" }).first()).toBeAttached();
+});
+
+test("without JavaScript a project page is complete", async ({ page }) => {
+  await page.goto("/projects/differentiable-optics/");
+  await expect(page.getByRole("heading", { name: "Reproduce it" })).toBeVisible();
+  await expect(page.locator("pre.commands")).toContainText("python -m scripts.run_design");
+});

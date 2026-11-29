@@ -13,12 +13,11 @@ describe("Chart", () => {
     for (const link of links) expect(urls.has(link.getAttribute("href") ?? "")).toBe(true);
   });
 
-  it("names value and source in each link, in German format on the German page", () => {
+  it("puts name, German-formatted value and proof in each link, in that order", () => {
     const project = projectList.find((p) => p.slug === "table-aware-chunking");
     if (!project) throw new Error("table-aware-chunking is missing");
     render(<Chart spec={project.chart} lang="de" sources={project.sources} />);
-    expect(
-      screen.getByRole("link", { name: /vs\. fest, 128 Tokens: \+11,7 \(8,1 to 15,3\)/ }),
-    ).toBeTruthy();
+    const link = screen.getAllByRole("link")[1];
+    expect(link?.textContent).toBe("vs. fest, 128 Tokens+11,7results/comparisons.json");
   });
 });

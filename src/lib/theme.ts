@@ -10,15 +10,18 @@ const STORAGE_KEY = "theme";
 
 const listeners = new Set<() => void>();
 
+/** Set by setTheme; until then the choice is whatever public/theme.js applied. */
+let chosen: ThemeChoice | undefined;
+
 function current(): ThemeChoice {
-  const stored = document.documentElement.dataset.theme;
-  return stored === "light" || stored === "dark" ? stored : "system";
+  if (chosen) return chosen;
+  const applied = document.documentElement.dataset.theme;
+  return applied === "light" || applied === "dark" ? applied : "system";
 }
 
-function apply(choice: ThemeChoice): void {
+function paint(choice: ThemeChoice): void {
   if (choice === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = choice;
-  for (const listener of listeners) listener();
 }
 
 function persist(choice: ThemeChoice): void {
@@ -30,14 +33,20 @@ function persist(choice: ThemeChoice): void {
   }
 }
 
+/**
+ * The choice changes at once, so controls show it immediately; only repainting the page runs
+ * inside a view transition, which cross-fades the old colours into the new ones.
+ */
 export function setTheme(choice: ThemeChoice): void {
+  chosen = choice;
   persist(choice);
+  for (const listener of listeners) listener();
   if ("startViewTransition" in document && !prefersReducedMotion()) {
     document.startViewTransition(() => {
-      apply(choice);
+      paint(choice);
     });
   } else {
-    apply(choice);
+    paint(choice);
   }
 }
 
