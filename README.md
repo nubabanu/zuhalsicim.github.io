@@ -67,7 +67,7 @@ framing it cannot trick a visitor into an action. Pages enforces HTTPS.
 There is no third-party code: no analytics, no tracking, no CDN, no external fonts, and so nothing
 to consent to.
 
-The lockfile is committed and `npm audit --omit=dev` is clean. Dependencies were installed with a
+The lockfile is committed and `npm audit` is clean. Dependencies were installed with a
 two-week delay and Dependabot waits seven days before proposing a release. Every GitHub Action is
 pinned to a commit SHA, every job starts with no permissions, and each deployed page and the CV carry
 a signed build attestation (`gh attestation verify index.html --repo zuhalsicim/zuhalsicim.github.io`).

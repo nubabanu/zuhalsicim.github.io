@@ -185,10 +185,11 @@ is `strict-origin-when-cross-origin`. There is nothing to ask consent for.
 
 ### Dependencies installed with a two-week delay
 
-The first install used `npm install --before=2026-11-15`, so no package was younger than two weeks;
-Dependabot waits seven days (`cooldown`). A hijacked release is usually found within days. The
-lockfile is committed; `npm audit --omit=dev` is clean. The development tools report advisories in
-transitive packages of `@lhci/cli` and `typescript-eslint` that never reach the site.
+The first install used `npm install --before=2026-11-15`, so no package was younger than two
+weeks; Dependabot waits seven days (`cooldown`). A hijacked release is usually found within days.
+One exception: `npm audit fix` then moved typescript-eslint to 8.74.0 (six days old) and a few
+transitive packages of `@lhci/cli` to patched versions, because fixing known advisories outweighs
+the waiting rule. The lockfile is committed and `npm audit` is clean, including development tools.
 
 ## Tests and CI
 
