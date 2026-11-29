@@ -9,8 +9,8 @@ export const gpuFleetScheduling: Project = {
   area: "science",
   commit,
   summary: {
-    en: "Replaying Alibaba's GPU cluster trace: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main}, in a simulator first checked against queueing theory.",
-    de: "Replay des GPU-Cluster-Traces von Alibaba: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit um {53 %|main}, in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe.",
+    en: "Replaying Alibaba's GPU cluster trace: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} at benchmark GPU speeds, in a simulator first checked against queueing theory.",
+    de: "Replay des GPU-Cluster-Traces von Alibaba: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit bei Benchmark-Geschwindigkeiten um {53 %|main}, in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe.",
   },
   question:
     "On a fleet that mixes old and new GPUs, how much sooner do jobs finish when the scheduler knows which job runs best on which GPU type?",
