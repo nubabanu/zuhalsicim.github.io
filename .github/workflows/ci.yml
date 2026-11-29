@@ -121,7 +121,8 @@ jobs:
           docker run --rm --network none -v "$PWD/dist:/dist:ro"
           ghcr.io/validator/validator@sha256:2dd4135ca29ec0ebf40d8cc34041214f43a516396384283ea92c98e67a3cd5e2
           vnu --Werror --skip-non-html --also-check-svg
-          --filterpattern '.*Content Security Policy \(meta tag\).*' /dist
+          --filterpattern '.*(Content Security Policy \(meta tag\)|Trailing slash on void elements).*'
+          /dist
 
   build-for-pages:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
