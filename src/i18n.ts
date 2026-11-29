@@ -91,7 +91,7 @@ const de: Strings = {
   themeSystem: "System",
   themeLight: "Hell",
   themeDark: "Dunkel",
-  palette: "Springe zu",
+  palette: "Springen zu",
   paletteLabel: "Zu einem Abschnitt, Projekt oder einer Aktion springen",
   paletteEmpty: "Kein Treffer.",
   copyEmail: "E-Mail-Adresse kopieren",
