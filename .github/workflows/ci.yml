@@ -114,6 +114,8 @@ jobs:
       # Its Content Security Policy messages are filtered: it checks the meta policy against file:
       # URLs, where 'self' matches nothing and script hashes are not applied. A browser test
       # (tests/e2e/csp.spec.ts) fails on any real violation instead.
+      # The note on trailing slashes is filtered too: React writes void tags as <meta />, which HTML
+      # allows; the checker reports it as info, not as an error.
       - name: Nu Html Checker
         run: >-
           docker run --rm --network none -v "$PWD/dist:/dist:ro"
