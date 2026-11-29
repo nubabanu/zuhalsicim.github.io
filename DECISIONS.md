@@ -254,7 +254,7 @@ Adapted: the checks and the deploy sit in one `ci.yml`, so a deploy needs every 
 instead of the new `cache-mode` key no job uses the Actions cache at all. Every action is pinned to
 a commit SHA and every job starts with no permissions. actionlint finds nothing, and zizmor finds
 nothing above its informational level (jobs without a display name). CSS is not validated: the W3C
-CSS validator does not know scroll-driven animations or `@starting-style` yet.
+CSS validator does not know scroll-driven animations or `@starting-style` yet. The Nu Html Checker's Content Security Policy messages are filtered: it checks the meta policy against `file:` URLs, where `'self'` matches nothing and script hashes are not applied, so it flags the site's own files. `tests/e2e/csp.spec.ts` listens for real `securitypolicyviolation` events in each browser on three pages and fails on any.
 
 ### Deploying from GitHub Actions, after one manual step
 

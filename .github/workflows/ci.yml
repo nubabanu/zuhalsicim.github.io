@@ -111,11 +111,15 @@ jobs:
       # The checker behind validator.w3.org, from its own image pinned by digest (vnu 26.11.28).
       # --Werror fails on warnings too, the same zero-warnings rule as ESLint. CSS is not checked:
       # the W3C CSS validator does not know scroll-driven animations or @starting-style yet.
+      # Its Content Security Policy messages are filtered: it checks the meta policy against file:
+      # URLs, where 'self' matches nothing and script hashes are not applied. A browser test
+      # (tests/e2e/csp.spec.ts) fails on any real violation instead.
       - name: Nu Html Checker
         run: >-
           docker run --rm --network none -v "$PWD/dist:/dist:ro"
           ghcr.io/validator/validator@sha256:2dd4135ca29ec0ebf40d8cc34041214f43a516396384283ea92c98e67a3cd5e2
-          vnu --Werror --skip-non-html --also-check-svg /dist
+          vnu --Werror --skip-non-html --also-check-svg
+          --filterpattern '.*Content Security Policy \(meta tag\).*' /dist
 
   build-for-pages:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
