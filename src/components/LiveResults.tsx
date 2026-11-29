@@ -80,8 +80,8 @@ export function LiveResults({ lang }: { lang: Lang }) {
       fetch,
       `${RESULTS_API.origin}/v1/sql-under-compression/summary`,
       RESULTS_API.timeoutMs,
-    ).then((result) => {
-      if (current) setCheck(result);
+    ).then((answer) => {
+      if (current) setCheck(answer);
     });
     return () => {
       current = false;

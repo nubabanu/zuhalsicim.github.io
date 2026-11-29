@@ -28,7 +28,7 @@ const COMPRESSED = new Set([".png", ".woff2", ".pdf"]);
 
 async function isFile(path: string): Promise<boolean> {
   return stat(path).then(
-    (info) => info.isFile(),
+    (stats) => stats.isFile(),
     () => false,
   );
 }

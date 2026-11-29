@@ -2,8 +2,8 @@ import type { Localized, ProjectSlug } from "./types.ts";
 
 /**
  * Content that is prepared but not public yet. Nothing here is rendered until `live` is true, so the
- * site never links to a Space or an article that does not exist. Turn an entry on after its upload,
- * then run `npm run links` to prove the link answers.
+ * site never links to a Space or an article that does not exist. Turn an entry on after its upload;
+ * the weekly CI run then checks that its link answers.
  */
 export interface Demo {
   readonly space: string;
