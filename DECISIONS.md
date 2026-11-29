@@ -168,7 +168,7 @@ strictly: `questions` a positive integer, and every row with `precision`, `corre
 `accuracy_percent`, `lost`, `gained` and `sign_test_p` (between 0 and 1, or null for the
 baseline), each of the right type and in range; the baseline must be one of the rows and no
 precision may appear twice. Anything else, an HTTP error, a body that is not JSON or no answer
-within 3 s gives the fallback: the page keeps its numbers and says it could not check them. Fields
+within 8 s gives the fallback: the page keeps its numbers and says it could not check them. Why 8 s: in a test, 2 of 13 first visits took longer than 3 s to reach the Hugging Face Space, while normal answers take 0.3 to 0.4 s; the table sits below the first screen, so the longer wait is never seen. Fields
 the API adds later are ignored. The status line needs JavaScript, so a page without it never claims
 a check, and it reserves three lines, so the answer moves nothing. `RESULTS_API.enabled` in
 `src/config.ts` turns the table and the CSP permission off together. Rejected: zod, a dependency
@@ -278,6 +278,6 @@ into the history.
 | Total blocking time, simulated mobile      | at most 200 ms            | `lighthouserc.json`                             |
 | Printed home page                          | one A4 page               | `tests/e2e/motion.spec.ts`                      |
 | Count-up duration                          | 900 ms                    | `src/config.ts`                                 |
-| Results API timeout                        | 3 s                       | `src/config.ts`                                 |
+| Results API timeout                        | 8 s                       | `src/config.ts`                                 |
 | Simulation grid, Courant number, damping   | 160 cells, 0.5, 0.006     | `src/sim/settings.ts`                           |
 | Contour levels, gain, thresholds           | 5, 4, 0.03 to 0.22        | `src/sim/contour.ts`                            |

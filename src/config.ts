@@ -16,7 +16,7 @@ export const RESULTS_API: ResultsApi = {
   origin: RESULTS_API_ORIGIN,
   summaryUrl: `${RESULTS_API_ORIGIN}/v1/sql-under-compression/summary`,
   enabled: true,
-  timeoutMs: 3000,
+  timeoutMs: 8000,
 };
 
 /** Count-up length for a figure entering the viewport. Long enough to see, short enough not to wait for. */
