@@ -172,7 +172,7 @@ within 3 s gives the fallback: the page keeps its numbers and says it could not 
 the API adds later are ignored. The status line needs JavaScript, so a page without it never claims
 a check, and it reserves three lines, so the answer moves nothing. `RESULTS_API.enabled` in
 `src/config.ts` turns the table and the CSP permission off together. Rejected: zod, a dependency
-for one object; the parser is 40 lines with tests for a good answer, each missing field, wrong
+for one object; the parser is about 40 lines, with tests for a good answer, each missing field, wrong
 types, ranges and the timeout.
 
 ### Pending demos and article are not rendered
