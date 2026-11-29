@@ -24,6 +24,30 @@ test("with reduced motion there is no simulation, only the poster", async ({ pag
   await expect(page.locator(".hero")).toHaveAttribute("data-sim", "poster");
 });
 
+test("with reduced motion nothing moves: no animation, no transform transition", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll("*")]
+      .filter((element) => {
+        const style = getComputedStyle(element);
+        const durations = style.transitionDuration.split(", ");
+        const transitions = style.transitionProperty
+          .split(", ")
+          .some(
+            (property, at) =>
+              /^(all|transform|translate|scale|rotate)$/.test(property) &&
+              Number.parseFloat(durations[at % durations.length] ?? "0") > 0,
+          );
+        return transitions || style.animationName !== "none";
+      })
+      .map((element) => `${element.tagName.toLowerCase()}.${element.getAttribute("class") ?? ""}`),
+  );
+  expect(moving).toEqual([]);
+});
+
 test("scrolling through the whole page stays within the layout-shift budget", async ({
   page,
   browserName,

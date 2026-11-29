@@ -32,6 +32,30 @@
     }
   }
 
+  .card {
+    transition: transform 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  /* The palette drops in when it opens; display and overlay keep it on screen while it does. */
+  .palette {
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      display 0.18s allow-discrete,
+      overlay 0.18s allow-discrete;
+  }
+
+  @starting-style {
+    .palette[open] {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+
   /* The fallback in src/lib/reveal.ts adds is-pending below the fold and removes it on entry. */
   .reveal {
     transition:
