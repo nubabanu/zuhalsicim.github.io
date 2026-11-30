@@ -101,6 +101,12 @@ export function Home({ lang }: { lang: Lang }) {
             <a href={PERSON.huggingface}>Hugging Face</a>
           </li>
           <li>
+            <a href={PERSON.xing}>XING</a>
+          </li>
+          <li>
+            <a href={PERSON.devto}>DEV</a>
+          </li>
+          <li>
             <a href={PERSON.cv}>{t.cvPdf}</a>
           </li>
         </ul>
