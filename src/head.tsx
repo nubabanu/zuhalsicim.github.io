@@ -17,8 +17,13 @@ interface PageMeta {
 const PERSON_LD = {
   "@type": "Person",
   name: PERSON.name,
+  givenName: "Zuhal",
+  familyName: "Karadavut",
   alternateName: `Zuhal ${PERSON.birthName}`,
   jobTitle: "ML engineer",
+  // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
+  description:
+    "ML engineer in Marburg, Germany, working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp and SciPy.",
   url: `${SITE_URL}/`,
   email: `mailto:${PERSON.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },
