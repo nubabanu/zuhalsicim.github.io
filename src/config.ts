@@ -1,4 +1,4 @@
-export const SITE_URL = "https://zuhalsicim.github.io";
+export const SITE_URL = "https://zuhalsicimkaradavut.com";
 
 /** Proves the site to Google Search Console; removing it ends the verification. */
 export const GOOGLE_SITE_VERIFICATION = "GSzl7kOXkrBUzqJcpH-JeodJ7YrAIsmxn5AVuvnE_yg";

@@ -30,7 +30,7 @@ for (const path of PAGES) {
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `https://zuhalsicim.github.io${path}`,
+      `https://zuhalsicimkaradavut.com${path}`,
     );
     await page.waitForLoadState("networkidle");
     expect(problems).toEqual([]);

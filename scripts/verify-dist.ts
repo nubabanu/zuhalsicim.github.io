@@ -4,7 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const DIST = "dist";
-const SITE = "https://zuhalsicim.github.io";
+const SITE = "https://zuhalsicimkaradavut.com";
 
 /** Text that must never be published, with the reason. Matched case-insensitively. */
 const FORBIDDEN: readonly (readonly [RegExp, string])[] = [

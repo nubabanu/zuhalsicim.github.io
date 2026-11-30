@@ -16,11 +16,11 @@ test("hreflang links point both ways", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
       "href",
-      "https://zuhalsicim.github.io/",
+      "https://zuhalsicimkaradavut.com/",
     );
     await expect(page.locator('link[rel="alternate"][hreflang="de"]')).toHaveAttribute(
       "href",
-      "https://zuhalsicim.github.io/de/",
+      "https://zuhalsicimkaradavut.com/de/",
     );
   }
 });
