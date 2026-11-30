@@ -1,4 +1,4 @@
-import { SITE_URL } from "./config.ts";
+import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { PERSON } from "./data/profile.ts";
 import { PROJECTS } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
@@ -112,6 +112,7 @@ export function Head({ route }: { route: Route }) {
       {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
       {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
       {isHome && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
+      {isHome && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
       {/* The hero poster is the largest element on the home page; CSS alone would find it late.
           Masks load in CORS mode, so the preload must be CORS too or the file downloads twice. */}
       {isHome && (

@@ -1,5 +1,8 @@
 export const SITE_URL = "https://zuhalsicim.github.io";
 
+/** Proves the site to Google Search Console; removing it ends the verification. */
+export const GOOGLE_SITE_VERIFICATION = "GSzl7kOXkrBUzqJcpH-JeodJ7YrAIsmxn5AVuvnE_yg";
+
 interface ResultsApi {
   /** The only origin besides the site's own that the page may contact; the CSP allows it alone. */
   readonly origin: string;
