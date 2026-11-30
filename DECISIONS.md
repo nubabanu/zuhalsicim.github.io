@@ -334,7 +334,10 @@ The ESLint 10 and Node 26 update of 30 November used `--before=2026-11-24`, the 
 
 Vitest runs in the same Vite pipeline as the build. Playwright drives Chromium, Firefox, WebKit, a
 phone (Pixel 7) and Chromium with JavaScript off, and runs axe in light and dark mode. Rejected:
-Jest (a second transform setup) and Cypress (no WebKit).
+Jest (a second transform setup) and Cypress (no WebKit). A failed browser test keeps a screenshot
+of the page, which CI uploads with the report: Linux WebKit and Firefox do not behave like the
+browsers on every development machine (Playwright's WebKit on Windows has no OffscreenCanvas), so
+a CI failure has to show what was on screen.
 
 ### ESLint 10 with the maintained jsx-a11y fork, Node 26 in every job
 

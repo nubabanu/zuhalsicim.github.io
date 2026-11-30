@@ -14,11 +14,21 @@ interface Share {
 }
 
 /**
+ * The band as on screen. A screenshot of the window, cut to the band: WebKit leaves a canvas that a
+ * worker draws out of a screenshot of the element alone, though it shows it on screen.
+ */
+async function shot(page: Page): Promise<Buffer> {
+  const clip = await page.locator(".automaton-stage").boundingBox();
+  if (!clip) throw new Error("The band has no box");
+  return page.screenshot({ clip });
+}
+
+/**
  * Screenshots the band and measures the part from `from` to `to` of its width. The PNG is decoded
  * in the page from a Blob, which needs no request, so the page's CSP does not get in the way.
  */
 async function measure(page: Page, from: number, to: number): Promise<Share> {
-  const png = await page.locator(".automaton-stage").screenshot();
+  const png = await shot(page);
   return page.evaluate(
     async ({ base64, from, to, edge }) => {
       const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
@@ -69,9 +79,9 @@ test("the band ends grown in every browser, animated or as the still", async ({ 
   expect(grown.lit).toBeGreaterThan(0.15);
   expect(grown.orange).toBe(0);
   // Grown means it no longer moves: two screenshots a moment apart are the same.
-  const first = await page.locator(".automaton-stage").screenshot();
+  const first = await shot(page);
   await page.waitForTimeout(400);
-  expect((await page.locator(".automaton-stage").screenshot()).equals(first)).toBe(true);
+  expect((await shot(page)).equals(first)).toBe(true);
 });
 
 test("the band grows from one cell, left to right", async ({ page }) => {
@@ -91,9 +101,9 @@ test("with reduced motion the band is a still frame, drawn without a worker", as
   await expect(page.locator(".automaton-poster")).toBeVisible();
   await expect(page.locator(".automaton canvas")).toHaveCount(0);
   expect((await measure(page, 0.5, 1)).lit).toBeGreaterThan(0.15);
-  const first = await page.locator(".automaton-stage").screenshot();
+  const first = await shot(page);
   await page.waitForTimeout(600);
-  expect((await page.locator(".automaton-stage").screenshot()).equals(first)).toBe(true);
+  expect((await shot(page)).equals(first)).toBe(true);
   await expect(page.locator(".automaton")).toHaveAttribute("data-band", "idle");
 });
 
