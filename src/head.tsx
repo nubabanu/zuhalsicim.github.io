@@ -41,6 +41,13 @@ const PERSON_LD = {
   sameAs: [PERSON.github, PERSON.linkedin, PERSON.huggingface, PERSON.xing, PERSON.devto],
 };
 
+/** The home page is about one person: Google's profile-page type with that person as its main entity. */
+const PROFILE_PAGE_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: PERSON_LD,
+};
+
 function metaFor(route: Route): PageMeta {
   switch (route.page) {
     case "home":
@@ -52,7 +59,7 @@ function metaFor(route: Route): PageMeta {
               "ML engineer in Marburg, Germany. Results with their proof: a change merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, simulators checked against exact solutions.",
             lang: "en",
             index: true,
-            jsonLd: { "@context": "https://schema.org", ...PERSON_LD },
+            jsonLd: PROFILE_PAGE_LD,
           }
         : {
             title:
@@ -61,7 +68,7 @@ function metaFor(route: Route): PageMeta {
               "ML Engineer in Marburg. Ergebnisse mit Beleg: eine in llama.cpp gemergte Änderung, 4-Bit-Genauigkeit von LLMs auf 1.034 Fragen gemessen, Simulatoren gegen exakte Lösungen geprüft.",
             lang: "de",
             index: true,
-            jsonLd: { "@context": "https://schema.org", ...PERSON_LD },
+            jsonLd: PROFILE_PAGE_LD,
           };
     case "project": {
       const project = PROJECTS[route.slug];

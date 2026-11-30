@@ -185,7 +185,8 @@ hidden HTML, which crawlers and link checkers still follow.
 
 ### One Person record that names every profile
 
-The home page carries one JSON-LD `Person` with my name, my birth name as `alternateName` (my
+The home page carries one JSON-LD `ProfilePage` (Google's type for a page about one person) whose
+main entity is a `Person` with my name, my birth name as `alternateName` (my
 usernames still read "sicim") and a `sameAs` list of the profiles that link back here: GitHub,
 LinkedIn, Hugging Face, XING and DEV. Search engines use those two-way links to treat the profiles as
 one person. A profile that does not link back is left out of the list.
