@@ -63,6 +63,8 @@ if (robotsLines.join("\n") !== expectedRobots.join("\n")) {
 }
 
 const sitemap = await readFile(join(DIST, "sitemap.xml"), "utf8");
+const llms = await readFile(join(DIST, "llms.txt"), "utf8");
+if (!llms.startsWith("# ")) problems.push("llms.txt: must open with a title");
 for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
   const path = `/${relative(DIST, file)
     .replaceAll("\\", "/")
@@ -70,6 +72,8 @@ for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
   if (!sitemap.includes(`${SITE}${path}<`)) {
     problems.push(`sitemap.xml: missing ${path}`);
   }
+  // llms.txt tells language models what the pages tell people, so it has to name every page too.
+  if (!llms.includes(`(${SITE}${path})`)) problems.push(`llms.txt: missing ${path}`);
 }
 
 if (problems.length > 0) {

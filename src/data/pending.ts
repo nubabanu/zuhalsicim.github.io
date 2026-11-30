@@ -16,7 +16,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/sql-under-compression-explorer",
     project: "sql-under-compression",
-    live: false,
+    live: true,
     what: {
       en: "Every answer of the four precisions, question by question, with the paired comparison.",
       de: "Jede Antwort der vier Präzisionen, Frage für Frage, mit dem gepaarten Vergleich.",
@@ -25,7 +25,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/cooling-surrogate",
     project: "cooling-surrogate",
-    live: false,
+    live: true,
     what: {
       en: "Ask the surrogate and the solver the same question and see where the gate sends it.",
       de: "Surrogat und Solver dieselbe Frage stellen und sehen, wohin das Gate sie schickt.",
@@ -34,7 +34,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/gpu-fleet-scheduling",
     project: "gpu-fleet-scheduling",
-    live: false,
+    live: true,
     what: {
       en: "Replay two days of the trace under two schedulers side by side.",
       de: "Zwei Tage des Traces unter zwei Schedulern nebeneinander abspielen.",
@@ -43,7 +43,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/release-gate",
     project: "release-gate",
-    live: false,
+    live: true,
     what: {
       en: "The release gate on the real benchmark files: change the policy and watch the decision.",
       de: "Das Release-Gate auf den echten Benchmark-Dateien: die Policy ändern und die Entscheidung beobachten.",
@@ -57,5 +57,13 @@ export interface Article {
   readonly published: string;
 }
 
-/** Set once the article is online. */
-export const ARTICLE: Article | null = null;
+/** Set once the article is online. The copy on DEV names this URL as its canonical one. */
+export const ARTICLE: Article | null = {
+  url: "https://huggingface.co/blog/ZuhalSicim/4-bit-loss-200-questions-could-not-see",
+  // The article is in English, so the German page keeps its title and says so.
+  title: {
+    en: "The 4-bit loss that 200 test questions could not see",
+    de: "The 4-bit loss that 200 test questions could not see (auf Englisch)",
+  },
+  published: "2026-11-29",
+};

@@ -7,6 +7,8 @@ import { Head } from "./head.tsx";
 import { ROUTES, langOf, pathOf } from "./routes.ts";
 import { REFERRER_POLICY, contentSecurityPolicy } from "./security.ts";
 
+export { llmsTxt } from "./llms.ts";
+
 export interface Page {
   readonly path: string;
   readonly lang: string;

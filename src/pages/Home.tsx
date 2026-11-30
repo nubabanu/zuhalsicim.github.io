@@ -164,7 +164,10 @@ export function Home({ lang }: { lang: Lang }) {
         <section id="article" aria-labelledby="article-title">
           <h2 id="article-title">{t.article}</h2>
           <p>
-            <a href={ARTICLE.url}>{ARTICLE.title[lang]}</a>, {formatDate(ARTICLE.published, lang)}
+            <a href={ARTICLE.url} hrefLang="en">
+              {ARTICLE.title[lang]}
+            </a>
+            , {formatDate(ARTICLE.published, lang)}
           </p>
         </section>
       )}
