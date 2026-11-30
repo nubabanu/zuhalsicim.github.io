@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/zuhalsicim/zuhalsicim.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/zuhalsicim.github.io/actions/workflows/ci.yml)
 
-My site: results from my projects, each number a link to the file, CI run or pull request it comes
+My site, live at [zuhalsicimkaradavut.com](https://zuhalsicimkaradavut.com): results from my projects, each number a link to the file, CI run or pull request it comes
 from. English at `/`, German at `/de/`, one page per project under `/projects/<name>/`.
 
 The rule the site is built around is that a number without its proof cannot be published. A test
