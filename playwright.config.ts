@@ -7,7 +7,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
-  use: { baseURL: `http://localhost:${String(PORT)}` },
+  // A failed test keeps a screenshot of the page, so CI failures in browsers that do not run on
+  // every machine (Firefox and WebKit on Linux) show what was on screen.
+  use: { baseURL: `http://localhost:${String(PORT)}`, screenshot: "only-on-failure" },
   webServer: {
     command: "node scripts/serve.ts",
     url: `http://localhost:${String(PORT)}/`,

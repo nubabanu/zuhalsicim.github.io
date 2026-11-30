@@ -84,7 +84,8 @@ export function startAutomaton(
     send({ type: "visible", visible });
   });
   const onClick = (event: MouseEvent) => {
-    send({ type: "flip", x: event.offsetX, y: event.offsetY });
+    const box = canvas.getBoundingClientRect();
+    send({ type: "flip", x: event.clientX - box.left, y: event.clientY - box.top });
   };
   canvas.addEventListener("click", onClick);
 

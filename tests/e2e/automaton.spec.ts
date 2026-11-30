@@ -138,10 +138,15 @@ test("clicking the grown band flips a cell and shows what changes", async ({ pag
   await expect(band).toHaveAttribute("data-band", "done", { timeout: GROWN_WITHIN });
   const box = await page.locator(".automaton-stage").boundingBox();
   if (!box) throw new Error("The band has no box");
-  await page.locator(".automaton-stage").click({
-    position: { x: box.width * 0.4, y: box.height * 0.4 },
+  // A dispatched click: a real one is also the page's first interaction and starts the wave hero,
+  // whose start-up blocks the main thread of CI's software-rendered Firefox and WebKit for
+  // seconds, longer than the flip is shown, so no screenshot would come in time.
+  await page.locator(".automaton-canvas").dispatchEvent("click", {
+    clientX: box.x + box.width * 0.4,
+    clientY: box.y + box.height * 0.4,
   });
-  await expect.poll(async () => (await measure(page, 0.4, 1)).orange).toBeGreaterThan(0.05);
+  await page.waitForTimeout(500);
+  expect((await measure(page, 0.4, 1)).orange).toBeGreaterThan(0.05);
   // The change fades out again.
   await expect.poll(async () => (await measure(page, 0.4, 1)).orange, { timeout: 6000 }).toBe(0);
 });
