@@ -1,5 +1,5 @@
 /**
- * Shared by the worker that draws the band, the build-time poster and src/styles/automaton.css;
+ * Shared by the code that draws the band, the build-time poster and src/styles/automaton.css;
  * src/automaton/settings.test.ts checks that the stylesheet and the poster agree with these.
  */
 export const AUTOMATON = {
@@ -18,7 +18,7 @@ export const AUTOMATON = {
   /** A flipped cell's consequences sweep to the right edge this fast, stay, then fade. */
   flip: { generationsPerSecond: 260, holdSeconds: 1.4, fadeSeconds: 0.9 },
   /** The cells a flip changed, drawn over the pattern. */
-  flipColour: "#ffb44c",
+  flipColour: [255, 180, 76] as const,
   /** The tallest band the stylesheet allows, in CSS pixels (17rem); the poster covers it. */
   maxHeight: 272,
   /** The widest screen the poster covers, in CSS pixels; wider bands end in plain gradient. */

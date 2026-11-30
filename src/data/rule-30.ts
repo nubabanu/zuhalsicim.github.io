@@ -36,7 +36,7 @@ export const RULE_SECTION: Localized<RuleSectionText> = {
       ". I love physics, mathematics and simulation, and this is the clearest example I know of a simple law producing complex behaviour. That is why it is on my page.",
     flip: "Click or tap the band to flip one cell. The cells that change as a result turn orange. The change moves down by exactly one row per generation, because a cell always flips when its left neighbour flips. Upward it spreads more slowly. Nothing spreads faster than one cell per generation, since a cell only sees its neighbours.",
     built:
-      "A web worker computes the rule and draws it on an OffscreenCanvas, so the page's main thread does no work for it. It stops when it is off screen. With reduced motion or without JavaScript you see a still of the same rule, rendered when the site is built.",
+      "Your browser computes the band and draws it once. The growth is an animation that the browser's compositor runs, so nothing is drawn again while it grows, and it pauses when it is off screen. With reduced motion or without JavaScript you see a still of the same rule, rendered when the site is built.",
     code: "Code and tests",
   },
   de: {
@@ -54,7 +54,7 @@ export const RULE_SECTION: Localized<RuleSectionText> = {
       ". Ich liebe Physik, Mathematik und Simulation, und das ist das klarste Beispiel, das ich kenne, für ein einfaches Gesetz mit komplexem Verhalten. Deshalb steht es auf meiner Seite.",
     flip: "Ein Klick oder Tippen auf das Band kippt eine Zelle. Die Zellen, die sich dadurch ändern, werden orange. Nach unten wandert die Änderung um genau eine Zeile pro Generation, denn eine Zelle kippt immer, wenn ihr linker Nachbar kippt. Nach oben breitet sie sich langsamer aus. Schneller als eine Zelle pro Generation breitet sich nichts aus, weil jede Zelle nur ihre Nachbarn sieht.",
     built:
-      "Ein Web Worker berechnet die Regel und zeichnet sie auf ein OffscreenCanvas, sodass der Haupt-Thread der Seite nichts dafür tut. Außerhalb des Bildschirms hält er an. Bei reduzierter Bewegung oder ohne JavaScript erscheint ein Standbild derselben Regel, berechnet beim Bauen der Seite.",
+      "Der Browser berechnet das Band und zeichnet es einmal. Das Wachsen ist eine Animation, die der Compositor des Browsers abspielt; dabei wird nichts neu gezeichnet, und außerhalb des Bildschirms hält sie an. Bei reduzierter Bewegung oder ohne JavaScript erscheint ein Standbild derselben Regel, berechnet beim Bauen der Seite.",
     code: "Code und Tests (englisch)",
   },
 };

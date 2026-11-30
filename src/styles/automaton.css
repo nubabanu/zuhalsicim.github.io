@@ -1,11 +1,12 @@
 /*
  * The Rule 30 band at the top of the home page (src/components/Automaton.tsx) and the table that
- * explains it. The band spans the page, a gradient from navy to the accent's cobalt; the worker
- * draws the cells in white over it. No text sits over cells: the label is in the bottom left
- * corner, where the cells, which spread from the first one at 45 degrees, never reach.
+ * explains it. The band spans the page, a gradient from navy to the accent's cobalt, with the
+ * cells in white over it. No text sits over cells: the label is in the bottom left corner, where
+ * the cells, which spread from the first one at 45 degrees, never reach.
  *
  * Values that must match src/automaton/settings.ts (settings.test.ts checks them): the apex at
- * 22cqw, the first cell's row centred, a 4px pitch with 3px cells, the poster at 2000px by 284px.
+ * 22cqw, the first cell's row centred, a 4px pitch with 3px cells, the cells' opacity, the poster
+ * at 2000px by 284px.
  */
 main .automaton {
   grid-column: wide;
@@ -21,7 +22,7 @@ main .automaton {
   background: linear-gradient(to right, var(--band-from), var(--band-to));
 }
 
-/* The first cell, from the first paint until the worker draws. */
+/* The first cell, from the first paint until the band is drawn. */
 .automaton-stage::before {
   content: "";
   display: none;
@@ -34,12 +35,45 @@ main .automaton {
   background: #fff;
 }
 
-.automaton-poster,
-.automaton-canvas {
+.automaton-poster {
   position: absolute;
   inset: 0;
+}
+
+/*
+ * Each layer is a window that clips a canvas the size of the band (src/automaton/animation.ts).
+ * The steady layer shows the cells at their usual opacity; the glow layer, a strip at the growth
+ * front, shows them bright and fades them out towards the left; the flip layer shows the cells a
+ * click changed. Glow and flip are visible only while their animations run.
+ */
+.automaton-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+}
+
+.automaton-layer > canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 100%;
+}
+
+.automaton-steady > canvas {
+  opacity: 0.34;
+}
+
+.automaton-glow,
+.automaton-flip {
+  opacity: 0;
+}
+
+.automaton-glow {
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 25%) 50%, #000);
 }
 
 /* The grown band, rendered at build time; one image pixel per CSS pixel, scaled without blur. */
@@ -52,8 +86,8 @@ main .automaton {
   image-rendering: pixelated;
 }
 
-/* Shown without JavaScript, with reduced motion, if the worker cannot run, and while a band that
-   grew earlier in this tab waits for the worker's first frame. */
+/* Shown without JavaScript, with reduced motion, where the browser cannot animate the band, and
+   while a band that grew earlier in this tab waits to be drawn. */
 html:not(.js) .automaton-poster,
 html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
 .automaton[data-band="still"] .automaton-poster {
@@ -76,13 +110,8 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
   }
 }
 
-.automaton[data-band="done"] .automaton-canvas {
+.automaton[data-band="done"] .automaton-stage {
   cursor: crosshair;
-}
-
-/* A worker that stopped with an error may have drawn part of the band; the still replaces it. */
-.automaton[data-band="still"] .automaton-canvas {
-  display: none;
 }
 
 .automaton-caption {

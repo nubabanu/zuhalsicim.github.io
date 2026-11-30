@@ -169,62 +169,71 @@ top of each other).
 
 ### Living with the wave hero
 
-The band is the discrete model, the hero the continuous one. The band grows once at load and
+The band is the discrete model, the hero the continuous one. The band grows once after load and
 stops; the hero waits for an interaction and runs while it is on screen. They share the
-reduced-motion hook and the visibility observer, and they do not compete for the main thread,
-because the band is drawn in a worker. Rejected: replacing the hero (it shows a different kind of
-model) and drawing both on one canvas (two unrelated pictures, one shader).
+reduced-motion hook and the visibility observer, and the band's growth runs on the compositor, so
+the two never compete for the main thread. Rejected: replacing the hero (it shows a different kind
+of model) and drawing both on one canvas (two unrelated pictures, one shader).
 
-### A worker with an OffscreenCanvas, drawn with Canvas2D
+### Computed and painted once, grown by the compositor
 
-Unlike the hero, the band has to move at load, and starting the hero at load once cost 640 ms of
-blocking time. So the page hands the canvas to a worker (`transferControlToOffscreen`) and the
-worker computes and draws; the page only starts it and forwards size, visibility and clicks.
-Computing the band is cheap: 281 generations of 631 cells for a 1440-pixel band at a pixel ratio
-of 2, 0.8 ms in plain JavaScript (`grow()` in `src/automaton/rule.ts`). Every lit cell is painted
-once into a layer, and a frame copies from it with `drawImage` only the columns that changed: the
-new generations and the twelve that glow, about 4 % of a 1440-pixel band. The first version
-redrew the whole band every frame; it ran fine on my machine, but in one of six Lighthouse runs on
-CI, whose runners have few cores and no GPU, the home page showed 973 ms of blocking time while the
-band grew. Rejected: a WebGPU compute shader (a dispatch for a few hundred cells costs more
-than the work, and browsers without WebGPU would need a second path), WebGL2 (squares on a grid
-need no shader; the hero needs one because it computes contour lines per pixel), and a CSS reveal
-of a pre-rendered image (nothing computed in the browser, and no way to flip a cell). Where a
-canvas cannot go to a worker (Playwright's WebKit on Windows, for one), the band shows its still;
-it never draws on the main thread.
+The band is computed and painted once, then grown by animations the browser's compositor runs.
+Computing it is cheap: 281 generations of 631 cells for a 1440-pixel band at a pixel ratio of 2,
+0.8 ms in plain JavaScript (`grow()` in `src/automaton/rule.ts`). Painting is one small image, a
+pixel per cell, scaled up to the cell pitch without smoothing, and a few hundred thin clears for
+the gaps, instead of a rectangle per cell (`paintCells()` in `src/automaton/animation.ts`). Three
+layers hold the result: the cells at their usual opacity, the same cells bright for the glow at
+the growth front, and, after a click, the cells that changed. Each layer is a window, an element
+that clips a canvas as wide as the band. Moving the window right by x and the canvas left by x
+moves the clip's edge and leaves the cells where they are. Both are transforms, so the Web
+Animations API hands them to the compositor, and `steps()` timing moves the edge a whole column,
+one generation, at a time.
+
+The first version drew every frame in a worker on an OffscreenCanvas. It ran smoothly on my
+machine, but on CI's runners, which have few cores and no GPU, the frames the worker sent to the
+page cost the page enough that in two of nine CI runs Lighthouse measured more than the 200 ms
+blocking-time budget on the home page (973 and 285 ms), and the second stopped a deploy. Now
+nothing is drawn while the band grows, and the worker's CSP exceptions (`worker-src` and a
+Trusted Types policy) are gone. Rejected: a WebGPU compute shader (a dispatch for a few hundred
+cells costs more than the work, and browsers without WebGPU would need a second path), WebGL2
+(squares on a grid need no shader; the hero needs one because it computes contour lines per
+pixel), drawing every frame (the CI runs above), and the pre-rendered still as the band (nothing
+computed in the browser, and no way to flip a cell). Where the browser has no Web Animations, the
+band shows the still.
 
 ### Once, in under five seconds, paused off screen
 
 The band starts once the page has loaded and the browser is idle (`requestIdleCallback`, or a
-timeout after the load event in Safari, which lacks it), so its worker never competes with loading
-the page; until then the band shows its first cell. It grows at 90 generations per second, in no
-less than 2 and no more than 4 s whatever the width, and the glow fades a few frames later. WCAG 2.2.2 asks for a pause control on motion that
-starts by itself and lasts longer than five seconds; ending sooner needs none, and
-`settings.test.ts` checks the limit for widths up to 7680 pixels. An IntersectionObserver pauses
-the growth off screen, and a hidden tab stops the worker's frames by itself. Once the band has
-grown, `sessionStorage` notes it for this tab and later page views show it grown at once; the
-theme boot script reads the note, so even the first paint shows the grown band. The note never
-leaves the browser.
+timeout after the load event in Safari, which lacks it), so painting it never competes with
+loading the page; until then the band shows its first cell. It grows at 90 generations per second,
+in no less than 2 and no more than 4 s whatever the width, and the glow leaves the band a few
+generations later. WCAG 2.2.2 asks for a pause control on motion that starts by itself and lasts
+longer than five seconds; ending sooner needs none, and `settings.test.ts` checks the limit for
+widths up to 7680 pixels. The growth pauses off screen (IntersectionObserver) and in a hidden tab.
+Once the band has grown, `sessionStorage` notes it for this tab and later page views show it grown
+at once; the theme boot script reads the note, so even the first paint shows the grown band. The
+note never leaves the browser.
 
 ### Flipping a cell
 
-A click on the grown band flips the cell under it. The worker runs the automaton again from there
-and draws the cells that come out different in orange: they sweep to the right edge, stay and fade
-within 5 s. Rule 30 is left XOR (centre OR right), so a flipped cell always flips the next value of
-the cell whose left neighbour it is, the one below it on the band: the change runs down exactly one
-row per generation and spreads upward more slowly. The rows are computed wider than the band by
-its height plus its length, so the change is exact inside the band; a test compares it with rows
-twice as wide, and another checks the downward speed.
+A click on the grown band flips the cell under it. The page runs the automaton again from there,
+paints the cells that come out different in orange into the third layer and sweeps them to the
+right edge with the same kind of animation; they stay and fade within 5 s. Rule 30 is left XOR
+(centre OR right), so a flipped cell always flips the next value of the cell whose left neighbour
+it is, the one below it on the band: the change runs down exactly one row per generation and
+spreads upward more slowly. The rows are computed wider than the band by its height plus its
+length, so the change is exact inside the band; a test compares it with rows twice as wide, and
+another checks the downward speed.
 
 ### A still for reduced motion and without JavaScript
 
 `scripts/make-automaton-poster.ts` renders the grown band at build time with the same rule and
 layout code: 2000 by 284 pixels, 14 KB, one image pixel per CSS pixel. The stylesheet puts it at
 the same apex and scales it with `image-rendering: pixelated`, so at pixel ratios 1 and 2 it
-matches the canvas pixel for pixel. It shows without JavaScript, with reduced motion, where the
-worker cannot run, and for the first paint of a later page view; otherwise it has `display: none`
-and is never downloaded. `settings.test.ts` reads the stylesheet and checks its apex, cell size and
-poster size against the layout code.
+matches the painted band pixel for pixel. It shows without JavaScript, with reduced motion, where
+the browser cannot animate the band, and for the first paint of a later page view; otherwise it
+has `display: none` and is never downloaded. `settings.test.ts` reads the stylesheet and checks its
+apex, cell size, cell opacity and poster size against the layout code.
 
 ### The explanation is static text
 
@@ -304,16 +313,11 @@ Rejected: a third-party SEO plugin, which would add code the CSP and the no-trac
 GitHub Pages cannot send headers, so the policy is the first tag in every page (`src/security.ts`).
 `default-src 'none'` blocks every kind of request, and each directive after it allows one kind the
 site makes: scripts, styles, images and fonts from this origin, and `connect-src` the results API
-alone (the site fetches nothing from itself). `worker-src 'self'` is written out because workers
-fall back to `script-src`, not to `default-src`; it allows the one worker, which draws the
-automaton band and makes no requests. `object-src 'none'` is there because scanners look for
+alone (the site fetches nothing from itself). `worker-src 'none'` is written out because workers
+fall back to `script-src`, not to `default-src`; `object-src 'none'` because scanners look for
 it. Forms and base URL changes are off too, since those two do not fall back at all. `require-trusted-types-for 'script'` makes the browser refuse HTML
-injected as strings, and script URLs too, so `new Worker(url)` needs a TrustedScriptURL:
-`trusted-types automaton` allows exactly one policy, created in `src/lib/trusted-types.ts`, which
-accepts the worker's own URL and throws on any other. The URL comes from Vite's `?worker&url`
-import, because the `new Worker(new URL(...))` form hands the constructor a plain string. Rejected:
-a default policy or `'allow-duplicates'`, either of which would let other strings through. The only
-inline script, the theme boot, is allowed by its SHA-256 hash, which the build computes. A meta tag cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages
+injected as strings. The only inline script, the theme boot, is allowed by its SHA-256 hash, which
+the build computes. A meta tag cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages
 sends no `X-Content-Type-Options`; the site has no forms or logins, so framing cannot trick a visitor
 into an action. `upgrade-insecure-requests` is left out: Pages forces HTTPS already and the directive
 broke WebKit against the local test server. Rejected: header scanners, which would report what
@@ -340,9 +344,9 @@ The ESLint 10 and Node 26 update of 30 November used `--before=2026-11-24`, the 
 Vitest runs in the same Vite pipeline as the build. Playwright drives Chromium, Firefox, WebKit, a
 phone (Pixel 7) and Chromium with JavaScript off, and runs axe in light and dark mode. Rejected:
 Jest (a second transform setup) and Cypress (no WebKit). A failed browser test keeps a screenshot
-of the page, which CI uploads with the report: Linux WebKit and Firefox do not behave like the
-browsers on every development machine (Playwright's WebKit on Windows has no OffscreenCanvas), so
-a CI failure has to show what was on screen.
+of the page, which CI uploads with the report: CI's Linux WebKit and Firefox render in software and
+do not always behave like the browsers on a development machine, so a CI failure has to show what
+was on screen.
 
 ### ESLint 10 with the maintained jsx-a11y fork, Node 26 in every job
 

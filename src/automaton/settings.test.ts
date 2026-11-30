@@ -32,13 +32,17 @@ describe("the band's layout", () => {
 });
 
 describe("the stylesheet agrees with the layout", () => {
+  it("shows the cells at the opacity the poster has", () => {
+    expect(css).toContain(`opacity: ${String(AUTOMATON.cellAlpha)};`);
+  });
+
   it("places the first cell and the poster at the same apex", () => {
     const apex = `${String(AUTOMATON.apex * 100)}cqw`;
     expect(css).toContain(`left: round(${apex}, 1px);`);
     expect(css).toContain(`background-position: round(${apex}, 1px) center;`);
   });
 
-  it("draws the first cell one cell high, centred like the worker's first row", () => {
+  it("draws the first cell one cell high, centred like the painted band's first row", () => {
     const { pitch, gap } = layout(1, 1, 1);
     expect(css).toContain(`top: calc(50% - ${String(pitch / 2)}px);`);
     expect(css).toContain(`width: ${String(pitch - gap)}px;`);

@@ -15,8 +15,8 @@ interface Share {
 }
 
 /**
- * The band as on screen. A screenshot of the window, cut to the band: WebKit leaves a canvas that a
- * worker draws out of a screenshot of the element alone, though it shows it on screen.
+ * The band as on screen: a screenshot of the window, cut to the band, so the composited layers
+ * of the growth are captured as the browser shows them.
  */
 async function shot(page: Page): Promise<Buffer> {
   const clip = await page.locator(".automaton-stage").boundingBox();
@@ -95,9 +95,9 @@ async function measure(page: Page, from: number, to: number): Promise<Share> {
   return { lit: lit / total, orange: orange / total };
 }
 
-/** Whether this browser can hand a canvas to a worker; without it the band shows its still. */
+/** Whether this browser can animate elements; without Web Animations the band shows its still. */
 async function canAnimate(page: Page): Promise<boolean> {
-  return page.evaluate(() => "transferControlToOffscreen" in HTMLCanvasElement.prototype);
+  return page.evaluate(() => "animate" in Element.prototype);
 }
 
 test("the band ends grown in every browser, animated or as the still", async ({ page }) => {
@@ -105,7 +105,7 @@ test("the band ends grown in every browser, animated or as the still", async ({ 
   const band = page.locator(".automaton");
   const end = (await canAnimate(page)) ? "done" : "still";
   await expect(band).toHaveAttribute("data-band", end, { timeout: GROWN_WITHIN });
-  // Linux WebKit in CI renders in software and shows a worker's last frames a moment late.
+  // The last frame can reach the screen a moment after the state changes.
   await expect.poll(async () => (await measure(page, 0.5, 1)).lit).toBeGreaterThan(0.15);
   expect((await measure(page, 0.5, 1)).orange).toBe(0);
   // Grown means it no longer moves: two screenshots a moment apart are the same.
@@ -116,7 +116,7 @@ test("the band ends grown in every browser, animated or as the still", async ({ 
 
 test("the band grows from one cell, left to right", async ({ page }) => {
   await page.goto("/");
-  test.skip(!(await canAnimate(page)), "this browser cannot hand a canvas to a worker");
+  test.skip(!(await canAnimate(page)), "this browser cannot animate elements");
   const band = page.locator(".automaton");
   await expect(band).toHaveAttribute("data-band", "running");
   const early = await measure(page, 0.85, 1);
@@ -125,7 +125,7 @@ test("the band grows from one cell, left to right", async ({ page }) => {
   await expect.poll(async () => (await measure(page, 0.85, 1)).lit).toBeGreaterThan(0.15);
 });
 
-test("with reduced motion the band is a still frame, drawn without a worker", async ({ page }) => {
+test("with reduced motion the band is a still frame, and nothing is drawn", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".automaton-poster")).toBeVisible();
@@ -139,7 +139,7 @@ test("with reduced motion the band is a still frame, drawn without a worker", as
 
 test("the band pauses off screen and finishes when it is back", async ({ page }) => {
   await page.goto("/");
-  test.skip(!(await canAnimate(page)), "this browser cannot hand a canvas to a worker");
+  test.skip(!(await canAnimate(page)), "this browser cannot animate elements");
   const band = page.locator(".automaton");
   await expect(band).toHaveAttribute("data-band", "running");
   await page.locator("#education").scrollIntoViewIfNeeded();
@@ -150,7 +150,7 @@ test("the band pauses off screen and finishes when it is back", async ({ page })
 
 test("a later page in the same tab shows the grown band at once", async ({ page }) => {
   await page.goto("/");
-  test.skip(!(await canAnimate(page)), "this browser cannot hand a canvas to a worker");
+  test.skip(!(await canAnimate(page)), "this browser cannot animate elements");
   await expect(page.locator(".automaton")).toHaveAttribute("data-band", "done", {
     timeout: GROWN_WITHIN,
   });
@@ -173,7 +173,7 @@ test("a later page in the same tab shows the grown band at once", async ({ page 
 
 test("clicking the grown band flips a cell and shows what changes", async ({ page }) => {
   await page.goto("/");
-  test.skip(!(await canAnimate(page)), "this browser cannot hand a canvas to a worker");
+  test.skip(!(await canAnimate(page)), "this browser cannot animate elements");
   const band = page.locator(".automaton");
   await expect(band).toHaveAttribute("data-band", "done", { timeout: GROWN_WITHIN });
   const box = await page.locator(".automaton-stage").boundingBox();
@@ -181,7 +181,7 @@ test("clicking the grown band flips a cell and shows what changes", async ({ pag
   // A dispatched click: a real one is also the page's first interaction and starts the wave hero,
   // whose start-up blocks the main thread of CI's software-rendered Firefox and WebKit for
   // seconds, longer than the flip is shown, so no screenshot would come in time.
-  await page.locator(".automaton-canvas").dispatchEvent("click", {
+  await page.locator(".automaton-stage").dispatchEvent("click", {
     clientX: box.x + box.width * 0.4,
     clientY: box.y + box.height * 0.4,
   });

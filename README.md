@@ -43,11 +43,11 @@ or with reduced motion, a poster rendered at build time by the same solver is sh
 ### The band at the top
 
 The blue band at the top of the home page is Rule 30, the elementary cellular automaton, grown
-from one cell with time running to the right (`src/automaton/`). A web worker computes it and draws
-it on an OffscreenCanvas, so the page does no work for it; it grows once in at most 4 s, pauses off
-screen, and a click flips a cell and shows in orange what changes because of it. Without
-JavaScript, with reduced motion, or where a canvas cannot go to a worker, a still rendered at build
-time by the same code is shown. A section at the end of the page explains the rule.
+from one cell with time running to the right (`src/automaton/`). The browser computes it and paints
+it once, and Web Animations that the compositor runs grow it, so nothing is drawn again while it
+grows; it grows once in at most 4 s, pauses off screen, and a click flips a cell and shows in
+orange what changes because of it. Without JavaScript, with reduced motion, or where the browser
+cannot animate elements, a still rendered at build time by the same code is shown. A section at the end of the page explains the rule.
 
 ### Live check
 
@@ -69,9 +69,8 @@ the language switch and the two stills. JavaScript adds the theme switch, the co
 
 The Content-Security-Policy sits in a `<meta>` tag, because GitHub Pages cannot set headers.
 Everything is blocked by default; scripts, styles, images and fonts may come from this origin only,
-the one connection allowed is to the results API, the one worker (the band's) comes from this
-origin, objects and forms are off, and Trusted Types stop any string from being injected as HTML;
-one policy turns the worker's own URL, and nothing else, into a script URL. The one inline script, which applies a stored theme before the first paint, is allowed by
+the one connection allowed is to the results API, objects, workers and forms are off, and Trusted
+Types stop any string from being injected as HTML. The one inline script, which applies a stored theme before the first paint, is allowed by
 its SHA-256 hash.
 
 A meta policy cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages sends no

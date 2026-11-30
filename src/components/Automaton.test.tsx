@@ -1,7 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { FromWorker, ToWorker } from "../automaton/messages.ts";
 import { Automaton } from "./Automaton.tsx";
 
 function prefersReducedMotion(reduce: boolean): void {
@@ -12,40 +11,62 @@ function prefersReducedMotion(reduce: boolean): void {
   }));
 }
 
-/** Stands in for the drawing worker: records what the page sends and can answer. */
-class FakeWorker {
-  static made: FakeWorker[] = [];
-  readonly sent: ToWorker[] = [];
-  terminated = false;
-  private listener: ((event: { data: FromWorker }) => void) | undefined;
+/** Stands in for a Web Animation: it records its state and finishes when told to. */
+class FakeAnimation {
+  static made: FakeAnimation[] = [];
+  playState: "running" | "paused" | "idle" = "running";
+  private resolve: (value: FakeAnimation) => void = () => undefined;
+  private reject: (reason: Error) => void = () => undefined;
+  readonly finished = new Promise<FakeAnimation>((resolve, reject) => {
+    this.resolve = resolve;
+    this.reject = reject;
+  });
 
   constructor() {
-    FakeWorker.made.push(this);
+    FakeAnimation.made.push(this);
+    // As in browsers, a cancelled animation's rejected promise counts as handled.
+    this.finished.catch(() => undefined);
   }
 
-  postMessage(message: ToWorker): void {
-    this.sent.push(message);
+  play(): void {
+    this.playState = "running";
   }
 
-  addEventListener(type: string, listener: (event: { data: FromWorker }) => void): void {
-    if (type === "message") this.listener = listener;
+  pause(): void {
+    this.playState = "paused";
   }
 
-  terminate(): void {
-    this.terminated = true;
+  cancel(): void {
+    this.playState = "idle";
+    this.reject(new Error("cancelled"));
   }
 
-  answer(data: FromWorker): void {
-    this.listener?.({ data });
+  finish(): void {
+    this.resolve(this);
   }
 }
 
-/** A browser that can hand a canvas to a worker; jsdom lacks the APIs, so they are stubbed. */
-function canHandOffCanvas(): void {
-  FakeWorker.made = [];
-  vi.stubGlobal("Worker", FakeWorker);
-  // Observers that never report: size and visibility do not matter to these tests.
+/** A browser that can animate; jsdom has no Web Animations, canvas or observers, so they are stubbed. */
+function canAnimate(): void {
+  FakeAnimation.made = [];
   const silent = () => undefined;
+  const context = {
+    createImageData: (width: number, height: number) => ({
+      width,
+      height,
+      data: new Uint8ClampedArray(width * height * 4),
+    }),
+    putImageData: silent,
+    drawImage: silent,
+    clearRect: silent,
+  };
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
+    context as unknown as CanvasRenderingContext2D,
+  );
+  Object.defineProperty(Element.prototype, "animate", {
+    configurable: true,
+    value: () => new FakeAnimation(),
+  });
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -60,40 +81,40 @@ function canHandOffCanvas(): void {
       unobserve = silent;
     },
   );
-  Object.defineProperty(HTMLCanvasElement.prototype, "transferControlToOffscreen", {
-    configurable: true,
-    value: () => ({}),
-  });
 }
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  Reflect.deleteProperty(HTMLCanvasElement.prototype, "transferControlToOffscreen");
+  vi.restoreAllMocks();
+  Reflect.deleteProperty(Element.prototype, "animate");
   sessionStorage.clear();
 });
+
+const band = (container: HTMLElement) =>
+  container.querySelector(".automaton")?.getAttribute("data-band");
 
 describe("Automaton", () => {
   it("with reduced motion starts nothing and keeps the still", () => {
     prefersReducedMotion(true);
     const { container } = render(<Automaton lang="en" />);
     expect(container.querySelector("canvas")).toBeNull();
-    expect(container.querySelector(".automaton")?.getAttribute("data-band")).toBe("idle");
+    expect(band(container)).toBe("idle");
     expect(screen.getByRole("img").getAttribute("aria-label")).toMatch(/^Rule 30 grown/);
   });
 
-  it("falls back to the still where a canvas cannot be handed to a worker", async () => {
-    // jsdom's canvas has no transferControlToOffscreen, like a browser without OffscreenCanvas.
+  it("falls back to the still where the browser cannot animate elements", async () => {
+    // jsdom has no Element.animate, like a browser without Web Animations.
     prefersReducedMotion(false);
     const { container } = render(<Automaton lang="de" />);
     await waitFor(() => {
-      expect(container.querySelector(".automaton")?.getAttribute("data-band")).toBe("still");
+      expect(band(container)).toBe("still");
     });
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  it("waits for an idle moment and survives a remount: one canvas, one worker", async () => {
+  it("waits for an idle moment and survives a remount: one set of layers", async () => {
     prefersReducedMotion(false);
-    canHandOffCanvas();
+    canAnimate();
     // StrictMode runs the effect, its cleanup and the effect again, as a remount would; the
     // cleanup cancels the first start before it happens.
     const { container } = render(
@@ -101,43 +122,52 @@ describe("Automaton", () => {
         <Automaton lang="en" />
       </StrictMode>,
     );
-    expect(FakeWorker.made).toHaveLength(0);
-    await waitFor(() => {
-      expect(FakeWorker.made).toHaveLength(1);
-    });
-    expect(container.querySelectorAll("canvas")).toHaveLength(1);
-    expect(FakeWorker.made[0]?.sent[0]).toMatchObject({ type: "start", grown: false });
-  });
-
-  it("stops the worker and removes its canvas when it unmounts", async () => {
-    prefersReducedMotion(false);
-    canHandOffCanvas();
-    const { container, unmount } = render(<Automaton lang="en" />);
-    await waitFor(() => {
-      expect(FakeWorker.made).toHaveLength(1);
-    });
-    unmount();
-    expect(FakeWorker.made[0]?.terminated).toBe(true);
     expect(container.querySelector("canvas")).toBeNull();
+    await waitFor(() => {
+      expect(container.querySelectorAll(".automaton-layer")).toHaveLength(3);
+    });
+    // Two layers grow, each a window and its content: four animations, paused until on screen.
+    expect(FakeAnimation.made).toHaveLength(4);
+    expect(FakeAnimation.made.every((animation) => animation.playState === "paused")).toBe(true);
+    expect(band(container)).toBe("paused");
   });
 
-  it("shows the worker's state and remembers a grown band for the tab", async () => {
+  it("reports done when the growth ends and remembers it for the tab", async () => {
     prefersReducedMotion(false);
-    canHandOffCanvas();
+    canAnimate();
     const { container } = render(<Automaton lang="en" />);
     await waitFor(() => {
-      expect(FakeWorker.made).toHaveLength(1);
+      expect(FakeAnimation.made).toHaveLength(4);
     });
-    const worker = FakeWorker.made[0];
-    act(() => {
-      worker?.answer({ state: "running" });
+    await act(async () => {
+      FakeAnimation.made[0]?.finish();
+      await Promise.resolve();
     });
-    expect(container.querySelector(".automaton")?.getAttribute("data-band")).toBe("running");
-    act(() => {
-      worker?.answer({ state: "done" });
-    });
-    expect(container.querySelector(".automaton")?.getAttribute("data-band")).toBe("done");
+    expect(band(container)).toBe("done");
     expect(sessionStorage.getItem("automaton")).toBe("grown");
+  });
+
+  it("shows a band grown earlier in the tab at once, without animating", async () => {
+    sessionStorage.setItem("automaton", "grown");
+    prefersReducedMotion(false);
+    canAnimate();
+    const { container } = render(<Automaton lang="en" />);
+    await waitFor(() => {
+      expect(band(container)).toBe("done");
+    });
+    expect(FakeAnimation.made).toHaveLength(0);
+  });
+
+  it("stops its animations and removes its layers when it unmounts", async () => {
+    prefersReducedMotion(false);
+    canAnimate();
+    const { container, unmount } = render(<Automaton lang="en" />);
+    await waitFor(() => {
+      expect(FakeAnimation.made).toHaveLength(4);
+    });
+    unmount();
+    expect(FakeAnimation.made.every((animation) => animation.playState === "idle")).toBe(true);
+    expect(container.querySelector(".automaton-layer")).toBeNull();
   });
 
   it("links its label to the section that explains it", () => {

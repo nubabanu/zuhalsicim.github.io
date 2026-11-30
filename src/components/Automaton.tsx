@@ -5,7 +5,7 @@ import { STRINGS } from "../i18n.ts";
 import { useReducedMotion } from "../lib/motion.ts";
 
 /**
- * The band at the top of the home page: Rule 30 grown from one cell, drawn by a worker. The
+ * The band at the top of the home page: Rule 30 grown from one cell, computed in the browser. The
  * prerendered page shows the first cell only, or, without JavaScript and with reduced motion, a
  * still of the grown band rendered at build time by the same rule.
  */
