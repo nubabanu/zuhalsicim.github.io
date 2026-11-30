@@ -38,7 +38,7 @@ const PERSON_LD = {
     "React",
     "Kubernetes",
   ],
-  sameAs: [PERSON.github, PERSON.linkedin, PERSON.huggingface, PERSON.xing],
+  sameAs: [PERSON.github, PERSON.linkedin, PERSON.huggingface, PERSON.xing, PERSON.devto],
 };
 
 function metaFor(route: Route): PageMeta {

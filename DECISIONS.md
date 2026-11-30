@@ -187,7 +187,7 @@ hidden HTML, which crawlers and link checkers still follow.
 
 The home page carries one JSON-LD `Person` with my name, my birth name as `alternateName` (my
 usernames still read "sicim") and a `sameAs` list of the profiles that link back here: GitHub,
-LinkedIn, Hugging Face and XING. Search engines use those two-way links to treat the profiles as
+LinkedIn, Hugging Face, XING and DEV. Search engines use those two-way links to treat the profiles as
 one person. A profile that does not link back is left out of the list.
 
 ### IndexNow for Bing and the others, Search Console for Google
