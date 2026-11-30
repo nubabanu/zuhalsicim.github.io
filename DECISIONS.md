@@ -11,7 +11,7 @@ React for components with types and tests, Vite for a fast build with code split
 with every strict flag (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, unused locals and
 parameters). TypeScript 6.0 and ESLint 9 rather than the newest majors: typescript-eslint supports
 TypeScript below 6.1, and eslint-plugin-jsx-a11y supports ESLint up to 9. Rejected: Next.js and
-Astro, which bring a server or a framework of their own for eleven static pages.
+Astro, which bring a server or a framework of their own for twelve static pages.
 
 ### Prerendering with my own 50-line script
 

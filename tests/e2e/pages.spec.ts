@@ -11,6 +11,7 @@ const PAGES = [
   "/projects/cooling-surrogate/",
   "/projects/mixed-precision-stencils/",
   "/projects/differentiable-optics/",
+  "/projects/cancel-before-synthesis/",
 ];
 
 for (const path of PAGES) {

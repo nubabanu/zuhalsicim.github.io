@@ -1,3 +1,4 @@
+import { cancelBeforeSynthesis } from "./projects/cancel-before-synthesis.ts";
 import { coolingSurrogate } from "./projects/cooling-surrogate.ts";
 import { differentiableOptics } from "./projects/differentiable-optics.ts";
 import { gpuFleetScheduling } from "./projects/gpu-fleet-scheduling.ts";
@@ -17,6 +18,7 @@ export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
   "cooling-surrogate": coolingSurrogate,
   "mixed-precision-stencils": mixedPrecisionStencils,
   "differentiable-optics": differentiableOptics,
+  "cancel-before-synthesis": cancelBeforeSynthesis,
 };
 
 export const projectList: readonly Project[] = PROJECT_SLUGS.map((slug) => PROJECTS[slug]);

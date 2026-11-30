@@ -67,6 +67,7 @@ export const PROJECT_SLUGS = [
   "cooling-surrogate",
   "mixed-precision-stencils",
   "differentiable-optics",
+  "cancel-before-synthesis",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
