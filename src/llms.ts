@@ -1,0 +1,106 @@
+// The home page as plain Markdown for language models, in the form llmstxt.org describes: a title,
+// a one-paragraph summary, free text, then headed lists in which every item starts with a link.
+// It is built from the same data as the pages, so it cannot state a number they do not state.
+import { SITE_URL } from "./config.ts";
+import { PULL_REQUESTS } from "./data/open-source.ts";
+import { ARTICLE, DEMOS } from "./data/pending.ts";
+import {
+  ABOUT,
+  EDUCATION,
+  MORE_REPOS,
+  PERSON,
+  PLACE,
+  USERNAMES,
+  WORK,
+  WORK_INTRO,
+} from "./data/profile.ts";
+import { projectList } from "./data/projects.ts";
+import { RESULTS } from "./data/results.ts";
+import { formatDate } from "./i18n.ts";
+import { plainText, sourceOf } from "./lib/claim.ts";
+
+const GITHUB = "https://github.com/zuhalsicim";
+
+function link(label: string, url: string): string {
+  return `[${label}](${url})`;
+}
+
+/** A headed list; a section without entries is left out, as the page leaves it out. */
+function section(title: string, items: readonly string[]): string[] {
+  return items.length === 0 ? [] : [`## ${title}`, "", ...items.map((item) => `- ${item}`), ""];
+}
+
+export function llmsTxt(): string {
+  const [github, huggingFace] = USERNAMES;
+
+  const results = RESULTS.map((result) => {
+    const proof = result.proof.map((id) => {
+      const source = sourceOf(result.sources, id);
+      return link(source.label, source.url);
+    });
+    return `- ${plainText(result.claim.en)} Proof: ${proof.join(", ")}`;
+  });
+
+  const projects = projectList.map(
+    (project) =>
+      `${link(project.slug, `${SITE_URL}/projects/${project.slug}/`)}: ${plainText(project.question)} ${plainText(project.answer)} ${link("Code", `${GITHUB}/${project.slug}`)}`,
+  );
+
+  const demos = DEMOS.filter((demo) => demo.live).map(
+    (demo) => `${link(demo.space, `https://huggingface.co/spaces/${demo.space}`)}: ${demo.what.en}`,
+  );
+
+  const writing = ARTICLE
+    ? [
+        `${link(ARTICLE.title.en, ARTICLE.url)}: published on ${formatDate(ARTICLE.published, "en")}`,
+      ]
+    : [];
+
+  const pullRequests = PULL_REQUESTS.map((pr) => {
+    const state = pr.merged ? `merged on ${formatDate(pr.merged, "en")}` : "open";
+    return `${link(`${pr.repo} #${String(pr.number)}`, pr.url)}: ${state}. ${pr.what.en}`;
+  });
+
+  const profiles = [
+    `${link("GitHub", PERSON.github)}: ${github}`,
+    `${link("Hugging Face", PERSON.huggingface)}: ${huggingFace}`,
+    `${link("DEV", PERSON.devto)}: ${github}`,
+    link("LinkedIn", PERSON.linkedin),
+    link("XING", PERSON.xing),
+    link("ORCID", PERSON.orcid),
+    link("CV (PDF)", `${SITE_URL}${PERSON.cv}`),
+    link(PERSON.email, `mailto:${PERSON.email}`),
+  ];
+
+  const more = [
+    `${link("The home page in German", `${SITE_URL}/de/`)}: the same results, in German`,
+    ...MORE_REPOS.map((repo) => `${link(repo.name, `${GITHUB}/${repo.name}`)}: ${repo.what.en}`),
+  ];
+
+  return [
+    `# ${PERSON.name}`,
+    "",
+    `> ${ABOUT} Born Zuhal ${PERSON.birthName}: the usernames ${github} on GitHub and DEV and ${huggingFace} on Hugging Face are hers.`,
+    "",
+    `${PLACE.en} This file is the text of ${link("her home page", `${SITE_URL}/`)}, in her own words. Every number in it is proven by the file, CI run or pull request linked next to it.`,
+    "",
+    "Results, each with its proof:",
+    "",
+    ...results,
+    "",
+    `Production work. ${WORK_INTRO.en} It is customer work, so it has no links:`,
+    "",
+    ...WORK.map((item) => `- ${item.en}`),
+    "",
+    "Education, honours and languages:",
+    "",
+    ...EDUCATION.map((item) => `- ${item.en}`),
+    "",
+    ...section("Projects", projects),
+    ...section("Live demos on Hugging Face", demos),
+    ...section("Writing", writing),
+    ...section("Open-source contributions", pullRequests),
+    ...section("Profiles and contact", profiles),
+    ...section("Optional", more),
+  ].join("\n");
+}

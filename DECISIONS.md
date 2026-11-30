@@ -277,10 +277,13 @@ a check, and it reserves three lines, so the answer moves nothing. `RESULTS_API.
 for one object; the parser is about 40 lines, with tests for a good answer, each missing field, wrong
 types, ranges and the timeout.
 
-### Pending demos and article are not rendered
+### Demos and the article are rendered only once they exist
 
-The Hugging Face Spaces and the article are in `src/data/pending.ts` with `live: false` or `null`.
-Nothing is rendered until they exist, so no visitor or crawler meets a dead link. Rejected:
+The Hugging Face Spaces and the article are in `src/data/pending.ts`. A Space is rendered only
+while its `live` is true and the article only while it is not `null`, so no visitor or crawler meets
+a dead link. The four Spaces and the article went public on 29 November 2026 and are switched on;
+the weekly run checks that their links still answer. The article is in English, so the German page
+keeps its title and says so. Both sections are links and stay out of the printed summary. Rejected:
 hidden HTML, which crawlers and link checkers still follow.
 
 ## Search engines
@@ -288,10 +291,23 @@ hidden HTML, which crawlers and link checkers still follow.
 ### One Person record that names every profile
 
 The home page carries one JSON-LD `ProfilePage` (Google's type for a page about one person) whose
-main entity is a `Person` with my name, my birth name as `alternateName` (my
-usernames still read "sicim") and a `sameAs` list of the profiles that link back here: GitHub,
-LinkedIn, Hugging Face, XING, DEV and ORCID. Search engines use those two-way links to treat the profiles as
-one person. A profile that does not link back is left out of the list.
+main entity is a `Person` with my name, my birth name and my two usernames as `alternateName` (the
+usernames still read "sicim": zuhalsicim on GitHub and DEV, ZuhalSicim on Hugging Face) and a
+`sameAs` list of the profiles that link back here: GitHub, LinkedIn, Hugging Face, XING, DEV and
+ORCID. Search engines use those two-way links to treat the profiles as one person, and the
+usernames let a search for one of them find the same record. A profile that does not link back is
+left out of the list.
+
+### llms.txt, built from the same data as the pages
+
+`/llms.txt` is the home page as plain Markdown for language models, in the form llmstxt.org
+describes: my name, one paragraph that also says whose usernames these are, every result with its
+proof links, then headed lists of the projects, demos, pull requests and profiles. `src/llms.ts`
+builds it at build time from the data modules the pages use, so it cannot state a number the pages
+do not state. `verify-dist` fails when a page of the sitemap is missing from it and reads it for
+the text that must never be published. Rejected: a hand-written file in `public/`, which would
+drift from the pages, and a second file with the full text of every page, because the pages are
+already complete without JavaScript.
 
 ### Descriptions under 160 characters
 

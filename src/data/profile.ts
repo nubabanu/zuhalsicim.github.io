@@ -13,6 +13,13 @@ export const PERSON = {
   cv: "/Zuhal_Karadavut_CV.pdf",
 } as const;
 
+/** My usernames still carry my birth name: the first on GitHub and DEV, the second on Hugging Face. */
+export const USERNAMES = ["zuhalsicim", "ZuhalSicim"] as const;
+
+/** One sentence about me for machines: the Person record and llms.txt both use it. */
+export const ABOUT =
+  "ML engineer in Marburg, Germany, working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp and SciPy.";
+
 export const ROLE: Localized<string> = {
   en: "ML engineer: LLM inference, evaluation, scientific computing",
   de: "ML Engineer: LLM-Inferenz, Evaluation, wissenschaftliches Rechnen",

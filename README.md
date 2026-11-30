@@ -65,6 +65,12 @@ Everything works without JavaScript: the text, the links, the charts with their 
 the language switch and the two stills. JavaScript adds the theme switch, the command palette
 (Ctrl+K), the count-up, the two simulations and the live check.
 
+### For crawlers and language models
+
+`robots.txt` allows every crawler, the sitemap lists every page, and `/llms.txt` gives the home
+page as plain Markdown: every result with its proof links, the projects, demos, pull requests and
+profiles. It is built from the same data as the pages (`src/llms.ts`), so the two cannot disagree.
+
 ## Security
 
 The Content-Security-Policy sits in a `<meta>` tag, because GitHub Pages cannot set headers.
@@ -105,7 +111,7 @@ npm run format:check   # Prettier
 npm run knip           # no unused files, exports or dependencies
 npm test               # Vitest: data rules, numbers, solver physics, components
 npm run build
-npm run verify:dist    # CSP, head tags, sitemap and content rules on the built pages
+npm run verify:dist    # CSP, head tags, sitemap, llms.txt and content rules on the built pages
 npm run budget         # gzipped JavaScript before interaction, at most 90 KB
 npx playwright install chromium firefox webkit
 npm run test:e2e       # Chromium, Firefox, WebKit, a phone, no JavaScript; axe in light and dark

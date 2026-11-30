@@ -1,5 +1,5 @@
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
-import { PERSON } from "./data/profile.ts";
+import { ABOUT, PERSON, USERNAMES } from "./data/profile.ts";
 import { clipDescription } from "./lib/description.ts";
 import { PROJECTS } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
@@ -19,11 +19,11 @@ const PERSON_LD = {
   name: PERSON.name,
   givenName: "Zuhal",
   familyName: "Karadavut",
-  alternateName: `Zuhal ${PERSON.birthName}`,
+  // Birth name and usernames, so a search for either finds the same person.
+  alternateName: [`Zuhal ${PERSON.birthName}`, ...USERNAMES],
   jobTitle: "ML engineer",
   // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
-  description:
-    "ML engineer in Marburg, Germany, working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp and SciPy.",
+  description: ABOUT,
   url: `${SITE_URL}/`,
   email: `mailto:${PERSON.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },

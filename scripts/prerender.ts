@@ -50,4 +50,5 @@ for (const page of server.renderPages()) {
 }
 
 await writeFile(join(DIST, "sitemap.xml"), server.sitemap());
+await writeFile(join(DIST, "llms.txt"), server.llmsTxt());
 await rm(SERVER, { recursive: true });
