@@ -31,6 +31,17 @@ export const RESULTS: readonly Result[] = [
     proof: ["pr"],
   },
   {
+    id: "scipy",
+    claim: {
+      en: "My fix to SciPy's odeint was reviewed and merged on {30 November 2026|pr}. With full_output=True and an empty list of times it stopped with an error instead of returning empty arrays; now it returns them.",
+      de: "Mein Fix für odeint in SciPy wurde geprüft und am {30. November 2026|pr} gemerged. Mit full_output=True und einer leeren Liste von Zeitpunkten brach die Funktion mit einem Fehler ab, statt leere Arrays zurückzugeben; jetzt gibt sie diese zurück.",
+    },
+    sources: {
+      pr: { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906" },
+    },
+    proof: ["pr"],
+  },
+  {
     id: "sql-accuracy",
     claim: {
       en: "4-bit (q4_k_m) costs Qwen2.5-Coder-1.5B-Instruct {3.2 points|accuracyRun} of execution accuracy on all {1,034|full} Spider dev questions: {614 against 647|q4Full} right, {59 lost and 26 gained|q4Full}, {p < 0.001|q4Full} in an exact sign test. My first run on {200|speedFiles} questions could not see this loss ({p = 0.42|q4First}).",

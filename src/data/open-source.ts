@@ -11,7 +11,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-11-29";
+export const PR_STATES_CHECKED = "2026-11-30";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -23,6 +23,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
       de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
+    },
+  },
+  {
+    repo: "scipy",
+    number: 26906,
+    url: "https://github.com/scipy/scipy/pull/26906",
+    state: "merged",
+    merged: "2026-11-30",
+    what: {
+      en: 'Lets integrate.odeint return empty diagnostic arrays when t is empty and full_output=True; it used to stop with "negative dimensions are not allowed".',
+      de: 'Lässt integrate.odeint leere Diagnose-Arrays zurückgeben, wenn t leer ist und full_output=True gesetzt ist; vorher brach es mit "negative dimensions are not allowed" ab.',
     },
   },
   {
@@ -39,7 +50,8 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     repo: "solver-benchmark",
     number: 691,
     url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
-    state: "open",
+    state: "merged",
+    merged: "2026-11-30",
     what: {
       en: "Keeps reference-benchmark rows of old-format CSVs out of the results; they broke the runtime variability check.",
       de: "Hält Referenz-Benchmark-Zeilen aus CSVs im alten Format aus den Ergebnissen heraus; sie brachen den Check der Laufzeitschwankung.",

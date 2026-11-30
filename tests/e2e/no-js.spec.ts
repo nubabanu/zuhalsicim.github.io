@@ -4,7 +4,7 @@ test("without JavaScript the whole page is readable and nothing is hidden", asyn
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Results you can check" })).toBeVisible();
   const results = page.locator(".result");
-  await expect(results).toHaveCount(11);
+  await expect(results).toHaveCount(12);
   await results.last().scrollIntoViewIfNeeded();
   await expect(results.last()).toBeVisible();
   await expect(page.locator(".hero-poster")).toBeVisible();

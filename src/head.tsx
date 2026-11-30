@@ -64,7 +64,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut: ML engineer for LLM inference, evaluation and scientific computing",
             description:
-              "ML engineer in Marburg, Germany: a fix merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, simulators checked against exact answers.",
+              "ML engineer in Marburg, Germany: fixes merged into llama.cpp and SciPy, 4-bit LLM accuracy measured on 1,034 questions, simulators checked against exact answers.",
             lang: "en",
             index: true,
             jsonLd: PROFILE_PAGE_LD,
@@ -73,7 +73,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut: ML Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
             description:
-              "ML Engineer in Marburg: ein in llama.cpp gemergter Fix, 4-Bit-Genauigkeit von LLMs auf 1.034 Fragen, Simulatoren gegen exakte Lösungen geprüft.",
+              "ML Engineer in Marburg: in llama.cpp und SciPy gemergte Fixes, 4-Bit-Genauigkeit von LLMs auf 1.034 Fragen, Simulatoren gegen exakte Lösungen geprüft.",
             lang: "de",
             index: true,
             jsonLd: PROFILE_PAGE_LD,
