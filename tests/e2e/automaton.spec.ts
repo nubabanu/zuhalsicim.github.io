@@ -1,3 +1,4 @@
+import { inflateSync } from "node:zlib";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./api.ts";
 
@@ -23,46 +24,75 @@ async function shot(page: Page): Promise<Buffer> {
   return page.screenshot({ clip });
 }
 
+interface Pixels {
+  readonly width: number;
+  readonly height: number;
+  readonly channels: number;
+  readonly data: Uint8Array;
+}
+
 /**
- * Screenshots the band and measures the part from `from` to `to` of its width. The PNG is decoded
- * in the page from a Blob, which needs no request, so the page's CSP does not get in the way.
+ * Decodes a Playwright screenshot: an 8-bit, non-interlaced RGB or RGBA PNG. Decoding here rather
+ * than in the page keeps the measurement independent of how busy the page is.
  */
-async function measure(page: Page, from: number, to: number): Promise<Share> {
-  const png = await shot(page);
-  return page.evaluate(
-    async ({ base64, from, to, edge }) => {
-      const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
-      const canvas = document.createElement("canvas");
-      canvas.width = bitmap.width;
-      canvas.height = bitmap.height;
-      const context = canvas.getContext("2d");
-      if (!context) throw new Error("No 2D context");
-      context.drawImage(bitmap, 0, 0);
-      const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
-      const at = (x: number, y: number) => (y * width + x) * 4;
-      const luminance = (i: number) =>
-        0.2126 * (data[i] ?? 0) + 0.7152 * (data[i + 1] ?? 0) + 0.0722 * (data[i + 2] ?? 0);
-      let lit = 0;
-      let orange = 0;
-      let total = 0;
-      const right = Math.min(width - edge, Math.floor(to * width));
-      for (let x = Math.max(edge, Math.floor(from * width)); x < right; x++) {
-        let darkest = 255;
-        for (let y = edge; y < height - edge; y++) {
-          darkest = Math.min(darkest, luminance(at(x, y)));
-        }
-        for (let y = edge; y < height - edge; y++) {
-          const i = at(x, y);
-          total++;
-          if (luminance(i) > darkest + 25) lit++;
-          if ((data[i] ?? 0) > (data[i + 2] ?? 0) + 30) orange++;
-        }
+function decodePng(png: Buffer): Pixels {
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  const channels = png[25] === 6 ? 4 : png[25] === 2 ? 3 : 0;
+  if (png[24] !== 8 || channels === 0 || png[28] !== 0) throw new Error("Not a screenshot PNG");
+  const chunks: Buffer[] = [];
+  for (let at = 8; at < png.length;) {
+    const length = png.readUInt32BE(at);
+    if (png.toString("ascii", at + 4, at + 8) === "IDAT") {
+      chunks.push(png.subarray(at + 8, at + 8 + length));
+    }
+    at += 12 + length;
+  }
+  const raw = inflateSync(Buffer.concat(chunks));
+  const stride = width * channels;
+  const data = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const left = x >= channels ? (data[y * stride + x - channels] ?? 0) : 0;
+      const up = y > 0 ? (data[(y - 1) * stride + x] ?? 0) : 0;
+      const upLeft = x >= channels && y > 0 ? (data[(y - 1) * stride + x - channels] ?? 0) : 0;
+      let predicted = 0;
+      if (filter === 1) predicted = left;
+      else if (filter === 2) predicted = up;
+      else if (filter === 3) predicted = (left + up) >> 1;
+      else if (filter === 4) {
+        const p = left + up - upLeft;
+        const [a, b, c] = [Math.abs(p - left), Math.abs(p - up), Math.abs(p - upLeft)];
+        predicted = a <= b && a <= c ? left : b <= c ? up : upLeft;
       }
-      return { lit: lit / total, orange: orange / total };
-    },
-    { base64: png.toString("base64"), from, to, edge: EDGE },
-  );
+      data[y * stride + x] = ((raw[y * (stride + 1) + 1 + x] ?? 0) + predicted) & 255;
+    }
+  }
+  return { width, height, channels, data };
+}
+
+/** Screenshots the band and measures the part from `from` to `to` of its width. */
+async function measure(page: Page, from: number, to: number): Promise<Share> {
+  const { width, height, channels, data } = decodePng(await shot(page));
+  const at = (x: number, y: number) => (y * width + x) * channels;
+  const luminance = (i: number) =>
+    0.2126 * (data[i] ?? 0) + 0.7152 * (data[i + 1] ?? 0) + 0.0722 * (data[i + 2] ?? 0);
+  let lit = 0;
+  let orange = 0;
+  let total = 0;
+  const right = Math.min(width - EDGE, Math.floor(to * width));
+  for (let x = Math.max(EDGE, Math.floor(from * width)); x < right; x++) {
+    let darkest = 255;
+    for (let y = EDGE; y < height - EDGE; y++) darkest = Math.min(darkest, luminance(at(x, y)));
+    for (let y = EDGE; y < height - EDGE; y++) {
+      const i = at(x, y);
+      total++;
+      if (luminance(i) > darkest + 25) lit++;
+      if ((data[i] ?? 0) > (data[i + 2] ?? 0) + 30) orange++;
+    }
+  }
+  return { lit: lit / total, orange: orange / total };
 }
 
 /** Whether this browser can hand a canvas to a worker; without it the band shows its still. */
@@ -75,9 +105,9 @@ test("the band ends grown in every browser, animated or as the still", async ({ 
   const band = page.locator(".automaton");
   const end = (await canAnimate(page)) ? "done" : "still";
   await expect(band).toHaveAttribute("data-band", end, { timeout: GROWN_WITHIN });
-  const grown = await measure(page, 0.5, 1);
-  expect(grown.lit).toBeGreaterThan(0.15);
-  expect(grown.orange).toBe(0);
+  // Linux WebKit in CI renders in software and shows a worker's last frames a moment late.
+  await expect.poll(async () => (await measure(page, 0.5, 1)).lit).toBeGreaterThan(0.15);
+  expect((await measure(page, 0.5, 1)).orange).toBe(0);
   // Grown means it no longer moves: two screenshots a moment apart are the same.
   const first = await shot(page);
   await page.waitForTimeout(400);
@@ -92,7 +122,7 @@ test("the band grows from one cell, left to right", async ({ page }) => {
   const early = await measure(page, 0.85, 1);
   expect(early.lit).toBeLessThan(0.01);
   await expect(band).toHaveAttribute("data-band", "done", { timeout: GROWN_WITHIN });
-  expect((await measure(page, 0.85, 1)).lit).toBeGreaterThan(0.15);
+  await expect.poll(async () => (await measure(page, 0.85, 1)).lit).toBeGreaterThan(0.15);
 });
 
 test("with reduced motion the band is a still frame, drawn without a worker", async ({ page }) => {
@@ -155,8 +185,9 @@ test("clicking the grown band flips a cell and shows what changes", async ({ pag
     clientX: box.x + box.width * 0.4,
     clientY: box.y + box.height * 0.4,
   });
-  await page.waitForTimeout(500);
-  expect((await measure(page, 0.4, 1)).orange).toBeGreaterThan(0.05);
+  await expect
+    .poll(async () => (await measure(page, 0.4, 1)).orange, { intervals: [100], timeout: 3000 })
+    .toBeGreaterThan(0.05);
   // The change fades out again.
   await expect.poll(async () => (await measure(page, 0.4, 1)).orange, { timeout: 6000 }).toBe(0);
 });

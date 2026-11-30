@@ -112,7 +112,11 @@ function build(canvas: OffscreenCanvas, size: BandSize): Built {
   };
 }
 
-function draw(current: Band): void {
+/**
+ * Draws generation `from` onwards and leaves the columns before it as they are. A frame of the
+ * growth only changes the newest columns, so it redraws a strip, not the band.
+ */
+function draw(current: Band, from: number): void {
   const { context, geometry, cells, flipped } = current;
   const { pitch, apexX, width, height, generations } = geometry;
   const copy = (layer: OffscreenCanvas, from: number, to: number) => {
@@ -122,19 +126,21 @@ function draw(current: Band): void {
       context.drawImage(layer, left, 0, right - left, height, left, 0, right - left, height);
     }
   };
-  context.clearRect(0, 0, width, height);
+  const start = Math.max(0, from);
+  const left = start === 0 ? 0 : apexX + start * pitch;
+  context.clearRect(left, 0, width - left, height);
   const newest = Math.floor(current.front);
   const glowFrom = newest + 1 - AUTOMATON.glow;
   context.globalAlpha = AUTOMATON.cellAlpha;
-  copy(cells, 0, glowFrom);
-  for (let generation = Math.max(0, glowFrom); generation <= newest; generation++) {
+  copy(cells, start, glowFrom);
+  for (let generation = Math.max(start, glowFrom); generation <= newest; generation++) {
     const fresh = 1 - (newest - generation) / AUTOMATON.glow;
     context.globalAlpha = AUTOMATON.cellAlpha + (1 - AUTOMATON.cellAlpha) * fresh * fresh;
     copy(cells, generation, generation + 1);
   }
   if (flipped) {
     context.globalAlpha = flipAlpha(flipped);
-    copy(flipped.layer, flipped.generation, Math.floor(flipped.front) + 1);
+    copy(flipped.layer, Math.max(start, flipped.generation), Math.floor(flipped.front) + 1);
   }
   context.globalAlpha = 1;
 }
@@ -143,27 +149,37 @@ function isAnimating(current: Band): boolean {
   return current.front < finalFront(current.geometry) || current.flipped !== null;
 }
 
-function advance(current: Band, seconds: number): void {
+/** Moves time on by `seconds`. Returns the first generation that looks different, if any. */
+function advance(current: Band, seconds: number): number {
+  let from = Infinity;
+  const newest = Math.floor(current.front);
   current.front = Math.min(finalFront(current.geometry), current.front + current.rate * seconds);
+  // A new generation also dims the ones still glowing.
+  if (Math.floor(current.front) > newest) from = newest + 1 - AUTOMATON.glow;
   const { flipped } = current;
-  if (!flipped) return;
+  if (!flipped) return from;
   const last = current.geometry.generations - 1;
   if (flipped.front < last) {
+    const swept = Math.floor(flipped.front);
     flipped.front = Math.min(last, flipped.front + AUTOMATON.flip.generationsPerSecond * seconds);
+    if (Math.floor(flipped.front) > swept) from = Math.min(from, swept + 1);
   } else {
     flipped.seconds += seconds;
+    // While it fades, every changed cell changes its opacity, and once it has gone they are redrawn.
+    if (flipped.seconds > AUTOMATON.flip.holdSeconds) from = Math.min(from, flipped.generation);
     if (flipped.seconds > AUTOMATON.flip.holdSeconds + AUTOMATON.flip.fadeSeconds) {
       current.flipped = null;
     }
   }
+  return from;
 }
 
 function tick(now: number): void {
   if (!band) return;
   const seconds = last === 0 ? 0 : Math.min(MAX_FRAME_SECONDS, (now - last) / 1000);
   last = now;
-  advance(band, seconds);
-  draw(band);
+  const from = advance(band, seconds);
+  if (from !== Infinity) draw(band, from);
   if (isAnimating(band)) {
     frame = scope.requestAnimationFrame(tick);
   } else {
@@ -197,7 +213,7 @@ function start(canvas: OffscreenCanvas, size: BandSize, grown: boolean): void {
   const built = build(canvas, size);
   band = { canvas, context, ...built, front: 0, flipped: null };
   if (grown) band.front = finalFront(built.geometry);
-  draw(band);
+  draw(band, 0);
   update();
 }
 
@@ -209,7 +225,7 @@ function resize(size: BandSize): void {
   Object.assign(band, build(band.canvas, size), { flipped: null });
   const end = finalFront(band.geometry);
   band.front = grown ? end : Math.min(band.front, end);
-  draw(band);
+  draw(band, 0);
   update();
 }
 
@@ -223,12 +239,15 @@ function flipAt(x: number, y: number): void {
   if (!first || generation < 0 || generation >= geometry.generations - 1) return;
   if (Math.abs(row) > geometry.margin) return;
   const changed = flip(RULE, rows, generation, (first.length - 1) / 2 + row);
+  // Redraw from here, or from an earlier flip still on screen, which this one replaces.
+  const from = Math.min(generation, band.flipped?.generation ?? generation);
   band.flipped = {
     generation,
     layer: paint(geometry, changed, generation, AUTOMATON.flipColour),
     front: generation,
     seconds: 0,
   };
+  draw(band, from);
   update();
 }
 

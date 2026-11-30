@@ -91,25 +91,43 @@ describe("Automaton", () => {
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  it("survives a remount: one canvas, one live worker, the first one stopped", () => {
+  it("waits for an idle moment and survives a remount: one canvas, one worker", async () => {
     prefersReducedMotion(false);
     canHandOffCanvas();
-    // StrictMode runs the effect, its cleanup and the effect again, as a remount would.
+    // StrictMode runs the effect, its cleanup and the effect again, as a remount would; the
+    // cleanup cancels the first start before it happens.
     const { container } = render(
       <StrictMode>
         <Automaton lang="en" />
       </StrictMode>,
     );
+    expect(FakeWorker.made).toHaveLength(0);
+    await waitFor(() => {
+      expect(FakeWorker.made).toHaveLength(1);
+    });
     expect(container.querySelectorAll("canvas")).toHaveLength(1);
-    expect(FakeWorker.made).toHaveLength(2);
-    expect(FakeWorker.made.map((worker) => worker.terminated)).toEqual([true, false]);
-    expect(FakeWorker.made[1]?.sent[0]).toMatchObject({ type: "start", grown: false });
+    expect(FakeWorker.made[0]?.sent[0]).toMatchObject({ type: "start", grown: false });
   });
 
-  it("shows the worker's state and remembers a grown band for the tab", () => {
+  it("stops the worker and removes its canvas when it unmounts", async () => {
+    prefersReducedMotion(false);
+    canHandOffCanvas();
+    const { container, unmount } = render(<Automaton lang="en" />);
+    await waitFor(() => {
+      expect(FakeWorker.made).toHaveLength(1);
+    });
+    unmount();
+    expect(FakeWorker.made[0]?.terminated).toBe(true);
+    expect(container.querySelector("canvas")).toBeNull();
+  });
+
+  it("shows the worker's state and remembers a grown band for the tab", async () => {
     prefersReducedMotion(false);
     canHandOffCanvas();
     const { container } = render(<Automaton lang="en" />);
+    await waitFor(() => {
+      expect(FakeWorker.made).toHaveLength(1);
+    });
     const worker = FakeWorker.made[0];
     act(() => {
       worker?.answer({ state: "running" });

@@ -182,8 +182,11 @@ blocking time. So the page hands the canvas to a worker (`transferControlToOffsc
 worker computes and draws; the page only starts it and forwards size, visibility and clicks.
 Computing the band is cheap: 281 generations of 631 cells for a 1440-pixel band at a pixel ratio
 of 2, 0.8 ms in plain JavaScript (`grow()` in `src/automaton/rule.ts`). Every lit cell is painted
-once into a layer, and each frame copies the generations shown so far with `drawImage`, the newest
-twelve brighter. Rejected: a WebGPU compute shader (a dispatch for a few hundred cells costs more
+once into a layer, and a frame copies from it with `drawImage` only the columns that changed: the
+new generations and the twelve that glow, about 4 % of a 1440-pixel band. The first version
+redrew the whole band every frame; it ran fine on my machine, but in one of six Lighthouse runs on
+CI, whose runners have few cores and no GPU, the home page showed 973 ms of blocking time while the
+band grew. Rejected: a WebGPU compute shader (a dispatch for a few hundred cells costs more
 than the work, and browsers without WebGPU would need a second path), WebGL2 (squares on a grid
 need no shader; the hero needs one because it computes contour lines per pixel), and a CSS reveal
 of a pre-rendered image (nothing computed in the browser, and no way to flip a cell). Where a
@@ -192,8 +195,10 @@ it never draws on the main thread.
 
 ### Once, in under five seconds, paused off screen
 
-The band grows at 90 generations per second, in no less than 2 and no more than 4 s whatever the
-width, and the glow fades a few frames later. WCAG 2.2.2 asks for a pause control on motion that
+The band starts once the page has loaded and the browser is idle (`requestIdleCallback`, or a
+timeout after the load event in Safari, which lacks it), so its worker never competes with loading
+the page; until then the band shows its first cell. It grows at 90 generations per second, in no
+less than 2 and no more than 4 s whatever the width, and the glow fades a few frames later. WCAG 2.2.2 asks for a pause control on motion that
 starts by itself and lasts longer than five seconds; ending sooner needs none, and
 `settings.test.ts` checks the limit for widths up to 7680 pixels. An IntersectionObserver pauses
 the growth off screen, and a hidden tab stops the worker's frames by itself. Once the band has
