@@ -23,6 +23,7 @@ const IDENTIFIERS_WITH_DIGITS = [
   /\b[458]-[Bb]it\b/g,
   /\bL2\b/g,
   /\bSHA-256\b/g,
+  /\b(?:K80|P100)\b/g,
 ];
 
 const PERMALINK = [
