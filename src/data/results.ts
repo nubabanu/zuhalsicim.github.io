@@ -60,8 +60,8 @@ export const RESULTS: readonly Result[] = [
   {
     id: "release-gate",
     claim: {
-      en: "release-gate turns those results into a release decision with its reasons: q8_0 ship, q5_k_m cannot tell, q4_k_m hold. {107 tests|ci} ({91 backend, 16 frontend|ci}) pass in CI.",
-      de: "release-gate macht aus diesen Ergebnissen eine Release-Entscheidung mit Begründung: q8_0 freigeben, q5_k_m nicht entscheidbar, q4_k_m zurückhalten. {107 Tests|ci} ({91 Backend, 16 Frontend|ci}) laufen grün in der CI.",
+      en: "release-gate turns those results into a release decision with its reasons: q8_0 ship, q5_k_m cannot tell, q4_k_m hold. {134 tests|ci} ({118 backend, 16 frontend|ci}) pass in CI.",
+      de: "release-gate macht aus diesen Ergebnissen eine Release-Entscheidung mit Begründung: q8_0 freigeben, q5_k_m nicht entscheidbar, q4_k_m zurückhalten. {134 Tests|ci} ({118 Backend, 16 Frontend|ci}) laufen grün in der CI.",
     },
     sources: PROJECTS["release-gate"].sources,
     proof: ["ci"],
