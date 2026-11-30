@@ -2,8 +2,11 @@ import { inflateSync } from "node:zlib";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./api.ts";
 
-/** The band must stop within WCAG's five seconds; this leaves room for loading and hydration. */
-const GROWN_WITHIN = 8000;
+/**
+ * The growth itself ends within WCAG's five seconds (settings.test.ts checks it). It starts after
+ * the load event, which comes late when every test runs at once, so this leaves room for that.
+ */
+const GROWN_WITHIN = 12000;
 /** Screenshot pixels this close to the band's edge can show the page behind it. */
 const EDGE = 4;
 
