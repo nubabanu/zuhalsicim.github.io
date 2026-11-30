@@ -24,6 +24,8 @@ const IDENTIFIERS_WITH_DIGITS = [
   /\bL2\b/g,
   /\bSHA-256\b/g,
   /\b(?:K80|P100)\b/g,
+  /\b[Ll]evel [123]\b/g,
+  /\barXiv:\d{4}\.\d{5}\b/g,
 ];
 
 const PERMALINK = [
