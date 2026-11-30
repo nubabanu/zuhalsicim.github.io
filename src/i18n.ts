@@ -5,7 +5,7 @@ const en = {
   home: "Home",
   results: "Results you can check",
   resultsLede:
-    "Every number on this page is a link to the result file, CI run or pull request it comes from.",
+    "Every number in these results is a link to the result file, CI run or pull request it comes from.",
   proof: "Proof",
   projectPage: "Project page",
   projects: "Projects",
@@ -63,7 +63,7 @@ const de: Strings = {
   home: "Startseite",
   results: "Ergebnisse zum Nachprüfen",
   resultsLede:
-    "Jede Zahl auf dieser Seite ist ein Link auf die Ergebnisdatei, den CI-Lauf oder den Pull Request, aus dem sie stammt.",
+    "Jede Zahl in diesen Ergebnissen ist ein Link auf die Ergebnisdatei, den CI-Lauf oder den Pull Request, aus dem sie stammt.",
   proof: "Beleg",
   projectPage: "Projektseite (englisch)",
   projects: "Projekte",
