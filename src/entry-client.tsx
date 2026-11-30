@@ -21,7 +21,9 @@ function hydrateIslands(): void {
 }
 
 const root = document.getElementById("root");
-if (root?.hasChildNodes()) {
+// A prerendered page has the page's elements in #root. The dev server sends the template, whose
+// #root holds only the <!--app--> placeholder: a node, but no element.
+if (root?.firstElementChild) {
   hydrateIslands();
   enhanceFigures();
   enhanceReveals();
