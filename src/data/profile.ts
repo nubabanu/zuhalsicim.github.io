@@ -7,6 +7,7 @@ export const PERSON = {
   github: "https://github.com/zuhalsicim",
   linkedin: "https://www.linkedin.com/in/zuhal-sicim-70908b167",
   huggingface: "https://huggingface.co/ZuhalSicim",
+  xing: "https://www.xing.com/profile/Zuhal_Karadavut",
   cv: "/Zuhal_Karadavut_CV.pdf",
 } as const;
 

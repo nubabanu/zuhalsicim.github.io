@@ -181,6 +181,22 @@ The Hugging Face Spaces and the article are in `src/data/pending.ts` with `live:
 Nothing is rendered until they exist, so no visitor or crawler meets a dead link. Rejected:
 hidden HTML, which crawlers and link checkers still follow.
 
+## Search engines
+
+### One Person record that names every profile
+
+The home page carries one JSON-LD `Person` with my name, my birth name as `alternateName` (my
+usernames still read "sicim") and a `sameAs` list of the profiles that link back here: GitHub,
+LinkedIn, Hugging Face and XING. Search engines use those two-way links to treat the profiles as
+one person. A profile that does not link back is left out of the list.
+
+### IndexNow for Bing and the others, Search Console for Google
+
+The key file in `public/` lets the site tell Bing, Yandex, Seznam and Naver about changed pages
+with one request to `api.indexnow.org` after a deploy; no account is needed. Google does not take
+IndexNow, so the site is verified in Google Search Console and the sitemap is submitted there.
+Rejected: a third-party SEO plugin, which would add code the CSP and the no-tracking rule forbid.
+
 ## Security
 
 ### Content-Security-Policy in a meta tag
