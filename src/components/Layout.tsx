@@ -7,7 +7,7 @@ import { Island } from "./Island.tsx";
 /** The date the content was last checked against its sources. */
 export const UPDATED = "2026-11-29";
 
-const SITE_REPO = "https://github.com/zuhalsicim/zuhalsicim.github.io";
+export const SITE_REPO = "https://github.com/zuhalsicim/zuhalsicim.github.io";
 
 interface Props {
   readonly lang: Lang;

@@ -22,11 +22,11 @@ app (empty HTML for crawlers) and vite-ssg-style plugins (a dependency for what 
 
 ### Islands instead of hydrating the whole page
 
-The content is static HTML. React hydrates only four parts that change: the theme switch, the
-command palette, the hero and the live results check (`src/islands.tsx`). Hydrating everything
-would ship every sentence twice, once in the HTML and once in the JavaScript: 95 KB gzipped,
-over the budget. With islands the home page loads 72 KB before any interaction, almost all of it
-React itself. Rejected: full hydration, and Preact (the brief said React).
+The content is static HTML. React hydrates only five parts that change: the theme switch, the
+command palette, the automaton band, the hero and the live results check (`src/islands.tsx`).
+Hydrating everything would ship every sentence twice, once in the HTML and once in the JavaScript:
+95 KB gzipped, over the budget. With islands the home page loads 74 KB before any interaction,
+almost all of it React itself. Rejected: full hydration, and Preact (the brief said React).
 
 ### No client router
 
@@ -75,7 +75,8 @@ weights the site does not use).
 
 Cobalt on warm paper in light mode, a lighter cobalt on near-black in dark mode, greys for text.
 `--ink-3` is for lines and bars only; an axe run found it too faint for text. Rejected: gradients
-and illustrations, which say nothing about the work.
+and illustrations, which say nothing about the work. The one gradient is the automaton band's,
+navy to the accent's cobalt: it is the ground a computation is drawn on, and the page explains it.
 
 ### Charts as plain SVG
 
@@ -144,6 +145,93 @@ it leaves the screen or the tab is hidden. Loading the page costs nothing for it
 not spend battery on an animation nobody looks at. Rejected: starting at load, which cost 640 ms
 of blocking time in Lighthouse.
 
+## The automaton band
+
+### Rule 30, checked against the picture it follows
+
+The band follows a picture I liked: an elementary cellular automaton grown from one cell, time
+running to the right, light cells on navy turning to blue. It looked like Rule 30, so I checked
+before building. I decoded the picture, fitted its cell grid (3.54 pixels per cell) and read all
+99 rows of 302 generations. Rule 30 predicts each generation from the one before with 0.5 % of
+cells wrong; the next best of the 256 rules, Rule 26, gets 11.7 % wrong. Grown from the single
+cell in the picture's first column, Rule 30 reproduces 29,844 of the 29,898 cells; the 54 others
+are single cells where compression blurred the picture. A cell's left neighbour is drawn above
+it, which puts Rule 30's regular edge at the top, as in the picture.
+
+### A band at the top, with nothing written over it
+
+The band spans the page under the top bar of the two home pages, 8.5 to 17 rem high. Text over a
+moving pattern has no contrast anyone can guarantee, so no text sits on cells: the one label is in
+the bottom left corner, which the cells, spreading from the first one at 45 degrees, never reach.
+Rejected: a background for the whole site (text on cells everywhere, and on pages meant for
+reading), behind the intro (the same contrast problem) and behind the wave hero (two pictures on
+top of each other).
+
+### Living with the wave hero
+
+The band is the discrete model, the hero the continuous one. The band grows once at load and
+stops; the hero waits for an interaction and runs while it is on screen. They share the
+reduced-motion hook and the visibility observer, and they do not compete for the main thread,
+because the band is drawn in a worker. Rejected: replacing the hero (it shows a different kind of
+model) and drawing both on one canvas (two unrelated pictures, one shader).
+
+### A worker with an OffscreenCanvas, drawn with Canvas2D
+
+Unlike the hero, the band has to move at load, and starting the hero at load once cost 640 ms of
+blocking time. So the page hands the canvas to a worker (`transferControlToOffscreen`) and the
+worker computes and draws; the page only starts it and forwards size, visibility and clicks.
+Computing the band is cheap: 281 generations of 631 cells for a 1440-pixel band at a pixel ratio
+of 2, 0.8 ms in plain JavaScript (`grow()` in `src/automaton/rule.ts`). Every lit cell is painted
+once into a layer, and each frame copies the generations shown so far with `drawImage`, the newest
+twelve brighter. Rejected: a WebGPU compute shader (a dispatch for a few hundred cells costs more
+than the work, and browsers without WebGPU would need a second path), WebGL2 (squares on a grid
+need no shader; the hero needs one because it computes contour lines per pixel), and a CSS reveal
+of a pre-rendered image (nothing computed in the browser, and no way to flip a cell). Where a
+canvas cannot go to a worker (Playwright's WebKit on Windows, for one), the band shows its still;
+it never draws on the main thread.
+
+### Once, in under five seconds, paused off screen
+
+The band grows at 90 generations per second, in no less than 2 and no more than 4 s whatever the
+width, and the glow fades a few frames later. WCAG 2.2.2 asks for a pause control on motion that
+starts by itself and lasts longer than five seconds; ending sooner needs none, and
+`settings.test.ts` checks the limit for widths up to 7680 pixels. An IntersectionObserver pauses
+the growth off screen, and a hidden tab stops the worker's frames by itself. Once the band has
+grown, `sessionStorage` notes it for this tab and later page views show it grown at once; the
+theme boot script reads the note, so even the first paint shows the grown band. The note never
+leaves the browser.
+
+### Flipping a cell
+
+A click on the grown band flips the cell under it. The worker runs the automaton again from there
+and draws the cells that come out different in orange: they sweep to the right edge, stay and fade
+within 5 s. Rule 30 is left XOR (centre OR right), so a flipped cell always flips the next value of
+the cell whose left neighbour it is, the one below it on the band: the change runs down exactly one
+row per generation and spreads upward more slowly. The rows are computed wider than the band by
+its height plus its length, so the change is exact inside the band; a test compares it with rows
+twice as wide, and another checks the downward speed.
+
+### A still for reduced motion and without JavaScript
+
+`scripts/make-automaton-poster.ts` renders the grown band at build time with the same rule and
+layout code: 2000 by 284 pixels, 14 KB, one image pixel per CSS pixel. The stylesheet puts it at
+the same apex and scales it with `image-rendering: pixelated`, so at pixel ratios 1 and 2 it
+matches the canvas pixel for pixel. It shows without JavaScript, with reduced motion, where the
+worker cannot run, and for the first paint of a later page view; otherwise it has `display: none`
+and is never downloaded. `settings.test.ts` reads the stylesheet and checks its apex, cell size and
+poster size against the layout code.
+
+### The explanation is static text
+
+The section "Rule 30: the band at the top" at the end of the home page shows the rule as Wolfram
+draws it, eight patterns and their results, and says in a few sentences what the band is and why
+it is there. Its text lives in `src/data/rule-30.ts`, not in `src/i18n.ts`: the islands ship
+`i18n.ts` in their JavaScript, and the section would have added 2 KB to it. The statement that
+nobody has proved the centre column never repeats links to Wolfram's prize announcement. The unit
+tests check the table, the first 100 cells of the centre column against OEIS A051023, the lit
+cells of the first 40 generations against OEIS A070952, the light cone, the mirror image (Rule 86)
+and the flip. The band and the section are left out of print.
+
 ## Functions
 
 ### Command palette on a native dialog
@@ -211,11 +299,16 @@ Rejected: a third-party SEO plugin, which would add code the CSP and the no-trac
 GitHub Pages cannot send headers, so the policy is the first tag in every page (`src/security.ts`).
 `default-src 'none'` blocks every kind of request, and each directive after it allows one kind the
 site makes: scripts, styles, images and fonts from this origin, and `connect-src` the results API
-alone (the site fetches nothing from itself). `worker-src 'none'` is written out because workers
-fall back to `script-src`, not to `default-src`; `object-src 'none'` because scanners look for
+alone (the site fetches nothing from itself). `worker-src 'self'` is written out because workers
+fall back to `script-src`, not to `default-src`; it allows the one worker, which draws the
+automaton band and makes no requests. `object-src 'none'` is there because scanners look for
 it. Forms and base URL changes are off too, since those two do not fall back at all. `require-trusted-types-for 'script'` makes the browser refuse HTML
-injected as strings. The only inline script, the theme boot, is allowed by its SHA-256 hash, which
-the build computes. A meta tag cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages
+injected as strings, and script URLs too, so `new Worker(url)` needs a TrustedScriptURL:
+`trusted-types automaton` allows exactly one policy, created in `src/lib/trusted-types.ts`, which
+accepts the worker's own URL and throws on any other. The URL comes from Vite's `?worker&url`
+import, because the `new Worker(new URL(...))` form hands the constructor a plain string. Rejected:
+a default policy or `'allow-duplicates'`, either of which would let other strings through. The only
+inline script, the theme boot, is allowed by its SHA-256 hash, which the build computes. A meta tag cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages
 sends no `X-Content-Type-Options`; the site has no forms or logins, so framing cannot trick a visitor
 into an action. `upgrade-insecure-requests` is left out: Pages forces HTTPS already and the directive
 broke WebKit against the local test server. Rejected: header scanners, which would report what
@@ -312,7 +405,7 @@ into the history.
 
 | What                                       | Value                     | Where                                           |
 | ------------------------------------------ | ------------------------- | ----------------------------------------------- |
-| JavaScript before any interaction, gzipped | at most 90 KB (now 72 KB) | `scripts/check-budget.ts`                       |
+| JavaScript before any interaction, gzipped | at most 90 KB (now 74 KB) | `scripts/check-budget.ts`                       |
 | Lighthouse, mobile, each category          | at least 95               | `lighthouserc.json`                             |
 | Cumulative layout shift                    | below 0.05                | `lighthouserc.json`, `tests/e2e/motion.spec.ts` |
 | Largest contentful paint, simulated mobile | at most 2.5 s             | `lighthouserc.json`                             |
@@ -322,3 +415,5 @@ into the history.
 | Results API timeout                        | 8 s                       | `src/config.ts`                                 |
 | Simulation grid, Courant number, damping   | 160 cells, 0.5, 0.006     | `src/sim/settings.ts`                           |
 | Contour levels, gain, thresholds           | 5, 4, 0.03 to 0.22        | `src/sim/contour.ts`                            |
+| Automaton cell pitch, first cell           | 4 CSS px, 22 % across     | `src/automaton/settings.ts`                     |
+| Automaton growth                           | 2 to 4 s, 90 per second   | `src/automaton/settings.ts`                     |

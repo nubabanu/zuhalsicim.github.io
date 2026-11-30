@@ -1,5 +1,7 @@
 // Measures the JavaScript each page loads before any interaction, gzipped as GitHub Pages sends it,
-// and fails above the budget. Chunks loaded later (the simulation, the palette) are listed apart.
+// and fails above the budget. That is the entry script, its preloads and the scripts they start by
+// URL at load (the automaton worker). Chunks loaded later (the simulation, the palette) are listed
+// apart.
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -17,10 +19,17 @@ function kilobytes(bytes: number): string {
 }
 
 const html = await readFile(join(DIST, "index.html"), "utf8");
-const initial = [
+const entry = [
   ...html.matchAll(/<script type="module"[^>]*src="\/([^"]+)"/g),
   ...html.matchAll(/<link rel="modulepreload"[^>]*href="\/([^"]+)"/g),
 ].map(([, path = ""]) => path);
+// A dynamic import is written relative to its chunk ("./hero-….js"); a script started by URL, such
+// as the worker, is written from the root ("/assets/worker-….js").
+const entryCode = await Promise.all(entry.map((path) => readFile(join(DIST, path), "utf8")));
+const startedByUrl = entryCode.flatMap((code) =>
+  [...code.matchAll(/["'`]\/(assets\/[\w-]+\.js)["'`]/g)].map(([, path = ""]) => path),
+);
+const initial = [...new Set([...entry, ...startedByUrl])];
 const initialBytes = (await Promise.all(initial.map(gzipped))).reduce((a, b) => a + b, 0);
 
 const later = (await readdir(join(DIST, "assets")))

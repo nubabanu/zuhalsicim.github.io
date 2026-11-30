@@ -1,0 +1,174 @@
+/*
+ * The Rule 30 band at the top of the home page (src/components/Automaton.tsx) and the table that
+ * explains it. The band spans the page, a gradient from navy to the accent's cobalt; the worker
+ * draws the cells in white over it. No text sits over cells: the label is in the bottom left
+ * corner, where the cells, which spread from the first one at 45 degrees, never reach.
+ *
+ * Values that must match src/automaton/settings.ts (settings.test.ts checks them): the apex at
+ * 22cqw, the first cell's row centred, a 4px pitch with 3px cells, the poster at 2000px by 284px.
+ */
+main .automaton {
+  grid-column: wide;
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.automaton-stage {
+  position: relative;
+  height: clamp(8.5rem, 4rem + 14cqw, 17rem);
+  overflow: hidden;
+  background: linear-gradient(to right, var(--band-from), var(--band-to));
+}
+
+/* The first cell, from the first paint until the worker draws. */
+.automaton-stage::before {
+  content: "";
+  display: none;
+  position: absolute;
+  left: 22cqw;
+  left: round(22cqw, 1px);
+  top: calc(50% - 2px);
+  width: 3px;
+  height: 3px;
+  background: #fff;
+}
+
+.automaton-poster,
+.automaton-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The grown band, rendered at build time; one image pixel per CSS pixel, scaled without blur. */
+.automaton-poster {
+  display: none;
+  background: url("/automaton-poster.png") no-repeat;
+  background-size: 2000px 284px;
+  background-position: 22cqw center;
+  background-position: round(22cqw, 1px) center;
+  image-rendering: pixelated;
+}
+
+/* Shown without JavaScript, with reduced motion, if the worker cannot run, and while a band that
+   grew earlier in this tab waits for the worker's first frame. */
+html:not(.js) .automaton-poster,
+html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
+.automaton[data-band="still"] .automaton-poster {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .automaton-poster {
+    display: block;
+  }
+
+  .needs-motion {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-automaton="grown"]) .automaton[data-band="idle"] .automaton-stage::before {
+    display: block;
+  }
+}
+
+.automaton[data-band="done"] .automaton-canvas {
+  cursor: crosshair;
+}
+
+/* A worker that stopped with an error may have drawn part of the band; the still replaces it. */
+.automaton[data-band="still"] .automaton-canvas {
+  display: none;
+}
+
+.automaton-caption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+.automaton-caption a {
+  color: var(--band-ink);
+}
+
+.automaton-caption a:focus-visible {
+  outline-color: var(--band-ink);
+}
+
+/* The longer label only where it ends before the cells reach the bottom corner. */
+.automaton-more {
+  display: none;
+}
+
+@container (min-width: 60rem) {
+  .automaton-more {
+    display: inline;
+  }
+}
+
+.rule-table {
+  width: auto;
+  margin: 1.4rem 0 1rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.rule-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 0.5rem;
+  color: var(--ink-2);
+  font-family: var(--serif);
+}
+
+.rule-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink-2);
+  padding-right: 0.8rem;
+}
+
+.rule-table td {
+  text-align: center;
+  padding: 0.35rem 0.3rem;
+}
+
+.rule-table code {
+  font-size: 0.85em;
+}
+
+.rule-cells {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  margin-bottom: 0.3rem;
+}
+
+.rule-cell {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--ink-3);
+}
+
+.rule-cell.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 26rem) {
+  .rule-cell {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  .rule-table td {
+    padding: 0.3rem 0.1rem;
+  }
+}

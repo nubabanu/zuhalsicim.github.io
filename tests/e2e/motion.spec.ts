@@ -4,6 +4,10 @@ import { expect, test } from "./api.ts";
 const MAX_LAYOUT_SHIFT = 0.05;
 
 test("the hero waits for the visitor, runs, and pauses off screen", async ({ page }) => {
+  // Under the automaton band the hero starts below the fold of a 720-pixel window. A taller window
+  // shows it without scrolling, which would itself count as the first interaction.
+  const { width } = page.viewportSize() ?? { width: 1280 };
+  await page.setViewportSize({ width, height: 1100 });
   await page.goto("/");
   const hero = page.locator(".hero");
   await page.waitForTimeout(500);

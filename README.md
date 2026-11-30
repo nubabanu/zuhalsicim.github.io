@@ -15,17 +15,17 @@ src/data/*.ts ─────────► src/pages/*.tsx ──► scripts/p
  results, projects,       React components     renderToString per      full text, no JS needed
  figures {value|source}   (charts in SVG)      route, CSP, head tags
         │                                                                  │
- claims.test.ts                                     src/entry-client.tsx: hydrates four islands
- every digit proven,                                (theme, palette, hero, live check), counts up
- permalinks only                                    figures, reveals sections
+ claims.test.ts                                     src/entry-client.tsx: hydrates five islands
+ every digit proven,                                (theme, palette, band, hero, live check),
+ permalinks only                                    counts up figures, reveals sections
 ```
 
 ### Prerendered React, hydrated in islands
 
 Each route is rendered to static HTML at build time, so search engines and
 applicant tracking systems read the whole page without JavaScript. In the browser, React hydrates
-only the four parts that change ("islands"). The page text is not shipped a second time inside the
-JavaScript, which keeps the home page at 72 KB of gzipped JavaScript before any interaction.
+only the five parts that change ("islands"). The page text is not shipped a second time inside the
+JavaScript, which keeps the home page at 74 KB of gzipped JavaScript before any interaction.
 
 ### Data with proof
 
@@ -40,6 +40,15 @@ The hero solves the damped 2D wave equation live (`src/sim/`). It draws contour 
 falls back to Canvas2D without a hardware GPU, and starts on the first interaction. Without JavaScript
 or with reduced motion, a poster rendered at build time by the same solver is shown.
 
+### The band at the top
+
+The blue band at the top of the home page is Rule 30, the elementary cellular automaton, grown
+from one cell with time running to the right (`src/automaton/`). A web worker computes it and draws
+it on an OffscreenCanvas, so the page does no work for it; it grows once in at most 4 s, pauses off
+screen, and a click flips a cell and shows in orange what changes because of it. Without
+JavaScript, with reduced motion, or where a canvas cannot go to a worker, a still rendered at build
+time by the same code is shown. A section at the end of the page explains the rule.
+
 ### Live check
 
 Under the accuracy result, `src/components/LiveResults.tsx` asks the results API
@@ -53,15 +62,16 @@ nothing on the page moves when the answer arrives.
 ### Without JavaScript
 
 Everything works without JavaScript: the text, the links, the charts with their hover labels,
-the language switch and the poster. JavaScript adds the theme switch, the command palette
-(Ctrl+K), the count-up, the simulation and the live check.
+the language switch and the two stills. JavaScript adds the theme switch, the command palette
+(Ctrl+K), the count-up, the two simulations and the live check.
 
 ## Security
 
 The Content-Security-Policy sits in a `<meta>` tag, because GitHub Pages cannot set headers.
 Everything is blocked by default; scripts, styles, images and fonts may come from this origin only,
-the one connection allowed is to the results API, objects, workers and forms are off, and Trusted
-Types stop any string from being injected as HTML. The one inline script, which applies a stored theme before the first paint, is allowed by
+the one connection allowed is to the results API, the one worker (the band's) comes from this
+origin, objects and forms are off, and Trusted Types stop any string from being injected as HTML;
+one policy turns the worker's own URL, and nothing else, into a script URL. The one inline script, which applies a stored theme before the first paint, is allowed by
 its SHA-256 hash.
 
 A meta policy cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages sends no

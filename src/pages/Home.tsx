@@ -3,6 +3,7 @@ import { Chart } from "../components/Chart.tsx";
 import { RESULTS_API } from "../config.ts";
 import { Layout } from "../components/Layout.tsx";
 import { Island } from "../components/Island.tsx";
+import { RuleSection } from "../components/RuleSection.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS } from "../data/open-source.ts";
 import { ARTICLE, DEMOS } from "../data/pending.ts";
 import {
@@ -77,6 +78,8 @@ export function Home({ lang }: { lang: Lang }) {
     lang === "en" ? { href: "/de/", lang: "de" as const } : { href: "/", lang: "en" as const };
   return (
     <Layout lang={lang} otherLanguage={other}>
+      <Island name="automaton" lang={lang} />
+
       <section className="intro" aria-labelledby="name">
         <h1 id="name">
           {PERSON.name}{" "}
@@ -236,6 +239,8 @@ export function Home({ lang }: { lang: Lang }) {
           </a>
         </p>
       </section>
+
+      <RuleSection lang={lang} />
     </Layout>
   );
 }

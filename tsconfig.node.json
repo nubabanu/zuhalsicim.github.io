@@ -2,7 +2,8 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2023", "DOM"],
-    "types": ["node"]
+    // vite/client too: scripts/prerender.ts imports the app, which imports its worker through Vite.
+    "types": ["node", "vite/client"]
   },
   "include": ["scripts", "tests", "*.config.ts"]
 }

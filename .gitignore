@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-ssr/
 public/hero-poster.png
+public/automaton-poster.png
 test-results/
 playwright-report/
 .lighthouseci/

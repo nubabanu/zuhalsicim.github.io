@@ -47,6 +47,10 @@ const en = {
   heroCaption:
     "The damped wave equation, solved live with a leapfrog scheme. Move the pointer over it to disturb the field.",
   heroAlt: "Contour lines of a wave field spreading from several points.",
+  automatonAlt:
+    "Rule 30 grown from a single cell, time running to the right: a wedge of light cells on a blue gradient, striped along its top edge and irregular below, with empty triangles of many sizes.",
+  automatonCaption: "Rule 30",
+  automatonCaptionMore: ", grown from one cell",
   liveTitle: "Correct answers at each precision",
   liveChecking: "Checking these numbers against the results API.",
   liveSame: "The results API serves the same numbers as this page.",
@@ -105,6 +109,10 @@ const de: Strings = {
   heroCaption:
     "Die gedämpfte Wellengleichung, live gelöst mit einem Leapfrog-Verfahren. Mit dem Zeiger lässt sich das Feld anstoßen.",
   heroAlt: "Höhenlinien eines Wellenfelds, das sich von mehreren Punkten ausbreitet.",
+  automatonAlt:
+    "Regel 30, aus einer einzigen Zelle gewachsen, die Zeit läuft nach rechts: ein Keil heller Zellen auf blauem Verlauf, am oberen Rand gestreift und darunter unregelmäßig, mit leeren Dreiecken in vielen Größen.",
+  automatonCaption: "Regel 30",
+  automatonCaptionMore: ", aus einer Zelle gewachsen",
   liveTitle: "Richtige Antworten je Präzision",
   liveChecking: "Diese Zahlen werden mit der Ergebnis-API abgeglichen.",
   liveSame: "Die Ergebnis-API liefert dieselben Zahlen wie diese Seite.",

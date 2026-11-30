@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { Automaton } from "./components/Automaton.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LiveResults } from "./components/LiveResults.tsx";
 import { PaletteLauncher } from "./components/PaletteLauncher.tsx";
@@ -10,6 +11,7 @@ import type { Lang } from "./data/types.ts";
  * that never changes would send every sentence a second time, inside the JavaScript.
  */
 export const ISLANDS = {
+  automaton: Automaton,
   hero: Hero,
   live: LiveResults,
   palette: PaletteLauncher,
