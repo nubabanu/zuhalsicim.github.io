@@ -9,6 +9,7 @@ export const PERSON = {
   huggingface: "https://huggingface.co/ZuhalSicim",
   xing: "https://www.xing.com/profile/Zuhal_Karadavut",
   devto: "https://dev.to/zuhalsicim",
+  orcid: "https://orcid.org/0009-0008-0228-3282",
   cv: "/Zuhal_Karadavut_CV.pdf",
 } as const;
 

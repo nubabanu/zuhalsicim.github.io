@@ -107,6 +107,9 @@ export function Home({ lang }: { lang: Lang }) {
             <a href={PERSON.devto}>DEV</a>
           </li>
           <li>
+            <a href={PERSON.orcid}>ORCID</a>
+          </li>
+          <li>
             <a href={PERSON.cv}>{t.cvPdf}</a>
           </li>
         </ul>

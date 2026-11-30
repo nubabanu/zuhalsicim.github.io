@@ -38,7 +38,14 @@ const PERSON_LD = {
     "React",
     "Kubernetes",
   ],
-  sameAs: [PERSON.github, PERSON.linkedin, PERSON.huggingface, PERSON.xing, PERSON.devto],
+  sameAs: [
+    PERSON.github,
+    PERSON.linkedin,
+    PERSON.huggingface,
+    PERSON.xing,
+    PERSON.devto,
+    PERSON.orcid,
+  ],
 };
 
 /** The home page is about one person: Google's profile-page type with that person as its main entity. */
