@@ -1,5 +1,6 @@
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { PERSON } from "./data/profile.ts";
+import { clipDescription } from "./lib/description.ts";
 import { PROJECTS } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
 import { plainText } from "./lib/claim.ts";
@@ -63,7 +64,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut: ML engineer for LLM inference, evaluation and scientific computing",
             description:
-              "ML engineer in Marburg, Germany. Results with their proof: a change merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, simulators checked against exact solutions.",
+              "ML engineer in Marburg, Germany: a fix merged into llama.cpp, 4-bit LLM accuracy measured on 1,034 questions, simulators checked against exact answers.",
             lang: "en",
             index: true,
             jsonLd: PROFILE_PAGE_LD,
@@ -72,7 +73,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut: ML Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
             description:
-              "ML Engineer in Marburg. Ergebnisse mit Beleg: eine in llama.cpp gemergte Änderung, 4-Bit-Genauigkeit von LLMs auf 1.034 Fragen gemessen, Simulatoren gegen exakte Lösungen geprüft.",
+              "ML Engineer in Marburg: ein in llama.cpp gemergter Fix, 4-Bit-Genauigkeit von LLMs auf 1.034 Fragen, Simulatoren gegen exakte Lösungen geprüft.",
             lang: "de",
             index: true,
             jsonLd: PROFILE_PAGE_LD,
@@ -81,7 +82,9 @@ function metaFor(route: Route): PageMeta {
       const project = PROJECTS[route.slug];
       return {
         title: `${route.slug}: question, answer and proof | Zuhal Karadavut`,
-        description: `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`,
+        description: clipDescription(
+          `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`,
+        ),
         lang: "en",
         index: true,
         jsonLd: {

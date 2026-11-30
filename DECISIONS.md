@@ -191,6 +191,12 @@ usernames still read "sicim") and a `sameAs` list of the profiles that link back
 LinkedIn, Hugging Face, XING, DEV and ORCID. Search engines use those two-way links to treat the profiles as
 one person. A profile that does not link back is left out of the list.
 
+### Descriptions under 160 characters
+
+Bing flags longer meta descriptions and Google cuts them near that length. The two home pages have
+hand-written ones; a project page's question and first answer sentence are cut after the last whole
+word that fits (`src/lib/description.ts`).
+
 ### IndexNow for Bing and the others, Search Console for Google
 
 The key file in `public/` lets the site tell Bing, Yandex, Seznam and Naver about changed pages
