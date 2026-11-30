@@ -1,10 +1,11 @@
 import js from "@eslint/js";
-import jsxA11y from "eslint-plugin-jsx-a11y";
+import { defineConfig } from "eslint/config";
+import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-export default tseslint.config(
+export default defineConfig(
   { ignores: ["dist", "dist-ssr", "playwright-report", "test-results", ".lighthouseci"] },
   js.configs.recommended,
   {
@@ -19,7 +20,7 @@ export default tseslint.config(
   },
   {
     files: ["src/**/*.tsx"],
-    extends: [reactHooks.configs.flat["recommended-latest"], jsxA11y.flatConfigs.strict],
+    extends: [reactHooks.configs.flat["recommended-latest"], jsxA11y.configs.strict],
   },
   {
     files: ["src/**/*.{ts,tsx,js}"],

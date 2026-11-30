@@ -9,9 +9,9 @@ are the constants the code and CI use; the file that holds each one is named.
 
 React for components with types and tests, Vite for a fast build with code splitting, TypeScript
 with every strict flag (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, unused locals and
-parameters). TypeScript 6.0 and ESLint 9 rather than the newest majors: typescript-eslint supports
-TypeScript below 6.1, and eslint-plugin-jsx-a11y supports ESLint up to 9. Rejected: Next.js and
-Astro, which bring a server or a framework of their own for twelve static pages.
+parameters). TypeScript 6.0 rather than 7: typescript-eslint, which runs the type-aware lint rules,
+supports TypeScript below 6.1. Rejected: Next.js and Astro, which bring a server or a framework of
+their own for twelve static pages.
 
 ### Prerendering with my own 50-line script
 
@@ -233,6 +233,7 @@ weeks; Dependabot waits seven days (`cooldown`). A hijacked release is usually f
 One exception: `npm audit fix` then moved typescript-eslint to 8.74.0 (six days old) and a few
 transitive packages of `@lhci/cli` to patched versions, because fixing known advisories outweighs
 the waiting rule. The lockfile is committed and `npm audit` is clean, including development tools.
+The ESLint 10 and Node 26 update of 30 November used `--before=2026-11-24`, the same seven days.
 
 ## Tests and CI
 
@@ -241,6 +242,23 @@ the waiting rule. The lockfile is committed and `npm audit` is clean, including 
 Vitest runs in the same Vite pipeline as the build. Playwright drives Chromium, Firefox, WebKit, a
 phone (Pixel 7) and Chromium with JavaScript off, and runs axe in light and dark mode. Rejected:
 Jest (a second transform setup) and Cypress (no WebKit).
+
+### ESLint 10 with the maintained jsx-a11y fork, Node 26 in every job
+
+eslint-plugin-jsx-a11y has had no release since October 2024 and its peer range stops at ESLint 9,
+so `npm ci` refuses ESLint 10 next to it. I replaced it with eslint-plugin-jsx-a11y-x, a fork by
+es-tooling that supports ESLint 9 and 10. Its strict set runs on every `.tsx` file; a `div` with a
+click handler and an `img` without `alt` still fail the lint with three errors. The fork asks for
+minimatch 10, which has a denial-of-service advisory (GHSA-g3hv-75wg-m249) fixed only in 11.0.1, so
+`overrides` in `package.json` gives it minimatch 11. The config uses ESLint's own `defineConfig`,
+which replaces the deprecated `tseslint.config`. Rejected: staying on ESLint 9 until upstream moves,
+and `--legacy-peer-deps`, which would hide every other peer conflict as well.
+
+Every job runs Node 26, the LTS line since October, from one `.node-version` file. The Playwright
+image already shipped Node 26, so the browser tests and the build now run on the same major.
+`@types/node` follows that major by hand, and Dependabot leaves its major alone. Dependabot also
+proposes `eslint` and `@eslint/*` as one group, so the core and its recommended rule set move in one
+pull request.
 
 ### Browser tests answer the API from a recording
 

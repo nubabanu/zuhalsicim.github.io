@@ -9,7 +9,14 @@ updates:
     # A release younger than a week is where a hijacked package would surface first.
     cooldown:
       default-days: 7
+    # The @types/node major follows .node-version; the two move together by hand.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
+      # The core and its recommended rule set in one pull request; listed first so it wins.
+      eslint:
+        patterns: ["eslint", "@eslint/*"]
       development:
         dependency-type: development
         update-types: [minor, patch]

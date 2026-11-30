@@ -78,7 +78,7 @@ a signed build attestation (`gh attestation verify index.html --repo zuhalsicim/
 
 ## Run it
 
-Node 24.
+Node 26 (the version in `.node-version`).
 
 ```
 npm ci
