@@ -11,6 +11,12 @@ describe("resolve", () => {
   it("accepts a path without its trailing slash", () => {
     expect(resolve("/de")).toEqual({ page: "home", lang: "de" });
     expect(resolve("/projects/tenant-guard")).toEqual({ page: "project", slug: "tenant-guard" });
+    expect(resolve("/zuhalkaradavut")).toEqual({ page: "alias", slug: "zuhalkaradavut" });
+    expect(resolve("/zuhalsicim")).toEqual({ page: "alias", slug: "zuhalsicim" });
+    expect(resolve("/zuhalsicimkaradavut")).toEqual({
+      page: "alias",
+      slug: "zuhalsicimkaradavut",
+    });
   });
 
   it("sends anything else to the 404 page", () => {

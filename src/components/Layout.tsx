@@ -43,6 +43,11 @@ export function Layout({ lang, otherLanguage, children }: Props) {
         <p>
           {PERSON.name}, Marburg. <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
         </p>
+        <p className="footer-handles">
+          {t.handlesLabel}: <a href="/zuhalsicim/">zuhalsicim</a> ·{" "}
+          <a href="/zuhalkaradavut/">zuhalkaradavut</a> ·{" "}
+          <a href="/zuhalsicimkaradavut/">zuhalsicimkaradavut</a>
+        </p>
         <p>
           {t.updated} {formatDate(UPDATED, lang)}. <a href={SITE_REPO}>{t.siteSource}</a>
         </p>

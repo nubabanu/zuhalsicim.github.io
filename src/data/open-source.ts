@@ -37,13 +37,14 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "pruna",
-    number: 805,
-    url: "https://github.com/PrunaAI/pruna/pull/805",
-    state: "open",
+    repo: "mcp-clickhouse",
+    number: 275,
+    url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+    state: "merged",
+    merged: "2026-11-30",
     what: {
-      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800.",
-      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet.",
+      en: "Maps the REALM_URL, BASE_URL, REQUIRED_SCOPES and AUDIENCE variables for FastMCP's KeycloakAuthProvider and names a missing one in the error; with Keycloak set in FASTMCP_SERVER_AUTH, the server used to stop at startup.",
+      de: "Ordnet dem KeycloakAuthProvider von FastMCP die Variablen REALM_URL, BASE_URL, REQUIRED_SCOPES und AUDIENCE zu und nennt eine fehlende Variable in der Fehlermeldung; mit Keycloak in FASTMCP_SERVER_AUTH brach der Server vorher beim Start ab.",
     },
   },
   {
@@ -58,14 +59,33 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "mcp-clickhouse",
-    number: 275,
-    url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
-    state: "merged",
-    merged: "2026-11-30",
+    repo: "transformers",
+    number: 51462,
+    url: "https://github.com/huggingface/transformers/pull/51462",
+    state: "open",
     what: {
-      en: "Maps the REALM_URL, BASE_URL, REQUIRED_SCOPES and AUDIENCE variables for FastMCP's KeycloakAuthProvider and names a missing one in the error; with Keycloak set in FASTMCP_SERVER_AUTH, the server used to stop at startup.",
-      de: "Ordnet dem KeycloakAuthProvider von FastMCP die Variablen REALM_URL, BASE_URL, REQUIRED_SCOPES und AUDIENCE zu und nennt eine fehlende Variable in der Fehlermeldung; mit Keycloak in FASTMCP_SERVER_AUTH brach der Server vorher beim Start ab.",
+      en: "Reads MXFP4 blocks and dequantizes them bit-for-bit, so MXFP4_MOE GGUF model files load in transformers.",
+      de: "Liest MXFP4-Blöcke und dequantisiert sie bitgenau, sodass MXFP4_MOE-GGUF-Modelldateien in transformers laden.",
+    },
+  },
+  {
+    repo: "vllm",
+    number: 70680,
+    url: "https://github.com/vllm-project/vllm/pull/70680",
+    state: "open",
+    what: {
+      en: "Measures fused-collective benchmark speedups against the fastest baseline instead of only the torch.compile baseline.",
+      de: "Misst Speedups fusionierter Kollektivoperationen im Benchmark gegen die schnellste Baseline statt nur gegen die torch.compile-Baseline.",
+    },
+  },
+  {
+    repo: "pruna",
+    number: 805,
+    url: "https://github.com/PrunaAI/pruna/pull/805",
+    state: "open",
+    what: {
+      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800.",
+      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet.",
     },
   },
   {

@@ -16,19 +16,112 @@ export const PERSON = {
 /** My usernames still carry my birth name: the first on GitHub and DEV, the second on Hugging Face. */
 export const USERNAMES = ["zuhalsicim", "ZuhalSicim"] as const;
 
+/** Every handle and concatenated name variant recruiters or search engines query. */
+export const HANDLES = [
+  "zuhalsicim",
+  "ZuhalSicim",
+  "zuhalkaradavut",
+  "zuhalsicimkaradavut",
+] as const;
+
+export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDLES] as const;
+
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "ML engineer in Marburg, Germany, working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp and SciPy.";
+  "AI and ML engineer in Marburg, Germany (Python, FastAPI, vLLM on Kubernetes, PostgreSQL, MCP, RAG), working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp, SciPy and ClickHouse mcp-clickhouse.";
+
+export const ABOUT_DE =
+  "KI- und ML-Ingenieurin in Marburg (Python, FastAPI, vLLM auf Kubernetes, PostgreSQL, MCP, RAG), Schwerpunkt LLM-Inferenz, Evaluation und wissenschaftliches Rechnen, mit in llama.cpp, SciPy und ClickHouse mcp-clickhouse gemergten Fixes.";
 
 export const ROLE: Localized<string> = {
-  en: "ML engineer: LLM inference, evaluation, scientific computing",
-  de: "ML Engineer: LLM-Inferenz, Evaluation, wissenschaftliches Rechnen",
+  en: "AI / ML Engineer: LLM inference, evaluation, RAG, MCP, scientific computing",
+  de: "KI- / ML-Engineer: LLM-Inferenz, Evaluation, RAG, MCP, wissenschaftliches Rechnen",
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany. Open to remote work or to moving within Germany.",
-  de: "Marburg. Offen für Remote-Arbeit oder einen Umzug innerhalb Deutschlands.",
+  en: "Marburg, Germany · Open to Senior AI / ML and AI / ML Engineering roles (Germany or EMEA remote)",
+  de: "Marburg, Deutschland · Offen für Rollen als Senior AI / ML und AI / ML Engineer (Deutschland oder EMEA-Remote)",
 };
+
+export interface ProofBadge {
+  readonly label: Localized<string>;
+  readonly href: string;
+  readonly merged?: true;
+}
+
+export const PROOF_STRIP: readonly ProofBadge[] = [
+  {
+    label: { en: "Merged: llama.cpp #33312", de: "Gemerged: llama.cpp #33312" },
+    href: "https://github.com/ggml-org/llama.cpp/pull/33312",
+    merged: true,
+  },
+  {
+    label: { en: "Merged: SciPy #26906", de: "Gemerged: SciPy #26906" },
+    href: "https://github.com/scipy/scipy/pull/26906",
+    merged: true,
+  },
+  {
+    label: { en: "Merged: ClickHouse #275", de: "Gemerged: ClickHouse #275" },
+    href: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+    merged: true,
+  },
+  {
+    label: { en: "Merged: solver-benchmark #691", de: "Gemerged: solver-benchmark #691" },
+    href: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
+    merged: true,
+  },
+];
+
+export interface BriefCard {
+  readonly id: string;
+  readonly heading: Localized<string>;
+  readonly body: Localized<string>;
+  readonly href: string;
+  readonly linkLabel: Localized<string>;
+}
+
+export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
+  {
+    id: "stack",
+    heading: { en: "Production LLM stack", de: "Produktiv-Stack für LLMs" },
+    body: {
+      en: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, vLLM on Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal and CI LLM evaluation.",
+      de: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, vLLM auf Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal und LLM-Evaluation in der CI.",
+    },
+    href: "#work",
+    linkLabel: { en: "Production systems", de: "Produktivbetrieb" },
+  },
+  {
+    id: "oss",
+    heading: { en: "Upstream open source", de: "Upstream-Open-Source" },
+    body: {
+      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691), plus open PRs in Hugging Face transformers (#51462) and vLLM (#70680).",
+      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691), dazu offene PRs in Hugging Face transformers (#51462) und vLLM (#70680).",
+    },
+    href: "#open-source",
+    linkLabel: { en: "All 11 pull requests", de: "Alle 11 Pull Requests" },
+  },
+  {
+    id: "benchmarks",
+    heading: { en: "Measured engineering proof", de: "Gemessene Nachweise" },
+    body: {
+      en: "4-bit SQL loss measured across 1,034 Spider questions (p < 0.001, Zenodo DOI), 6,742-GPU Alibaba trace scheduler calibrated on 9,241 repeated jobs, and a 1,266x solver surrogate with a physics gate.",
+      de: "4-Bit-SQL-Verlust auf 1.034 Spider-Fragen gemessen (p < 0,001, Zenodo-DOI), 6.742-GPU-Alibaba-Trace an 9.241 wiederholten Jobs kalibriert und ein 1.266x-Solver-Surrogat mit Physik-Gate.",
+    },
+    href: "#results",
+    linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },
+  },
+  {
+    id: "background",
+    heading: { en: "Background & languages", de: "Hintergrund & Sprachen" },
+    body: {
+      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native.",
+      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache.",
+    },
+    href: "#education",
+    linkLabel: { en: "Education & CV", de: "Ausbildung & Lebenslauf" },
+  },
+];
 
 export const INTRO: Localized<string> = {
   en: "Each project below asks one question, answers it with a number, and links that number to the file, CI run or pull request it comes from.",

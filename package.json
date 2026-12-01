@@ -20,7 +20,8 @@
     "verify:dist": "node scripts/verify-dist.ts",
     "budget": "node scripts/check-budget.ts",
     "lighthouse": "lhci autorun",
-    "pr-states": "node scripts/check-pr-states.ts"
+    "pr-states": "node scripts/check-pr-states.ts",
+    "og": "node scripts/make-og.ts"
   },
   "dependencies": {
     "react": "^19.2.0",

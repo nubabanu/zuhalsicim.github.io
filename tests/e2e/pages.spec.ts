@@ -38,6 +38,21 @@ for (const path of PAGES) {
   });
 }
 
+test("alias handle pages load cleanly and canonicalize to the home page", async ({ page }) => {
+  for (const slug of ["zuhalsicim", "zuhalkaradavut", "zuhalsicimkaradavut"]) {
+    const problems: string[] = [];
+    page.on("pageerror", (error) => problems.push(error.message));
+    const response = await page.goto(`/${slug}/`);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://zuhalsicimkaradavut.com/",
+    );
+    expect(problems).toEqual([]);
+  }
+});
+
 test("an unknown address answers 404 with the bilingual not-found page", async ({ page }) => {
   const response = await page.goto("/no/such/page");
   expect(response?.status()).toBe(404);

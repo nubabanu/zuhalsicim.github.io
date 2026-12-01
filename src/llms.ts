@@ -7,6 +7,7 @@ import { ARTICLE, DEMOS } from "./data/pending.ts";
 import {
   ABOUT,
   EDUCATION,
+  HANDLES,
   MORE_REPOS,
   PERSON,
   PLACE,
@@ -18,6 +19,7 @@ import { projectList } from "./data/projects.ts";
 import { RESULTS } from "./data/results.ts";
 import { formatDate } from "./i18n.ts";
 import { plainText, sourceOf } from "./lib/claim.ts";
+import { ALIAS_SLUGS } from "./routes.ts";
 
 const GITHUB = "https://github.com/zuhalsicim";
 
@@ -74,13 +76,17 @@ export function llmsTxt(): string {
 
   const more = [
     `${link("The home page in German", `${SITE_URL}/de/`)}: the same results, in German`,
+    ...ALIAS_SLUGS.map(
+      (slug) =>
+        `${link(`Handle alias @${slug}`, `${SITE_URL}/${slug}/`)}: concise overview page for ${slug}`,
+    ),
     ...MORE_REPOS.map((repo) => `${link(repo.name, `${GITHUB}/${repo.name}`)}: ${repo.what.en}`),
   ];
 
   return [
     `# ${PERSON.name}`,
     "",
-    `> ${ABOUT} Born Zuhal ${PERSON.birthName}: the usernames ${github} on GitHub and DEV and ${huggingFace} on Hugging Face are hers.`,
+    `> ${ABOUT} Born Zuhal ${PERSON.birthName} (also Zuhal ${PERSON.birthName} Karadavut): the handles ${HANDLES.join(", ")} are hers (${github} on GitHub and DEV, ${huggingFace} on Hugging Face).`,
     "",
     `${PLACE.en} This file is the text of ${link("her home page", `${SITE_URL}/`)}, in her own words. Every number in it is proven by the file, CI run or pull request linked next to it.`,
     "",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SITE_URL } from "./config.ts";
 import { DEMOS } from "./data/pending.ts";
-import { USERNAMES } from "./data/profile.ts";
+import { HANDLES, USERNAMES } from "./data/profile.ts";
 import { RESULTS } from "./data/results.ts";
 import { sourceOf } from "./lib/claim.ts";
 import { llmsTxt } from "./llms.ts";
@@ -18,6 +18,7 @@ describe("llms.txt", () => {
     const summary = text.split("\n")[2];
     expect(summary).toContain("Born Zuhal Sicim");
     for (const username of USERNAMES) expect(summary).toContain(username);
+    for (const handle of HANDLES) expect(summary).toContain(handle);
   });
 
   it("links every page of the site", () => {

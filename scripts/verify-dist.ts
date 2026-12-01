@@ -85,10 +85,12 @@ const sitemap = await readFile(join(DIST, "sitemap.xml"), "utf8");
 const llms = await readFile(join(DIST, "llms.txt"), "utf8");
 if (!llms.startsWith("# ")) problems.push("llms.txt: must open with a title");
 for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
+  const html = await readFile(file, "utf8");
   const path = `/${relative(DIST, file)
     .replaceAll("\\", "/")
     .replace(/index\.html$/, "")}`;
-  if (!sitemap.includes(`${SITE}${path}<`)) {
+  const selfCanonical = html.includes(`<link rel="canonical" href="${SITE}${path}"`);
+  if (selfCanonical && !sitemap.includes(`${SITE}${path}<`)) {
     problems.push(`sitemap.xml: missing ${path}`);
   }
   // llms.txt tells language models what the pages tell people, so it has to name every page too.

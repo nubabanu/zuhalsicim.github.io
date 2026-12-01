@@ -1,5 +1,5 @@
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
-import { ABOUT, PERSON, USERNAMES } from "./data/profile.ts";
+import { ABOUT, ABOUT_DE, ALTERNATE_NAMES, PERSON } from "./data/profile.ts";
 import { clipDescription } from "./lib/description.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
@@ -11,55 +11,70 @@ interface PageMeta {
   readonly description: string;
   readonly lang: Lang;
   readonly index: boolean;
+  readonly canonicalUrl?: string;
   readonly jsonLd: object;
 }
 
-const PERSON_LD = {
-  "@type": "Person",
-  name: PERSON.name,
-  givenName: "Zuhal",
-  familyName: "Karadavut",
-  // Birth name and usernames, so a search for either finds the same person.
-  alternateName: [`Zuhal ${PERSON.birthName}`, ...USERNAMES],
-  jobTitle: "ML engineer",
-  // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
-  description: ABOUT,
-  url: `${SITE_URL}/`,
-  email: `mailto:${PERSON.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
-  knowsLanguage: ["de", "en", "tr"],
-  knowsAbout: [
-    "LLM inference",
-    "LLM evaluation",
-    "Quantization",
-    "llama.cpp",
-    "vLLM",
-    "Retrieval-augmented generation",
-    "Scientific computing",
-    "Numerical simulation",
-    "Statistics for model comparison",
-    "Python",
-    "TypeScript",
-    "React",
-    "Kubernetes",
-  ],
-  sameAs: [
-    PERSON.github,
-    PERSON.linkedin,
-    PERSON.huggingface,
-    PERSON.xing,
-    PERSON.devto,
-    PERSON.orcid,
-  ],
-};
+const PERSON_ID = `${SITE_URL}/#person`;
+
+function personLd(lang: Lang) {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: PERSON.name,
+    givenName: "Zuhal",
+    familyName: "Karadavut",
+    // Birth name, full combined name and all handles, so any exact-match query finds the same person.
+    alternateName: ALTERNATE_NAMES,
+    jobTitle: lang === "de" ? "AI / ML Engineer" : "AI / ML engineer",
+    // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
+    description: lang === "de" ? ABOUT_DE : ABOUT,
+    url: `${SITE_URL}/`,
+    email: `mailto:${PERSON.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
+    knowsLanguage: ["de", "en", "tr"],
+    knowsAbout: [
+      "LLM inference",
+      "LLM evaluation",
+      "Quantization",
+      "llama.cpp",
+      "vLLM",
+      "Model Context Protocol",
+      "Retrieval-augmented generation",
+      "FastAPI",
+      "PostgreSQL",
+      "PyTorch",
+      "JAX",
+      "Kubernetes",
+      "Scientific computing",
+      "Numerical simulation",
+      "Statistics for model comparison",
+      "Python",
+      "TypeScript",
+      "React",
+    ],
+    sameAs: [
+      PERSON.github,
+      PERSON.linkedin,
+      PERSON.huggingface,
+      PERSON.xing,
+      PERSON.devto,
+      PERSON.orcid,
+    ],
+  };
+}
 
 /** The home page is about one person: Google's profile-page type with that person as its main entity. */
-const PROFILE_PAGE_LD = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  mainEntity: PERSON_LD,
-};
+function profilePageLd(lang: Lang) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    inLanguage: lang,
+    url: lang === "de" ? `${SITE_URL}/de/` : `${SITE_URL}/`,
+    mainEntity: personLd(lang),
+  };
+}
 
 function metaFor(route: Route): PageMeta {
   switch (route.page) {
@@ -67,21 +82,21 @@ function metaFor(route: Route): PageMeta {
       return route.lang === "en"
         ? {
             title:
-              "Zuhal Karadavut: ML engineer for LLM inference, evaluation and scientific computing",
+              "Zuhal Karadavut (Zuhal Sicim): AI / ML engineer for LLM inference, evaluation and scientific computing",
             description:
-              "ML engineer in Marburg, Germany: fixes merged into llama.cpp and SciPy, 4-bit LLM accuracy measured on 1,034 questions, simulators checked against exact answers.",
+              "AI/ML engineer in Marburg (Germany or EMEA remote): fixes merged into llama.cpp, SciPy and ClickHouse, 4-bit LLM evals on 1,034 questions and simulators.",
             lang: "en",
             index: true,
-            jsonLd: PROFILE_PAGE_LD,
+            jsonLd: profilePageLd("en"),
           }
         : {
             title:
-              "Zuhal Karadavut: ML Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
+              "Zuhal Karadavut (Zuhal Sicim): KI- / ML-Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
             description:
-              "ML Engineer in Marburg: in llama.cpp und SciPy gemergte Fixes, 4-Bit-Genauigkeit von LLMs auf 1.034 Fragen, Simulatoren gegen exakte Lösungen geprüft.",
+              "KI-/ML-Engineer in Marburg (Deutschland/EMEA-Remote): Fixes in llama.cpp, SciPy und ClickHouse gemerged, 4-Bit-LLM-Evaluation auf 1.034 Fragen, Simulatoren.",
             lang: "de",
             index: true,
-            jsonLd: PROFILE_PAGE_LD,
+            jsonLd: profilePageLd("de"),
           };
     case "project": {
       const project = PROJECTS[route.slug];
@@ -99,11 +114,22 @@ function metaFor(route: Route): PageMeta {
           description: project.question,
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
-          author: { "@type": "Person", name: PERSON.name, url: `${SITE_URL}/` },
+          author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
           ...(project.doi === undefined ? {} : { identifier: doiUrl(project.doi) }),
         },
       };
     }
+    case "alias":
+      return {
+        title: `Zuhal Karadavut (@${route.slug}): AI / ML engineer portfolio and proof`,
+        description: clipDescription(
+          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): AI/ML engineer with fixes merged into llama.cpp, SciPy and ClickHouse, open to Germany/EMEA remote.`,
+        ),
+        lang: "en",
+        index: true,
+        canonicalUrl: `${SITE_URL}/`,
+        jsonLd: profilePageLd("en"),
+      };
     case "notFound":
       return {
         title: "Page not found | Zuhal Karadavut",
@@ -124,6 +150,7 @@ function scriptSafeJson(value: object): string {
 export function Head({ route }: { route: Route }) {
   const meta = metaFor(route);
   const url = `${SITE_URL}${pathOf(route)}`;
+  const canonical = meta.canonicalUrl ?? url;
   const isHome = route.page === "home";
   return (
     <>
@@ -131,10 +158,18 @@ export function Head({ route }: { route: Route }) {
       <meta name="description" content={meta.description} />
       <meta name="author" content={PERSON.name} />
       {!meta.index && <meta name="robots" content="noindex" />}
-      {meta.index && <link rel="canonical" href={url} />}
+      {meta.index && <link rel="canonical" href={canonical} />}
       {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
       {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
       {isHome && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
+      {isHome && (
+        <link
+          rel="alternate"
+          type="text/plain"
+          href={`${SITE_URL}/llms.txt`}
+          title="LLM-readable summary"
+        />
+      )}
       {isHome && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
       {/* The hero poster is the largest element on the home page; CSS alone would find it late.
           Masks load in CORS mode, so the preload must be CORS too or the file downloads twice. */}
@@ -147,17 +182,17 @@ export function Head({ route }: { route: Route }) {
           crossOrigin="anonymous"
         />
       )}
-      <meta property="og:type" content={isHome ? "profile" : "website"} />
+      <meta property="og:type" content={isHome || route.page === "alias" ? "profile" : "website"} />
       <meta property="og:site_name" content={PERSON.name} />
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={canonical} />
       <meta property="og:image" content={`${SITE_URL}/og.png`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content={`${PERSON.name}, ML engineer, with checkable results`}
+        content={`${PERSON.name} (Zuhal Sicim), AI / ML engineer, with checkable results`}
       />
       <meta property="og:locale" content={meta.lang === "de" ? "de_DE" : "en_GB"} />
       {isHome && (

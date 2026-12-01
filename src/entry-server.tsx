@@ -41,16 +41,18 @@ export function securityTags(inlineScriptHash: string): string {
 }
 
 export function sitemap(): string {
-  const urls = ROUTES.filter((route) => route.page !== "notFound").map((route) => {
-    const alternates =
-      route.page === "home"
-        ? [
-            `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/>`,
-            `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
-          ].join("")
-        : "";
-    return `<url><loc>${SITE_URL}${pathOf(route)}</loc><lastmod>${UPDATED}</lastmod>${alternates}</url>`;
-  });
+  const urls = ROUTES.filter((route) => route.page !== "notFound" && route.page !== "alias").map(
+    (route) => {
+      const alternates =
+        route.page === "home"
+          ? [
+              `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/>`,
+              `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
+            ].join("")
+          : "";
+      return `<url><loc>${SITE_URL}${pathOf(route)}</loc><lastmod>${UPDATED}</lastmod>${alternates}</url>`;
+    },
+  );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',

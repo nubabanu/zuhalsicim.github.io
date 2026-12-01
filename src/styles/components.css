@@ -30,6 +30,88 @@
   margin-top: 0.2rem;
 }
 
+.proof-nav {
+  margin-top: 1rem;
+}
+
+.proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill-merged::before {
+  content: "\25CF  ";
+  content: "\25CF  " / "";
+  color: var(--ok);
+}
+
+.pill-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg);
+}
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0;
+}
+
+.brief-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.2rem 0.95rem;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.brief-card h3 {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--accent);
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.02em;
+}
+
+.brief-card > p:not(.card-links) {
+  flex: 1;
+  margin: 0 0 0.7rem;
+  font-size: 0.96em;
+  line-height: 1.48;
+}
+
+.footer-handles {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
 .lede {
   font-size: var(--step-1);
   line-height: 1.45;
