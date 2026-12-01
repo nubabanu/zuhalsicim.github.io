@@ -11,7 +11,7 @@ React for components with types and tests, Vite for a fast build with code split
 with every strict flag (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, unused locals and
 parameters). TypeScript 6.0 rather than 7: typescript-eslint, which runs the type-aware lint rules,
 supports TypeScript below 6.1. Rejected: Next.js and Astro, which bring a server or a framework of
-their own for twelve static pages.
+their own for thirteen static pages.
 
 ### Prerendering with my own 50-line script
 
@@ -50,8 +50,11 @@ forced to carry its proof.
 ### Numbers only from result files and CI runs
 
 Every figure was recounted from the repository's result files or read from its CI log before it
-went in. Thesis figures are quoted "as reported" and carry no link, because they were not
-re-scored.
+went in. how-many-questions has no result files, because its figures are what its code computes:
+each links to the README example, decision or test that states it at the pinned commit. Every README
+example there is a test, the CI run of that commit passed them all, and I recomputed the one figure
+no test checks, the normal approximation's 626 questions. Thesis figures are quoted "as reported"
+and carry no link, because they were not re-scored.
 
 ## Design
 
@@ -82,7 +85,8 @@ navy to the accent's cobalt: it is the ground a computation is drawn on, and the
 
 Each chart (`src/components/Chart.tsx`) is drawn at build time. Every row is a link to the file
 that proves it, and hover or focus shows that file's name with CSS only, so it works without
-JavaScript. Rejected: chart libraries, which would add tens of kilobytes for four small charts.
+JavaScript. Rejected: chart libraries, which would add tens of kilobytes for one small chart per
+project.
 
 ### Print as a one-page summary
 

@@ -2,6 +2,7 @@ import { cancelBeforeSynthesis } from "./projects/cancel-before-synthesis.ts";
 import { coolingSurrogate } from "./projects/cooling-surrogate.ts";
 import { differentiableOptics } from "./projects/differentiable-optics.ts";
 import { gpuFleetScheduling } from "./projects/gpu-fleet-scheduling.ts";
+import { howManyQuestions } from "./projects/how-many-questions.ts";
 import { mixedPrecisionStencils } from "./projects/mixed-precision-stencils.ts";
 import { releaseGate } from "./projects/release-gate.ts";
 import { sqlUnderCompression } from "./projects/sql-under-compression.ts";
@@ -12,6 +13,7 @@ import { PROJECT_SLUGS, type Project, type ProjectSlug } from "./types.ts";
 export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
   "sql-under-compression": sqlUnderCompression,
   "release-gate": releaseGate,
+  "how-many-questions": howManyQuestions,
   "table-aware-chunking": tableAwareChunking,
   "tenant-guard": tenantGuard,
   "gpu-fleet-scheduling": gpuFleetScheduling,
