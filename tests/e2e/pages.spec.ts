@@ -5,6 +5,7 @@ const PAGES = [
   "/de/",
   "/projects/sql-under-compression/",
   "/projects/release-gate/",
+  "/projects/how-many-questions/",
   "/projects/table-aware-chunking/",
   "/projects/tenant-guard/",
   "/projects/gpu-fleet-scheduling/",
