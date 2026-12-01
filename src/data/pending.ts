@@ -14,6 +14,15 @@ export interface Demo {
 
 export const DEMOS: readonly Demo[] = [
   {
+    space: "ZuhalSicim/scientia-finita",
+    project: "mixed-precision-stencils",
+    live: true,
+    what: {
+      en: "Scientia Finita Observatory: four interactive WebGPU labs (reversible HppGas, shifted float32, rational Buckingham-Pi, coronagraph & power) plus 55 Lean 4 theorems and the 8-page monograph.",
+      de: "Scientia-Finita-Observatorium: vier interaktive WebGPU-Experimente (reversibles HppGas, verschobenes float32, rationales Buckingham-Pi, Koronograf & Teststärke) samt 55 Lean-4-Sätzen und 8-seitiger Monografie.",
+    },
+  },
+  {
     space: "ZuhalSicim/sql-under-compression-explorer",
     project: "sql-under-compression",
     live: true,

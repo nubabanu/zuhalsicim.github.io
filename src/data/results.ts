@@ -17,8 +17,42 @@ const sql = PROJECTS["sql-under-compression"].sources;
 
 const masking = "d6034a16041816bc9f11971b881350347b3135d9";
 const retrieval = "47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a";
+const sfProofs = "1cdf3dbaa57ba370d33cd52a844f04fe2518a205";
+const sfAutomata = "ecc195970221577187eb212f7a18aeb403622c75";
+const sfPhysics = "c4e7413ffe5ee446c061c8e0ae4070c37e78d7ef";
+const sfWeb = "04c37c62463def7477c866520e165ea84a9aaca5";
 
 export const RESULTS: readonly Result[] = [
+  {
+    id: "scientia-finita",
+    claim: {
+      en: "Scientia Finita unifies constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), safe Rust reversible automata ({182.11 Gcells/s|automata} SWAR, {0.0 bits|automata} microscopic loss in 2D HppGas), and multi-GPU physics: on datacenter NVIDIA L4 ({24 GB|l4}), cold-L2 int4 runs the {28,672 by 8,192|l4} Llama-{70|l4}B gate at {251.14 GB/s|l4} ({3.69 times|l4} faster than f16), and mixed-precision CG reaches {2.37e-11|l4} error.",
+      de: "Scientia Finita vereint konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), sichere reversible Rust-Automaten ({182,11 Gcells/s|automata} SWAR, {0,0 Bits|automata} mikroskopischer Verlust in 2D-HppGas) und Multi-GPU-Physik: auf einer NVIDIA L4 ({24 GB|l4}) berechnet Cold-L2-int4 das {28.672 mal 8.192|l4} Llama-{70|l4}B-Gatter mit {251,14 GB/s|l4} ({3,69-mal|l4} schneller als f16), und gemischtgenaues CG erreicht {2,37e-11|l4} Fehler.",
+    },
+    sources: {
+      proofs: {
+        label: "Scientia-finita/proofs",
+        url: `https://github.com/Scientia-finita/proofs/blob/${sfProofs}/results/lean_certificates.json`,
+      },
+      automata: {
+        label: "automata_thermodynamics.json",
+        url: `https://github.com/Scientia-finita/automata/blob/${sfAutomata}/results/automata_thermodynamics.json`,
+      },
+      l4: {
+        label: "l4_24gb_gpu_profile.json",
+        url: `https://github.com/Scientia-finita/physics/blob/${sfPhysics}/results/l4_24gb_gpu_profile.json`,
+      },
+      monograph: {
+        label: "8-page monograph (PDF)",
+        url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
+      },
+      dataset: {
+        label: "dataset, Hugging Face",
+        url: "https://huggingface.co/datasets/ZuhalSicim/scientia-finita",
+      },
+    },
+    proof: ["proofs", "automata", "l4", "monograph", "dataset"],
+  },
   {
     id: "llama-cpp",
     claim: {

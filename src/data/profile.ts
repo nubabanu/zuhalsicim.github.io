@@ -56,6 +56,13 @@ export interface ProofBadge {
 
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
+    label: {
+      en: "Scientia Finita · 55 Lean 4 proofs & WebGPU",
+      de: "Scientia Finita · 55 Lean-4-Sätze & WebGPU",
+    },
+    href: "https://scientia-finita.github.io/",
+  },
+  {
     label: { en: "Merged: llama.cpp #33312", de: "Gemerged: llama.cpp #33312" },
     href: "https://github.com/ggml-org/llama.cpp/pull/33312",
     merged: true,
@@ -110,8 +117,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "benchmarks",
     heading: { en: "Measured engineering proof", de: "Gemessene Nachweise" },
     body: {
-      en: "4-bit SQL loss measured across 1,034 Spider questions (p < 0.001, Zenodo DOI), 6,742-GPU Alibaba trace scheduler calibrated on 9,241 repeated jobs, and a 1,266x solver surrogate with a physics gate.",
-      de: "4-Bit-SQL-Verlust auf 1.034 Spider-Fragen gemessen (p < 0,001, Zenodo-DOI), 6.742-GPU-Alibaba-Trace an 9.241 wiederholten Jobs kalibriert und ein 1.266x-Solver-Surrogat mit Physik-Gate.",
+      en: "Scientia Finita (55 constructive Lean 4 theorems, 182.11 Gcells/s Rust SWAR, 251.14 GB/s Llama-70B int4 on NVIDIA L4 24GB), 4-bit SQL loss on 1,034 Spider questions (p < 0.001, Zenodo DOI), and 6,742-GPU Alibaba trace calibration.",
+      de: "Scientia Finita (55 konstruktive Lean-4-Sätze, 182,11 Gcells/s Rust-SWAR, 251,14 GB/s Llama-70B-int4 auf NVIDIA L4 24GB), 4-Bit-SQL-Verlust auf 1.034 Spider-Fragen (p < 0,001, Zenodo-DOI) und 6.742-GPU-Alibaba-Kalibrierung.",
     },
     href: "#results",
     linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },
