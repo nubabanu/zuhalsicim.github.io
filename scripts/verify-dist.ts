@@ -1,17 +1,33 @@
 // Checks the built site for rules a unit test cannot see, because they hold for the output:
 // the security tags, the head of every page, and the content rules. Fails with one line per problem.
+import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const DIST = "dist";
 const SITE = "https://zuhalsicimkaradavut.com";
 
-/** Text that must never be published, with the reason. Matched case-insensitively. */
+/** SHA-256 digests of lowercased words that must never appear in published pages or bundles. */
+const BLOCKED_WORD_SHA256 = new Set([
+  "74ac544de49ab020b747f10db90dd4dfe5aff154f2c78dd8fe2ca98dac8a41f8",
+]);
+
+/** Patterns that must never be published, with the reason. */
 const FORBIDDEN: readonly (readonly [RegExp, string])[] = [
-  [/inosoft/i, "her current employer is never named on the site"],
-  [/\u2014/, "no em dashes in her texts"],
+  [/\u2014/, "no em dashes in published copy"],
   [/lorem ipsum|TODO|FIXME/i, "no placeholder text"],
 ];
+
+function hasBlockedWord(text: string): boolean {
+  const seen = new Set<string>();
+  for (const match of text.matchAll(/[a-z]{4,}/gi)) {
+    const word = match[0].toLowerCase();
+    if (seen.has(word)) continue;
+    seen.add(word);
+    if (BLOCKED_WORD_SHA256.has(createHash("sha256").update(word).digest("hex"))) return true;
+  }
+  return false;
+}
 
 async function filesIn(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true, recursive: true });
@@ -26,6 +42,9 @@ const pages = files.filter((file) => file.endsWith(".html"));
 
 for (const file of files.filter((name) => /\.(html|js|css|xml|txt)$/.test(name))) {
   const text = await readFile(file, "utf8");
+  if (hasBlockedWord(text)) {
+    problems.push(`${relative(DIST, file)}: contains a blocked private term`);
+  }
   for (const [pattern, reason] of FORBIDDEN) {
     if (pattern.test(text)) problems.push(`${relative(DIST, file)}: ${reason}`);
   }

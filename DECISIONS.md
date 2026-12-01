@@ -26,7 +26,8 @@ The content is static HTML. React hydrates only five parts that change: the them
 command palette, the automaton band, the hero and the live results check (`src/islands.tsx`).
 Hydrating everything would ship every sentence twice, once in the HTML and once in the JavaScript:
 95 KB gzipped, over the budget. With islands the home page loads 74 KB before any interaction,
-almost all of it React itself. Rejected: full hydration, and Preact (the brief said React).
+almost all of it React itself. Rejected: full hydration, and Preact (React 19's types, SSR APIs and
+Testing Library bindings work directly without a compatibility layer).
 
 ### No client router
 
@@ -414,8 +415,8 @@ answer that differs and for no answer at all.
 `scripts/verify-dist.ts` fails on a missing CSP, referrer policy, title, description or canonical,
 on inline styles, on any inline script but the hashed one, on a page missing from the sitemap, on a
 `robots.txt` that blocks crawlers or does not name the sitemap, and on text that must never be
-published (her current employer's name, em dashes, placeholders) in the HTML, scripts, styles and
-text files; the CV PDF is not read. Lighthouse skips its own `robots.txt` audit: it fetches the file
+published (private terms matched by SHA-256 digest, em dashes, placeholders) in the HTML, scripts,
+styles and text files; the CV PDF is not read. Lighthouse skips its own `robots.txt` audit: it fetches the file
 from inside the page, which the CSP rightly refuses, since `connect-src` allows only the results
 API. Crawlers fetch the file on their own.
 
