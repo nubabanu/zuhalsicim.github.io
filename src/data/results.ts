@@ -20,7 +20,7 @@ const retrieval = "47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a";
 const sfProofs = "1cdf3dbaa57ba370d33cd52a844f04fe2518a205";
 const sfAutomata = "ecc195970221577187eb212f7a18aeb403622c75";
 const sfPhysics = "c4e7413ffe5ee446c061c8e0ae4070c37e78d7ef";
-const sfWeb = "04c37c62463def7477c866520e165ea84a9aaca5";
+const sfWeb = "28efa7411ad12698cf3ad8c3c506418ca3a97dc7";
 
 export const RESULTS: readonly Result[] = [
   {
