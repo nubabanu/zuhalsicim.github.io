@@ -21,8 +21,8 @@
   }
 
   body {
-    font-size: 6.8pt;
-    line-height: 1.22;
+    font-size: 6.65pt;
+    line-height: 1.2;
   }
 
   .skip,
@@ -128,7 +128,7 @@
   }
 
   .result {
-    padding: 0.8mm 0;
+    padding: 0.55mm 0;
     border: 0;
     break-inside: avoid;
   }
@@ -162,7 +162,7 @@
 
   .oss th,
   .oss td {
-    padding: 0.25mm 1.5mm 0.25mm 0;
+    padding: 0.15mm 1.5mm 0.15mm 0;
     border: 0;
   }
 

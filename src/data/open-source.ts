@@ -59,6 +59,26 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "NVIDIA/warp",
+    number: 2485,
+    url: "https://github.com/NVIDIA/warp/pull/2485",
+    state: "open",
+    what: {
+      en: "Adds fixed-step iterative refinement to KrylovSolve so float32 inner solves keep float64 accuracy on large background offsets and warm starts while staying CUDA-graph capturable.",
+      de: "Ergänzt KrylovSolve um iterative Nachbesserung mit fester Schrittzahl, sodass innere float32-Solves bei großem Hintergrund-Offset und Warmstarts float64-Genauigkeit halten und als CUDA-Graph erfassbar bleiben.",
+    },
+  },
+  {
+    repo: "PhiFlow",
+    number: 219,
+    url: "https://github.com/tum-pbs/PhiFlow/pull/219",
+    state: "open",
+    what: {
+      en: "Uses rhs3 instead of rhs2 in stage 4 of fluid.incompressible_rk4, restoring fourth-order accuracy in time.",
+      de: "Nutzt in Stufe 4 von fluid.incompressible_rk4 rhs3 statt rhs2 und stellt damit die vierte Ordnung in der Zeit wieder her.",
+    },
+  },
+  {
     repo: "transformers",
     number: 51462,
     url: "https://github.com/huggingface/transformers/pull/51462",
@@ -79,6 +99,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "TabPFN",
+    number: 1475,
+    url: "https://github.com/PriorLabs/TabPFN/pull/1475",
+    state: "open",
+    what: {
+      en: "Hashes the rows the preprocessing pipeline was given when computing row fingerprints, instead of the array after earlier steps.",
+      de: "Hasht beim Berechnen der Zeilen-Fingerprints die Eingabezeilen der Preprocessing-Pipeline statt des Arrays nach früheren Schritten.",
+    },
+  },
+  {
     repo: "pruna",
     number: 805,
     url: "https://github.com/PrunaAI/pruna/pull/805",
@@ -89,6 +119,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "pruna",
+    number: 807,
+    url: "https://github.com/PrunaAI/pruna/pull/807",
+    state: "open",
+    what: {
+      en: "Resets the diffusers generator before each evaluation pass so A/A passes draw from the same seed.",
+      de: "Setzt den Diffusers-Generator vor jedem Evaluationsdurchlauf zurück, sodass A/A-Läufe denselben Seed nutzen.",
+    },
+  },
+  {
     repo: "langfuse-python",
     number: 2175,
     url: "https://github.com/langfuse/langfuse-python/pull/2175",
@@ -96,6 +136,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Stops a child's exception from being recorded on its parent span when the parent catches it.",
       de: "Verhindert, dass die Exception eines Kind-Spans am Eltern-Span landet, wenn der Eltern-Span sie abfängt.",
+    },
+  },
+  {
+    repo: "langfuse-python",
+    number: 2176,
+    url: "https://github.com/langfuse/langfuse-python/pull/2176",
+    state: "open",
+    what: {
+      en: "Keeps metric order deterministic and prints partial-item counts in ExperimentResult.format().",
+      de: "Hält die Reihenfolge der Metriken deterministisch und gibt Teilmengen-Anzahlen in ExperimentResult.format() aus.",
     },
   },
   {

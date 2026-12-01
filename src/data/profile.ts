@@ -100,11 +100,11 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "oss",
     heading: { en: "Upstream open source", de: "Upstream-Open-Source" },
     body: {
-      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691), plus open PRs in Hugging Face transformers (#51462) and vLLM (#70680).",
-      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691), dazu offene PRs in Hugging Face transformers (#51462) und vLLM (#70680).",
+      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691), plus open PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) and TabPFN (#1475).",
+      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691), dazu offene PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) und TabPFN (#1475).",
     },
     href: "#open-source",
-    linkLabel: { en: "All 11 pull requests", de: "Alle 11 Pull Requests" },
+    linkLabel: { en: "All 16 pull requests", de: "Alle 16 Pull Requests" },
   },
   {
     id: "benchmarks",
@@ -202,6 +202,20 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     what: {
       en: "MCP tools that let an agent use the cooling solver and its surrogate without ever getting a surrogate number it should not trust.",
       de: "MCP-Tools, mit denen ein Agent den Abkühl-Solver und sein Surrogat nutzt, ohne je eine Surrogat-Zahl zu bekommen, der er nicht trauen sollte.",
+    },
+  },
+  {
+    name: "warp-mixed-precision",
+    what: {
+      en: "On an offset diffusion problem on an RTX 3050 GPU, float32 KrylovSolve in NVIDIA Warp loses small updates on a 288 K background; fixed-step iterative refinement restores float64 accuracy.",
+      de: "Bei einem Diffusionsproblem mit Offset auf einer RTX-3050-GPU verliert float32-KrylovSolve in NVIDIA Warp kleine Updates auf einem 288-K-Hintergrund; iterative Nachbesserung mit fester Schrittzahl stellt die float64-Genauigkeit wieder her.",
+    },
+  },
+  {
+    name: "mailbox-env",
+    what: {
+      en: "Synthetic company mailboxes with hidden business processes as graded agent tasks: the reference solver earns 1 and eight reward-hacking shortcuts earn 0 across all 60 audited instances.",
+      de: "Synthetische Firmenpostfächer mit verborgenen Geschäftsprozessen als bewertete Agenten-Aufgaben: Der Referenz-Solver erzielt 1 und acht Abkürzungen erzielen 0 auf allen 60 geprüften Instanzen.",
     },
   },
   {
