@@ -100,4 +100,5 @@ export const howManyQuestions: Project = {
     ],
   },
   stack: ["Python", "exact sign test", "power analysis", "pytest", "mypy", "GitHub Actions"],
+  doi: "10.5281/zenodo.24711636",
 };

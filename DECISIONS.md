@@ -56,6 +56,18 @@ example there is a test, the CI run of that commit passed them all, and I recomp
 no test checks, the normal approximation's 626 questions. Thesis figures are quoted "as reported"
 and carry no link, because they were not re-scored.
 
+### Archive DOIs next to the proof
+
+sql-under-compression and how-many-questions are archived on Zenodo; each record lists me as its
+creator with my ORCID iD. A project may carry the bare all-versions DOI in an optional `doi` field.
+The project page lists it last under Proof as a doi.org link, and the page's `SoftwareSourceCode`
+JSON-LD names it as `identifier`. The all-versions DOI resolves to the newest release, not to the
+commit the figures come from, so it is not a source and no figure may cite it.
+`src/pages/ProjectPage.test.tsx` checks that every DOI is written bare and shows up in both places,
+and that a project without one shows none. Rejected: the DOI of a single version, which would have to
+change with every release, and doi.org among the permalink patterns, which would let a figure cite a
+link whose target moves.
+
 ## Design
 
 ### Hand-written CSS with custom properties

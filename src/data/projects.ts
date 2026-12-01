@@ -24,3 +24,8 @@ export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
 };
 
 export const projectList: readonly Project[] = PROJECT_SLUGS.map((slug) => PROJECTS[slug]);
+
+/** The resolver link of an archive DOI. */
+export function doiUrl(doi: string): string {
+  return `https://doi.org/${doi}`;
+}

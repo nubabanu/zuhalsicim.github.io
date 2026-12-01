@@ -1,7 +1,7 @@
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { ABOUT, PERSON, USERNAMES } from "./data/profile.ts";
 import { clipDescription } from "./lib/description.ts";
-import { PROJECTS } from "./data/projects.ts";
+import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
 import { plainText } from "./lib/claim.ts";
 import { pathOf, type Route } from "./routes.ts";
@@ -100,6 +100,7 @@ function metaFor(route: Route): PageMeta {
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
           author: { "@type": "Person", name: PERSON.name, url: `${SITE_URL}/` },
+          ...(project.doi === undefined ? {} : { identifier: doiUrl(project.doi) }),
         },
       };
     }
