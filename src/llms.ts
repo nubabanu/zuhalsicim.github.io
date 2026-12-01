@@ -70,7 +70,8 @@ export function llmsTxt(): string {
     link("LinkedIn", PERSON.linkedin),
     link("XING", PERSON.xing),
     link("ORCID", PERSON.orcid),
-    link("CV (PDF)", `${SITE_URL}${PERSON.cv}`),
+    link("CV (PDF, English)", `${SITE_URL}${PERSON.cv}`),
+    link("Lebenslauf (PDF, German)", `${SITE_URL}${PERSON.cvDe}`),
     link(PERSON.email, `mailto:${PERSON.email}`),
   ];
 

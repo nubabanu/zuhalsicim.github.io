@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { PERSON } from "../data/profile.ts";
+import { PERSON, cvFor } from "../data/profile.ts";
 import { PROJECT_SLUGS, type Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
 import { THEME_CHOICES, setTheme } from "../lib/theme.ts";
@@ -83,7 +83,7 @@ function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
       group: t.groupActions,
       label: t.cvPdf,
       keywords: "cv resume lebenslauf pdf",
-      run: go(PERSON.cv),
+      run: go(cvFor(lang)),
     },
     {
       id: "github",

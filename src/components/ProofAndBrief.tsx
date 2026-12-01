@@ -1,4 +1,4 @@
-import { EXECUTIVE_BRIEF, PERSON, PROOF_STRIP } from "../data/profile.ts";
+import { EXECUTIVE_BRIEF, PROOF_STRIP, cvFor } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
 
@@ -20,7 +20,7 @@ export function ProofStrip({ lang, baseHref = "" }: { lang: Lang; baseHref?: str
           </a>
         </li>
         <li>
-          <a className="pill pill-accent" href={PERSON.cv}>
+          <a className="pill pill-accent" href={cvFor(lang)}>
             {t.cvPdf}
           </a>
         </li>

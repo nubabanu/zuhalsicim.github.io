@@ -103,7 +103,7 @@ const de: Strings = {
   work: "Arbeit im Produktivbetrieb",
   moreRepos: "Weitere Repositories",
   education: "Ausbildung, Auszeichnungen und Sprachen",
-  cvPdf: "Lebenslauf (PDF, englisch)",
+  cvPdf: "Lebenslauf (PDF)",
   updated: "Aktualisiert",
   siteSource: "Quellcode dieser Seite",
   language: "Sprache",

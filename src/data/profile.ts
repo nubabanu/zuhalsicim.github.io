@@ -11,7 +11,12 @@ export const PERSON = {
   devto: "https://dev.to/zuhalsicim",
   orcid: "https://orcid.org/0009-0008-0228-3282",
   cv: "/Zuhal_Karadavut_CV.pdf",
+  cvDe: "/Zuhal_Karadavut_Lebenslauf.pdf",
 } as const;
+
+export function cvFor(lang: "en" | "de"): string {
+  return lang === "de" ? PERSON.cvDe : PERSON.cv;
+}
 
 /** My usernames still carry my birth name: the first on GitHub and DEV, the second on Hugging Face. */
 export const USERNAMES = ["zuhalsicim", "ZuhalSicim"] as const;

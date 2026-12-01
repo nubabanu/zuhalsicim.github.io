@@ -17,6 +17,7 @@ import {
   WORK,
   WORK_INTRO,
   WORK_NOTE,
+  cvFor,
 } from "../data/profile.ts";
 import { PROJECTS, projectList } from "../data/projects.ts";
 import { RESULTS, type Result } from "../data/results.ts";
@@ -115,7 +116,7 @@ export function Home({ lang }: { lang: Lang }) {
             <a href={PERSON.orcid}>ORCID</a>
           </li>
           <li>
-            <a href={PERSON.cv}>{t.cvPdf}</a>
+            <a href={cvFor(lang)}>{t.cvPdf}</a>
           </li>
         </ul>
       </section>
@@ -241,7 +242,7 @@ export function Home({ lang }: { lang: Lang }) {
           ))}
         </ul>
         <p>
-          <a className="cv" href={PERSON.cv}>
+          <a className="cv" href={cvFor(lang)}>
             {t.cvPdf}
           </a>
         </p>
