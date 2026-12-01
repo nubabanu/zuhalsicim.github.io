@@ -11,7 +11,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-11-30";
+export const PR_STATES_CHECKED = "2026-12-01";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -55,6 +55,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Keeps reference-benchmark rows of old-format CSVs out of the results; they broke the runtime variability check.",
       de: "Hält Referenz-Benchmark-Zeilen aus CSVs im alten Format aus den Ergebnissen heraus; sie brachen den Check der Laufzeitschwankung.",
+    },
+  },
+  {
+    repo: "mcp-clickhouse",
+    number: 275,
+    url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+    state: "merged",
+    merged: "2026-11-30",
+    what: {
+      en: "Maps the REALM_URL, BASE_URL, REQUIRED_SCOPES and AUDIENCE variables for FastMCP's KeycloakAuthProvider and names a missing one in the error; with Keycloak set in FASTMCP_SERVER_AUTH, the server used to stop at startup.",
+      de: "Ordnet dem KeycloakAuthProvider von FastMCP die Variablen REALM_URL, BASE_URL, REQUIRED_SCOPES und AUDIENCE zu und nennt eine fehlende Variable in der Fehlermeldung; mit Keycloak in FASTMCP_SERVER_AUTH brach der Server vorher beim Start ab.",
     },
   },
   {
