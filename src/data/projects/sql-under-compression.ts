@@ -69,4 +69,5 @@ export const sqlUnderCompression: Project = {
     ],
   },
   stack: ["Python", "llama.cpp", "llama-cpp-python", "pruna", "SQLite", "GitHub Actions"],
+  doi: "10.5281/zenodo.24711638",
 };

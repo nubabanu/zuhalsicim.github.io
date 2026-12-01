@@ -2,7 +2,7 @@ import { ClaimText } from "../components/ClaimText.tsx";
 import { Chart } from "../components/Chart.tsx";
 import { Layout } from "../components/Layout.tsx";
 import { repoUrl } from "../data/github.ts";
-import { PROJECTS } from "../data/projects.ts";
+import { PROJECTS, doiUrl } from "../data/projects.ts";
 import { PROJECT_SLUGS, type ProjectSlug } from "../data/types.ts";
 
 function neighbours(slug: ProjectSlug): readonly [ProjectSlug, ProjectSlug] {
@@ -59,6 +59,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
           <h2 id="proof">Proof</h2>
           <p className="section-lede">
             Every file is pinned to the commit the numbers come from, so the links cannot drift.
+            {project.doi !== undefined && " The DOI leads to the Zenodo archive of every release."}
           </p>
           <ul className="sources">
             {Object.entries(sources).map(([id, source]) => (
@@ -66,6 +67,11 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
                 <a href={source.url}>{source.label}</a>
               </li>
             ))}
+            {project.doi !== undefined && (
+              <li>
+                <a href={doiUrl(project.doi)}>{`DOI ${project.doi}`}</a>
+              </li>
+            )}
           </ul>
         </section>
 
