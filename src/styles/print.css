@@ -59,6 +59,7 @@
   .role,
   .contact,
   .oss td,
+  .oss td:first-child,
   .state,
   .nee {
     font-size: inherit;
@@ -120,6 +121,7 @@
   section h3 {
     font-size: 7.6pt;
     margin: 1.2mm 0 0.6mm;
+    break-after: avoid;
   }
 
   .result {
