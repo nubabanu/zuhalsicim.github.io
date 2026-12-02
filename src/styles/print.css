@@ -5,7 +5,7 @@
 @media print {
   @page {
     size: A4;
-    margin: 9.5mm 11mm;
+    margin: 8.5mm 10.5mm;
   }
 
   :root {
@@ -21,8 +21,8 @@
   }
 
   body {
-    font-size: 6.65pt;
-    line-height: 1.2;
+    font-size: 6.05pt;
+    line-height: 1.17;
   }
 
   .skip,
@@ -90,7 +90,7 @@
 
   .intro {
     column-span: all;
-    margin: 0 0 3mm;
+    margin: 0 0 2.2mm;
   }
 
   .intro-head {
@@ -98,16 +98,16 @@
   }
 
   .intro h1 {
-    font-size: 17pt;
+    font-size: 15.5pt;
   }
 
   .role,
   .place {
-    margin: 0.6mm 0 0;
+    margin: 0.5mm 0 0;
   }
 
   .contact {
-    margin-top: 1mm;
+    margin-top: 0.8mm;
     gap: 0 4mm;
   }
 
@@ -116,24 +116,24 @@
   }
 
   section {
-    margin-top: 2mm;
+    margin-top: 1.6mm;
   }
 
   section > h2 {
-    font-size: 7pt;
-    padding-bottom: 0.6mm;
-    margin-bottom: 1mm;
+    font-size: 6.6pt;
+    padding-bottom: 0.5mm;
+    margin-bottom: 0.8mm;
     break-after: avoid;
   }
 
   section h3 {
-    font-size: 7.6pt;
-    margin: 1.2mm 0 0.6mm;
+    font-size: 7pt;
+    margin: 1mm 0 0.5mm;
     break-after: avoid;
   }
 
   .result {
-    padding: 0.55mm 0;
+    padding: 0.45mm 0;
     border: 0;
     break-inside: avoid;
   }
@@ -146,7 +146,7 @@
     display: block;
     padding: 0;
     border: 0;
-    margin: 0 0 0.8mm;
+    margin: 0 0 0.6mm;
     break-inside: avoid;
   }
 
