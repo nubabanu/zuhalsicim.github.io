@@ -37,6 +37,7 @@ const PERMALINK = [
   /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+$/,
   /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+$/,
   /^https:\/\/huggingface\.co\/datasets\/[\w.-]+\/[\w.-]+$/,
+  /^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/,
 ];
 
 interface Checked {

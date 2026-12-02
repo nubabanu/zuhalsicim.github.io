@@ -47,8 +47,8 @@ export const RESULTS: readonly Result[] = [
         url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
       },
       zenodo: {
-        label: "DOI 10.5281/zenodo.24733979",
-        url: "https://doi.org/10.5281/zenodo.24733979",
+        label: "DOI 10.5281/zenodo.24733980",
+        url: "https://doi.org/10.5281/zenodo.24733980",
       },
       dataset: {
         label: "dataset, Hugging Face",
