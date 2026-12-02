@@ -85,8 +85,14 @@ export const RESULTS: readonly Result[] = [
       en: "Across {82|summary} vLLM 0.33.0 runs of Qwen3-8B on an NVIDIA A100 ({40 GB|env}), BF16 EAGLE-3 ({3|tables} draft tokens) reaches {2.03 times|tables} single-stream output speed on MT-Bench ({154 against 76 tokens/s|tables}) and pays up to {112|tables} requests in flight; {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}). A Qwen3-0.6B draft model slows every load ({0.39 to 0.94 times|tables}) despite the longest accepted drafts ({3.22 tokens/step|tables}), and VLLM_BATCH_INVARIANT=1 keeps EAGLE-3 token-identical on {1,034 of 1,034|tables} Spider SQL prompts ({1.56 times|tables} faster at load {8|tables}).",
       de: "Über {82|summary} Läufe mit vLLM 0.33.0 und Qwen3-8B auf einer NVIDIA A100 ({40 GB|env}) erreicht BF16-EAGLE-3 ({3|tables} Entwurfs-Tokens) auf MT-Bench im Einzelstrom das {2,03-Fache|tables} ({154 gegenüber 76 Tokens/s|tables}) und lohnt sich bis {112|tables} parallele Anfragen; {1|tables} Entwurfs-Token gewinnt noch bei Last {128|tables} ({5.011 gegenüber 4.722 Tokens/s|tables}). Ein Qwen3-0.6B-Entwurfsmodell bremst jede Last ({0,39- bis 0,94-mal|tables}) trotz längster akzeptierter Entwürfe ({3,22 Tokens/Schritt|tables}), und mit VLLM_BATCH_INVARIANT=1 bleibt EAGLE-3 auf {1.034 von 1.034|tables} Spider-SQL-Fragen tokenidentisch ({1,56-mal|tables} schneller bei Last {8|tables}).",
     },
-    sources: PROJECTS["spec-decode-under-load"].sources,
-    proof: ["tables", "summary", "env", "ci"],
+    sources: {
+      ...PROJECTS["spec-decode-under-load"].sources,
+      dataset: {
+        label: "dataset, Hugging Face",
+        url: "https://huggingface.co/datasets/ZuhalSicim/spec-decode-under-load",
+      },
+    },
+    proof: ["tables", "summary", "env", "ci", "dataset"],
     project: "spec-decode-under-load",
     chart: true,
   },

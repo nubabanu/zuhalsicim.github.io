@@ -14,6 +14,15 @@ export interface Demo {
 
 export const DEMOS: readonly Demo[] = [
   {
+    space: "ZuhalSicim/gpu-inference-lab",
+    project: "spec-decode-under-load",
+    live: true,
+    what: {
+      en: "Interactive GPU Inference Lab: explore all 82 A100 vLLM speculative-decoding runs (crossover load, TPOT, cost) and Blackwell / T4 / RTX 3050 CUDA 4-bit GEMV rooflines.",
+      de: "Interaktives GPU Inference Lab: alle 82 A100-vLLM-Läufe zu spekulativem Dekodieren (Umschlags-Last, TPOT, Kosten) sowie Blackwell-/T4-/RTX-3050-CUDA-4-Bit-GEMV-Rooflines.",
+    },
+  },
+  {
     space: "ZuhalSicim/scientia-finita",
     project: "mixed-precision-stencils",
     live: true,
