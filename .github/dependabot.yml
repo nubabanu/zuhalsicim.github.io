@@ -9,14 +9,18 @@ updates:
     # A release younger than a week is where a hijacked package would surface first.
     cooldown:
       default-days: 7
-    # The @types/node major follows .node-version; the two move together by hand.
+    # @types/node major follows .node-version; typescript >= 6.1 awaits typescript-eslint support.
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        versions: [">= 6.1.0"]
     groups:
-      # The core and its recommended rule set in one pull request; listed first so it wins.
+      # Core and coupled plugins move together in one pull request.
       eslint:
-        patterns: ["eslint", "@eslint/*"]
+        patterns: ["eslint", "@eslint/*", "eslint-plugin-*", "typescript-eslint"]
+      vite:
+        patterns: ["vite", "@vitejs/*", "vitest", "@vitest/*"]
       development:
         dependency-type: development
         update-types: [minor, patch]
