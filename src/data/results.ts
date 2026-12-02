@@ -80,6 +80,28 @@ export const RESULTS: readonly Result[] = [
     proof: ["pr"],
   },
   {
+    id: "spec-decode",
+    claim: {
+      en: "Across {82|summary} vLLM 0.33.0 runs of Qwen3-8B on an NVIDIA A100 ({40 GB|env}), BF16 EAGLE-3 ({3|tables} draft tokens) reaches {2.03 times|tables} single-stream output speed on MT-Bench ({154 against 76 tokens/s|tables}) and pays up to {112|tables} requests in flight; {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}). A Qwen3-0.6B draft model slows every load ({0.39 to 0.94 times|tables}) despite the longest accepted drafts ({3.22 tokens/step|tables}), and VLLM_BATCH_INVARIANT=1 keeps EAGLE-3 token-identical on {1,034 of 1,034|tables} Spider SQL prompts ({1.56 times|tables} faster at load {8|tables}).",
+      de: "Über {82|summary} Läufe mit vLLM 0.33.0 und Qwen3-8B auf einer NVIDIA A100 ({40 GB|env}) erreicht BF16-EAGLE-3 ({3|tables} Entwurfs-Tokens) auf MT-Bench im Einzelstrom das {2,03-Fache|tables} ({154 gegenüber 76 Tokens/s|tables}) und lohnt sich bis {112|tables} parallele Anfragen; {1|tables} Entwurfs-Token gewinnt noch bei Last {128|tables} ({5.011 gegenüber 4.722 Tokens/s|tables}). Ein Qwen3-0.6B-Entwurfsmodell bremst jede Last ({0,39- bis 0,94-mal|tables}) trotz längster akzeptierter Entwürfe ({3,22 Tokens/Schritt|tables}), und mit VLLM_BATCH_INVARIANT=1 bleibt EAGLE-3 auf {1.034 von 1.034|tables} Spider-SQL-Fragen tokenidentisch ({1,56-mal|tables} schneller bei Last {8|tables}).",
+    },
+    sources: PROJECTS["spec-decode-under-load"].sources,
+    proof: ["tables", "summary", "env", "ci"],
+    project: "spec-decode-under-load",
+    chart: true,
+  },
+  {
+    id: "int4-gemv",
+    claim: {
+      en: "My fused CUDA 4-bit GEMV kernel streams cold-L2 weights at {1,030 to 1,289 GB/s|blackwell} across 7B and 70B layer shapes at batch {1|blackwell} on an NVIDIA RTX PRO 6000 Blackwell ({1,598 GB/s|blackwell} peak, {1,530 GB/s|blackwell} plain-read ceiling): {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS, matching PyTorch's bfloat16 tinygemm with {10 times|blackwell} lower relative error ({2.16e-04 vs 2.14e-03|blackwell}) and staying ahead through batch {8|blackwell}. On a Tesla T4 it reaches {182 to 199 GB/s|t4} ({2.78 to 2.99 times|t4} over fp16 cuBLAS).",
+      de: "Mein fusionierter CUDA-4-Bit-GEMV-Kernel liest Cold-L2-Gewichte bei Batch {1|blackwell} auf einer NVIDIA RTX PRO 6000 Blackwell ({1.598 GB/s|blackwell} Spitze, {1.530 GB/s|blackwell} Lese-Obergrenze) über 7B- und 70B-Schichtgrößen mit {1.030 bis 1.289 GB/s|blackwell}: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS, auf Augenhöhe mit PyTorchs bfloat16-tinygemm bei {10-mal|blackwell} kleinerem relativem Fehler ({2,16e-04 gegenüber 2,14e-03|blackwell}) und vorn bis Batch {8|blackwell}. Auf einer Tesla T4 erreicht er {182 bis 199 GB/s|t4} ({2,78- bis 2,99-mal|t4} über fp16-cuBLAS).",
+    },
+    sources: PROJECTS["int4-gemv-cuda"].sources,
+    proof: ["blackwell", "t4", "ci"],
+    project: "int4-gemv-cuda",
+    chart: true,
+  },
+  {
     id: "sql-accuracy",
     claim: {
       en: "4-bit (q4_k_m) costs Qwen2.5-Coder-1.5B-Instruct {3.2 points|accuracyRun} of execution accuracy on all {1,034|full} Spider dev questions: {614 against 647|q4Full} right, {59 lost and 26 gained|q4Full}, {p < 0.001|q4Full} in an exact sign test. My first run on {200|speedFiles} questions could not see this loss ({p = 0.42|q4First}).",

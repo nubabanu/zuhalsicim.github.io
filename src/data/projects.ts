@@ -3,19 +3,23 @@ import { coolingSurrogate } from "./projects/cooling-surrogate.ts";
 import { differentiableOptics } from "./projects/differentiable-optics.ts";
 import { gpuFleetScheduling } from "./projects/gpu-fleet-scheduling.ts";
 import { howManyQuestions } from "./projects/how-many-questions.ts";
+import { int4GemvCuda } from "./projects/int4-gemv-cuda.ts";
 import { mixedPrecisionStencils } from "./projects/mixed-precision-stencils.ts";
 import { releaseGate } from "./projects/release-gate.ts";
+import { specDecodeUnderLoad } from "./projects/spec-decode-under-load.ts";
 import { sqlUnderCompression } from "./projects/sql-under-compression.ts";
 import { tableAwareChunking } from "./projects/table-aware-chunking.ts";
 import { tenantGuard } from "./projects/tenant-guard.ts";
 import { PROJECT_SLUGS, type Project, type ProjectSlug } from "./types.ts";
 
 export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
+  "spec-decode-under-load": specDecodeUnderLoad,
   "sql-under-compression": sqlUnderCompression,
   "release-gate": releaseGate,
   "how-many-questions": howManyQuestions,
   "table-aware-chunking": tableAwareChunking,
   "tenant-guard": tenantGuard,
+  "int4-gemv-cuda": int4GemvCuda,
   "gpu-fleet-scheduling": gpuFleetScheduling,
   "cooling-surrogate": coolingSurrogate,
   "mixed-precision-stencils": mixedPrecisionStencils,

@@ -33,14 +33,14 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "AI and ML engineer in Marburg, Germany (Python, FastAPI, vLLM on Kubernetes, PostgreSQL, MCP, RAG), working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp, SciPy and ClickHouse mcp-clickhouse.";
+  "AI and ML engineer in Marburg, Germany (Python, FastAPI, vLLM on Kubernetes, CUDA, PostgreSQL, MCP, RAG), working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp, SciPy and ClickHouse mcp-clickhouse.";
 
 export const ABOUT_DE =
-  "KI- und ML-Ingenieurin in Marburg (Python, FastAPI, vLLM auf Kubernetes, PostgreSQL, MCP, RAG), Schwerpunkt LLM-Inferenz, Evaluation und wissenschaftliches Rechnen, mit in llama.cpp, SciPy und ClickHouse mcp-clickhouse gemergten Fixes.";
+  "KI- und ML-Ingenieurin in Marburg (Python, FastAPI, vLLM auf Kubernetes, CUDA, PostgreSQL, MCP, RAG), Schwerpunkt LLM-Inferenz, Evaluation und wissenschaftliches Rechnen, mit in llama.cpp, SciPy und ClickHouse mcp-clickhouse gemergten Fixes.";
 
 export const ROLE: Localized<string> = {
-  en: "AI / ML Engineer: LLM inference, evaluation, RAG, MCP, scientific computing",
-  de: "KI- / ML-Engineer: LLM-Inferenz, Evaluation, RAG, MCP, wissenschaftliches Rechnen",
+  en: "AI / ML Engineer: LLM inference, evaluation, CUDA, RAG, MCP, scientific computing",
+  de: "KI- / ML-Engineer: LLM-Inferenz, Evaluation, CUDA, RAG, MCP, wissenschaftliches Rechnen",
 };
 
 export const PLACE: Localized<string> = {
@@ -97,8 +97,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "stack",
     heading: { en: "Production LLM stack", de: "Produktiv-Stack für LLMs" },
     body: {
-      en: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, vLLM on Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal and CI LLM evaluation.",
-      de: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, vLLM auf Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal und LLM-Evaluation in der CI.",
+      en: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, CUDA, vLLM on Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal and CI LLM evaluation.",
+      de: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, CUDA, vLLM auf Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal und LLM-Evaluation in der CI.",
     },
     href: "#work",
     linkLabel: { en: "Production systems", de: "Produktivbetrieb" },
@@ -107,8 +107,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "oss",
     heading: { en: "Upstream open source", de: "Upstream-Open-Source" },
     body: {
-      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691), plus open PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) and TabPFN (#1475).",
-      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691), dazu offene PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) und TabPFN (#1475).",
+      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691), plus open PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) and TabPFN (#1477).",
+      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691), dazu offene PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) und TabPFN (#1477).",
     },
     href: "#open-source",
     linkLabel: { en: "All 16 pull requests", de: "Alle 16 Pull Requests" },
@@ -117,8 +117,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "benchmarks",
     heading: { en: "Measured engineering proof", de: "Gemessene Nachweise" },
     body: {
-      en: "Scientia Finita (55 constructive Lean 4 theorems, 182.11 Gcells/s Rust SWAR, 251.14 GB/s Llama-70B int4 on NVIDIA L4 24GB), 4-bit SQL loss on 1,034 Spider questions (p < 0.001, Zenodo DOI), and 6,742-GPU Alibaba trace calibration.",
-      de: "Scientia Finita (55 konstruktive Lean-4-Sätze, 182,11 Gcells/s Rust-SWAR, 251,14 GB/s Llama-70B-int4 auf NVIDIA L4 24GB), 4-Bit-SQL-Verlust auf 1.034 Spider-Fragen (p < 0,001, Zenodo-DOI) und 6.742-GPU-Alibaba-Kalibrierung.",
+      en: "1,289 GB/s custom CUDA int4 GEMV on RTX PRO 6000 Blackwell (3.57x over fp16 cuBLAS), 82-run A100 vLLM speculative-decoding study (up to 128 in flight, 1,034/1,034 lossless SQL), Scientia Finita (55 Lean 4 theorems, 182.11 Gcells/s Rust SWAR), and 4-bit SQL loss on 1,034 Spider questions (p < 0.001, Zenodo DOI).",
+      de: "1.289 GB/s eigener CUDA-int4-GEMV-Kernel auf RTX PRO 6000 Blackwell (3,57x über fp16-cuBLAS), 82 A100-Läufe zu spekulativem Dekodieren in vLLM (bis Last 128, 1.034/1.034 verlustfreies SQL), Scientia Finita (55 Lean-4-Sätze, 182,11 Gcells/s Rust-SWAR) und 4-Bit-SQL-Verlust auf 1.034 Spider-Fragen (p < 0,001, Zenodo-DOI).",
     },
     href: "#results",
     linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },

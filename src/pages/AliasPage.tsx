@@ -1,4 +1,5 @@
 import { Layout } from "../components/Layout.tsx";
+import { Portrait } from "../components/Portrait.tsx";
 import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
 import { INTRO, PERSON, PLACE, ROLE } from "../data/profile.ts";
 import { STRINGS } from "../i18n.ts";
@@ -9,12 +10,17 @@ export function AliasPage({ slug }: { slug: AliasSlug }) {
   return (
     <Layout lang="en" otherLanguage={{ href: "/de/", lang: "de" }}>
       <section className="intro" aria-labelledby="name">
-        <p className="kicker">@{slug}</p>
-        <h1 id="name">
-          {PERSON.name} <span className="nee">née {PERSON.birthName}</span>
-        </h1>
-        <p className="role">{ROLE.en}</p>
-        <p className="place">{PLACE.en}</p>
+        <div className="intro-head">
+          <p className="kicker">@{slug}</p>
+          <h1 id="name">
+            {PERSON.name} <span className="nee">née {PERSON.birthName}</span>
+          </h1>
+          <div className="intro-meta">
+            <p className="role">{ROLE.en}</p>
+            <p className="place">{PLACE.en}</p>
+          </div>
+          <Portrait lang="en" />
+        </div>
         <ProofStrip lang="en" baseHref="/" />
         <p className="lede">{INTRO.en}</p>
         <ul className="contact">

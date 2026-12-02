@@ -2,6 +2,55 @@
   margin-top: 3rem;
 }
 
+.intro-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: center;
+}
+
+.intro-head > :not(.portrait-pic) {
+  grid-column: 1;
+}
+
+.portrait-pic {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  width: 7rem;
+  height: 7rem;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--hair);
+  background: var(--bg-2);
+}
+
+@media (max-width: 34rem) {
+  .intro-head {
+    column-gap: 0.9rem;
+  }
+
+  .intro-head > .kicker,
+  .intro-head > h1 {
+    grid-column: 1 / -1;
+  }
+
+  .portrait-pic {
+    grid-row: auto;
+    align-self: start;
+    margin-top: 1.1rem;
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+}
+
 .intro h1 {
   font-size: var(--step-4);
   letter-spacing: -0.025em;

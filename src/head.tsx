@@ -29,6 +29,7 @@ function personLd(lang: Lang) {
     jobTitle: lang === "de" ? "AI / ML Engineer" : "AI / ML engineer",
     // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
     description: lang === "de" ? ABOUT_DE : ABOUT,
+    image: `${SITE_URL}/portrait.jpg`,
     url: `${SITE_URL}/`,
     email: `mailto:${PERSON.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },
@@ -36,6 +37,8 @@ function personLd(lang: Lang) {
     knowsLanguage: ["de", "en", "tr"],
     knowsAbout: [
       "LLM inference",
+      "Speculative decoding",
+      "CUDA",
       "LLM evaluation",
       "Quantization",
       "llama.cpp",
@@ -50,6 +53,8 @@ function personLd(lang: Lang) {
       "Scientific computing",
       "Numerical simulation",
       "Statistics for model comparison",
+      "Lean 4",
+      "Rust",
       "Python",
       "TypeScript",
       "React",

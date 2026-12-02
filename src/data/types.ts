@@ -59,11 +59,13 @@ export interface DivergingChart extends ChartText {
 export type ChartSpec = ValueChart | DivergingChart;
 
 export const PROJECT_SLUGS = [
+  "spec-decode-under-load",
   "sql-under-compression",
   "release-gate",
   "how-many-questions",
   "table-aware-chunking",
   "tenant-guard",
+  "int4-gemv-cuda",
   "gpu-fleet-scheduling",
   "cooling-surrogate",
   "mixed-precision-stencils",

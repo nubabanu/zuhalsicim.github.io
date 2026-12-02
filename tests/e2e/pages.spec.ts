@@ -3,11 +3,13 @@ import { expect, test } from "./api.ts";
 const PAGES = [
   "/",
   "/de/",
+  "/projects/spec-decode-under-load/",
   "/projects/sql-under-compression/",
   "/projects/release-gate/",
   "/projects/how-many-questions/",
   "/projects/table-aware-chunking/",
   "/projects/tenant-guard/",
+  "/projects/int4-gemv-cuda/",
   "/projects/gpu-fleet-scheduling/",
   "/projects/cooling-surrogate/",
   "/projects/mixed-precision-stencils/",

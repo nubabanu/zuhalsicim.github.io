@@ -3,6 +3,7 @@ import { Chart } from "../components/Chart.tsx";
 import { RESULTS_API } from "../config.ts";
 import { Layout } from "../components/Layout.tsx";
 import { Island } from "../components/Island.tsx";
+import { Portrait } from "../components/Portrait.tsx";
 import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS } from "../data/open-source.ts";
@@ -83,14 +84,19 @@ export function Home({ lang }: { lang: Lang }) {
       <Island name="automaton" lang={lang} />
 
       <section className="intro" aria-labelledby="name">
-        <h1 id="name">
-          {PERSON.name}{" "}
-          <span className="nee">
-            {lang === "de" ? "geb." : "née"} {PERSON.birthName} · @zuhalsicim
-          </span>
-        </h1>
-        <p className="role">{ROLE[lang]}</p>
-        <p className="place">{PLACE[lang]}</p>
+        <div className="intro-head">
+          <h1 id="name">
+            {PERSON.name}{" "}
+            <span className="nee">
+              {lang === "de" ? "geb." : "née"} {PERSON.birthName} · @zuhalsicim
+            </span>
+          </h1>
+          <div className="intro-meta">
+            <p className="role">{ROLE[lang]}</p>
+            <p className="place">{PLACE[lang]}</p>
+          </div>
+          <Portrait lang={lang} />
+        </div>
         <ProofStrip lang={lang} />
         <p className="lede">{INTRO[lang]}</p>
         <ul className="contact">

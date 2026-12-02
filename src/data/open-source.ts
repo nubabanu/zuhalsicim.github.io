@@ -11,7 +11,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-01";
+export const PR_STATES_CHECKED = "2026-12-02";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -100,12 +100,12 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
   },
   {
     repo: "TabPFN",
-    number: 1475,
-    url: "https://github.com/PriorLabs/TabPFN/pull/1475",
+    number: 1477,
+    url: "https://github.com/PriorLabs/TabPFN/pull/1477",
     state: "open",
     what: {
-      en: "Hashes the rows the preprocessing pipeline was given when computing row fingerprints, instead of the array after earlier steps.",
-      de: "Hasht beim Berechnen der Zeilen-Fingerprints die Eingabezeilen der Preprocessing-Pipeline statt des Arrays nach früheren Schritten.",
+      en: "Documents why FINGERPRINT_FEATURE=True makes older TabPFN checkpoints vary across CPU BLAS instruction sets on float32 inputs, and how cross-CPU tests disable it.",
+      de: "Dokumentiert, warum FINGERPRINT_FEATURE=True bei älteren TabPFN-Checkpoints auf float32-Eingaben zu Abweichungen zwischen CPU-BLAS-Befehlssätzen führt und wie Tests das abschalten.",
     },
   },
   {

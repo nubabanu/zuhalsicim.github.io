@@ -1,16 +1,17 @@
-// Renders public/og.png (1200x630) with the site's own fonts and palette. Run `npm run og` when
-// headline results or the domain change; the PNG stays committed so CI builds without a browser.
+// Renders public/og.png (1200x630) with the site's own fonts, palette and portrait. Run `npm run og`
+// when headline results or the domain change; the PNG stays committed so CI builds without a browser.
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
-async function fontDataUri(path: string): Promise<string> {
+async function dataUri(path: string, mime: string): Promise<string> {
   const bytes = await readFile(path);
-  return `data:font/woff2;base64,${bytes.toString("base64")}`;
+  return `data:${mime};base64,${bytes.toString("base64")}`;
 }
 
-const serif400 = await fontDataUri("src/fonts/source-serif-4-latin-400-normal.woff2");
-const serif600 = await fontDataUri("src/fonts/source-serif-4-latin-600-normal.woff2");
-const mono400 = await fontDataUri("src/fonts/ibm-plex-mono-latin-400-normal.woff2");
+const serif400 = await dataUri("src/fonts/source-serif-4-latin-400-normal.woff2", "font/woff2");
+const serif600 = await dataUri("src/fonts/source-serif-4-latin-600-normal.woff2", "font/woff2");
+const mono400 = await dataUri("src/fonts/ibm-plex-mono-latin-400-normal.woff2", "font/woff2");
+const portrait = await dataUri("public/portrait.jpg", "image/jpeg");
 
 const html = `<!doctype html>
 <html lang="en">
@@ -54,10 +55,16 @@ const html = `<!doctype html>
       }
       .frame {
         flex: 1;
-        padding: 58px 72px 50px;
+        padding: 50px 72px 46px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+      }
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
       }
       .title-row {
         display: flex;
@@ -65,31 +72,39 @@ const html = `<!doctype html>
         gap: 20px;
       }
       h1 {
-        font-size: 64px;
+        font-size: 62px;
         font-weight: 600;
         letter-spacing: -0.025em;
         line-height: 1.02;
       }
       .nee {
         font-family: "IBM Plex Mono", monospace;
-        font-size: 21px;
+        font-size: 20px;
         color: #4b5058;
       }
       .role {
-        margin-top: 14px;
+        margin-top: 12px;
         font-family: "IBM Plex Mono", monospace;
-        font-size: 20px;
+        font-size: 19.5px;
         color: #16181b;
+      }
+      .portrait {
+        width: 118px;
+        height: 118px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 1.5px solid #dcd9d0;
+        flex-shrink: 0;
       }
       .divider {
         height: 2px;
         background: #16181b;
-        margin: 28px 0 30px;
+        margin: 24px 0 26px;
       }
       .rows {
         display: grid;
-        grid-template-columns: 205px 1fr;
-        row-gap: 26px;
+        grid-template-columns: 215px 1fr;
+        row-gap: 23px;
         column-gap: 18px;
         align-items: baseline;
       }
@@ -103,7 +118,7 @@ const html = `<!doctype html>
         color: #1d6b3c;
       }
       .desc {
-        font-size: 22px;
+        font-size: 21.5px;
         line-height: 1.3;
         color: #16181b;
       }
@@ -115,7 +130,7 @@ const html = `<!doctype html>
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        padding-top: 22px;
+        padding-top: 20px;
         border-top: 1px solid #dcd9d0;
         font-family: "IBM Plex Mono", monospace;
         font-size: 20px;
@@ -132,21 +147,26 @@ const html = `<!doctype html>
     <div class="band"></div>
     <div class="frame">
       <div>
-        <div class="title-row">
-          <h1>Zuhal Karadavut</h1>
-          <span class="nee">née Sicim · @zuhalsicim</span>
+        <div class="header-row">
+          <div>
+            <div class="title-row">
+              <h1>Zuhal Karadavut</h1>
+              <span class="nee">née Sicim · @zuhalsicim</span>
+            </div>
+            <p class="role">AI / ML Engineer: LLM inference, evaluation, CUDA, MCP, scientific computing</p>
+          </div>
+          <img class="portrait" src="${portrait}" alt="Portrait of Zuhal Karadavut" />
         </div>
-        <p class="role">AI / ML Engineer: LLM inference, evaluation, RAG, MCP, scientific computing</p>
         <div class="divider"></div>
         <div class="rows">
           <div class="metric metric-ok">● 4 merged PRs</div>
           <div class="desc"><span class="mono-inline">llama.cpp #33312 · SciPy #26906 · ClickHouse #275 · solver-benchmark #691</span></div>
+          <div class="metric">1,289 GB/s int4</div>
+          <div class="desc">3.57x over fp16 cuBLAS on Blackwell · Scientia Finita (55 Lean 4 proofs)</div>
+          <div class="metric">82 A100 runs</div>
+          <div class="desc">vLLM speculative decoding up to 128 in flight · 1,034 / 1,034 lossless SQL</div>
           <div class="metric">3.2 points</div>
           <div class="desc">4-bit SQL accuracy loss on 1,034 Spider questions (<span class="mono-inline">p &lt; 0.001</span> · Zenodo DOI)</div>
-          <div class="metric">1,266x faster</div>
-          <div class="desc">verified cooling surrogate · physics gate blocked int8 in 749 / 1,000 cases</div>
-          <div class="metric">0 of 252</div>
-          <div class="desc">cross-tenant API attempts got through under PostgreSQL RLS + Keycloak</div>
         </div>
       </div>
       <div class="foot">

@@ -47,6 +47,7 @@
   .section-lede,
   .oss td:nth-child(2),
   .lede,
+  .portrait-pic,
   .cv,
   .contact li:has(a[href$=".pdf"]) {
     display: none;
@@ -90,6 +91,10 @@
   .intro {
     column-span: all;
     margin: 0 0 3mm;
+  }
+
+  .intro-head {
+    display: block;
   }
 
   .intro h1 {

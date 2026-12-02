@@ -1,0 +1,18 @@
+import type { Lang } from "../data/types.ts";
+import { STRINGS } from "../i18n.ts";
+
+export function Portrait({ lang }: { lang: Lang }) {
+  return (
+    <picture className="portrait-pic">
+      <source srcSet="/portrait.webp" type="image/webp" />
+      <img
+        className="portrait"
+        src="/portrait.jpg"
+        alt={STRINGS[lang].portraitAlt}
+        width={112}
+        height={112}
+        decoding="async"
+      />
+    </picture>
+  );
+}

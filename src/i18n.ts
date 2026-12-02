@@ -6,7 +6,8 @@ const en = {
   summary: "At a glance (30-second overview)",
   summaryLede:
     "For engineering leaders, founders and recruiters: production stack, merged upstream fixes and verified benchmarks in one view.",
-  demosShort: "4 live HF demos",
+  demosShort: "5 live HF demos",
+  portraitAlt: "Portrait of Zuhal Karadavut",
   proofStripLabel: "Verified highlights",
   handlesLabel: "Handles",
   fullPortfolio: "Read full portfolio (English)",
@@ -76,7 +77,8 @@ const de: Strings = {
   summary: "Auf einen Blick (30-Sekunden-Überblick)",
   summaryLede:
     "Für CTOs, Gründerinnen und Gründer sowie Recruiting: Produktiv-Stack, gemergte Upstream-Fixes und geprüfte Benchmarks auf einen Blick.",
-  demosShort: "4 Live-Demos (HF)",
+  demosShort: "5 Live-Demos (HF)",
+  portraitAlt: "Porträt von Zuhal Karadavut",
   proofStripLabel: "Geprüfte Nachweise",
   handlesLabel: "Handles",
   fullPortfolio: "Read full portfolio (English)",
