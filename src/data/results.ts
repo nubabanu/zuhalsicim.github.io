@@ -20,7 +20,7 @@ const retrieval = "47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a";
 const sfProofs = "1cdf3dbaa57ba370d33cd52a844f04fe2518a205";
 const sfAutomata = "ecc195970221577187eb212f7a18aeb403622c75";
 const sfPhysics = "c4e7413ffe5ee446c061c8e0ae4070c37e78d7ef";
-const sfWeb = "28efa7411ad12698cf3ad8c3c506418ca3a97dc7";
+const sfWeb = "925605f63f2c7ee400a863986ece39faa823323e";
 
 export const RESULTS: readonly Result[] = [
   {
@@ -46,12 +46,16 @@ export const RESULTS: readonly Result[] = [
         label: "8-page monograph (PDF)",
         url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
       },
+      zenodo: {
+        label: "DOI 10.5281/zenodo.24733979",
+        url: "https://doi.org/10.5281/zenodo.24733979",
+      },
       dataset: {
         label: "dataset, Hugging Face",
         url: "https://huggingface.co/datasets/ZuhalSicim/scientia-finita",
       },
     },
-    proof: ["proofs", "automata", "l4", "monograph", "dataset"],
+    proof: ["proofs", "automata", "l4", "monograph", "zenodo", "dataset"],
   },
   {
     id: "llama-cpp",
