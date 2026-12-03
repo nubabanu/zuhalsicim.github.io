@@ -86,24 +86,6 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
     href: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
     merged: true,
   },
-  {
-    label: {
-      en: "GitHub Marketplace · release-gate@v1",
-      de: "GitHub Marketplace · release-gate@v1",
-    },
-    href: "https://github.com/marketplace/actions/release-gate-for-model-evals",
-  },
-  {
-    label: { en: "PyPI · 4 published packages", de: "PyPI · 4 Pakete" },
-    href: "https://pypi.org/user/zuhalsicim/",
-  },
-  {
-    label: {
-      en: "Official MCP Registry · sim-tools-mcp",
-      de: "Official MCP Registry · sim-tools-mcp",
-    },
-    href: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
-  },
 ];
 
 export interface BriefCard {
@@ -129,8 +111,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "oss",
     heading: { en: "Upstream open source", de: "Upstream-Open-Source" },
     body: {
-      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691), plus open PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) and TabPFN (#1477).",
-      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691), dazu offene PRs in NVIDIA/warp (#2485), PhiFlow (#219), Hugging Face transformers (#51462), vLLM (#70680) und TabPFN (#1477).",
+      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691); shipped on GitHub Marketplace (release-gate@v1), PyPI (4 packages) and Official MCP Registry (sim-tools-mcp).",
+      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691); veröffentlicht auf GitHub Marketplace (release-gate@v1), PyPI (4 Pakete) und Official MCP Registry (sim-tools-mcp).",
     },
     href: "#open-source",
     linkLabel: { en: "All 16 pull requests", de: "Alle 16 Pull Requests" },

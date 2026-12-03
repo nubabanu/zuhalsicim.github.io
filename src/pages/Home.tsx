@@ -125,6 +125,12 @@ export function Home({ lang }: { lang: Lang }) {
             <a href={PERSON.pypi}>PyPI</a>
           </li>
           <li>
+            <a href={PERSON.marketplace}>Marketplace</a>
+          </li>
+          <li>
+            <a href={PERSON.mcpRegistry}>MCP Registry</a>
+          </li>
+          <li>
             <a href={PERSON.orcid}>ORCID</a>
           </li>
           <li>
