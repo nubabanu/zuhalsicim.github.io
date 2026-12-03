@@ -86,6 +86,14 @@ export const ARTICLES: readonly Article[] = [
     published: "2026-12-03",
   },
   {
+    url: "https://x.com/zuhalsicim/status/2128487717335871592",
+    title: {
+      en: "X Article: Highest Acceptance Rate Is Not Fastest Serving (82 A100 vLLM Runs & 1,289 GB/s Blackwell INT4 CUDA)",
+      de: "X-Artikel: Highest Acceptance Rate Is Not Fastest Serving (82 A100 vLLM Runs & 1,289 GB/s Blackwell INT4 CUDA, auf Englisch)",
+    },
+    published: "2026-12-03",
+  },
+  {
     url: "https://huggingface.co/blog/ZuhalSicim/4-bit-loss-200-questions-could-not-see",
     // The article is in English, so the German page keeps its title and says so.
     title: {

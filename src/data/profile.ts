@@ -116,7 +116,7 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691); veröffentlicht auf GitHub Marketplace (release-gate@v1), PyPI (4 Pakete) und Official MCP Registry (sim-tools-mcp).",
     },
     href: "#open-source",
-    linkLabel: { en: "All 16 pull requests", de: "Alle 16 Pull Requests" },
+    linkLabel: { en: "All 19 pull requests", de: "Alle 19 Pull Requests" },
   },
   {
     id: "benchmarks",

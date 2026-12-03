@@ -91,7 +91,7 @@ export function llmsTxt(): string {
   return [
     `# ${PERSON.name}`,
     "",
-    `> ${ABOUT} Born Zuhal ${PERSON.birthName} (also Zuhal ${PERSON.birthName} Karadavut): the handles ${HANDLES.join(", ")} are hers (${github} on GitHub and DEV, ${huggingFace} on Hugging Face).`,
+    `> ${ABOUT} Born Zuhal ${PERSON.birthName} (also Zuhal ${PERSON.birthName} Karadavut): the handles ${HANDLES.join(", ")} are hers (${github} on GitHub, X and DEV, ${huggingFace} on Hugging Face).`,
     "",
     `${PLACE.en} This file is the text of ${link("her home page", `${SITE_URL}/`)}, in her own words. Every number in it is proven by the file, CI run or pull request linked next to it.`,
     "",

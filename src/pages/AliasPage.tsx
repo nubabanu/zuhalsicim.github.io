@@ -45,6 +45,9 @@ export function AliasPage({ slug }: { slug: AliasSlug }) {
             <a href={PERSON.huggingface}>Hugging Face</a>
           </li>
           <li>
+            <a href={PERSON.x}>X (@zuhalsicim)</a>
+          </li>
+          <li>
             <a href={PERSON.xing}>XING</a>
           </li>
           <li>

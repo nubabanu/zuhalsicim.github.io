@@ -11,7 +11,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-02";
+export const PR_STATES_CHECKED = "2026-12-03";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -59,6 +59,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "llama.cpp",
+    number: 33624,
+    url: "https://github.com/ggml-org/llama.cpp/pull/33624",
+    state: "open",
+    what: {
+      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
+      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
+    },
+  },
+  {
     repo: "NVIDIA/warp",
     number: 2485,
     url: "https://github.com/NVIDIA/warp/pull/2485",
@@ -66,6 +76,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Adds fixed-step iterative refinement to KrylovSolve so float32 inner solves keep float64 accuracy on large background offsets and warm starts while staying CUDA-graph capturable.",
       de: "Ergänzt KrylovSolve um iterative Nachbesserung mit fester Schrittzahl, sodass innere float32-Solves bei großem Hintergrund-Offset und Warmstarts float64-Genauigkeit halten und als CUDA-Graph erfassbar bleiben.",
+    },
+  },
+  {
+    repo: "NVIDIA/warp",
+    number: 2504,
+    url: "https://github.com/NVIDIA/warp/pull/2504",
+    state: "open",
+    what: {
+      en: "Emits u-suffixed wp::uint32 literals directly in C++ codegen for constants in [0, 2**32) instead of narrowing via signed wp::int32, eliminating clang -Wconstant-conversion warnings.",
+      de: "Gibt wp::uint32-Literale für Konstanten in [0, 2**32) im C++-Codegen direkt mit u-Suffix aus statt über vorzeichenbehaftetes wp::int32 zu verengen und beseitigt so clang-Warnungen (-Wconstant-conversion).",
     },
   },
   {
@@ -99,13 +119,23 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "TabPFN",
-    number: 1477,
-    url: "https://github.com/PriorLabs/TabPFN/pull/1477",
+    repo: "verifiers",
+    number: 3331,
+    url: "https://github.com/PrimeIntellect-ai/verifiers/pull/3331",
     state: "open",
     what: {
-      en: "Documents why FINGERPRINT_FEATURE=True makes older TabPFN checkpoints vary across CPU BLAS instruction sets on float32 inputs, and how cross-CPU tests disable it.",
-      de: "Dokumentiert, warum FINGERPRINT_FEATURE=True bei älteren TabPFN-Checkpoints auf float32-Eingaben zu Abweichungen zwischen CPU-BLAS-Befehlssätzen führt und wie Tests das abschalten.",
+      en: "Validates routed_experts shape and router bounds atomically before mutating trace.nodes.",
+      de: "Prüft Form und Router-Grenzen von routed_experts atomar vor einer Änderung von trace.nodes.",
+    },
+  },
+  {
+    repo: "supabase/mcp",
+    number: 676,
+    url: "https://github.com/supabase/mcp/pull/676",
+    state: "open",
+    what: {
+      en: "Avoids double JSON-encoding execute_sql results in mcp-server-supabase.",
+      de: "Vermeidet doppeltes JSON-Encoding der Ergebnisse von execute_sql in mcp-server-supabase.",
     },
   },
   {
