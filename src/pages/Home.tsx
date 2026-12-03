@@ -7,7 +7,7 @@ import { Portrait } from "../components/Portrait.tsx";
 import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS } from "../data/open-source.ts";
-import { ARTICLE, DEMOS } from "../data/pending.ts";
+import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
   EDUCATION,
   INTRO,
@@ -171,15 +171,19 @@ export function Home({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      {ARTICLE && (
+      {ARTICLES.length > 0 && (
         <section id="article" aria-labelledby="article-title">
           <h2 id="article-title">{t.article}</h2>
-          <p>
-            <a href={ARTICLE.url} hrefLang="en">
-              {ARTICLE.title[lang]}
-            </a>
-            , {formatDate(ARTICLE.published, lang)}
-          </p>
+          <ul className="plain">
+            {ARTICLES.map((article) => (
+              <li key={article.url}>
+                <a href={article.url} hrefLang="en">
+                  {article.title[lang]}
+                </a>
+                , {formatDate(article.published, lang)}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

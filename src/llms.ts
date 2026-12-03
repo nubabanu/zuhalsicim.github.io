@@ -3,7 +3,7 @@
 // It is built from the same data as the pages, so it cannot state a number they do not state.
 import { SITE_URL } from "./config.ts";
 import { PULL_REQUESTS } from "./data/open-source.ts";
-import { ARTICLE, DEMOS } from "./data/pending.ts";
+import { ARTICLES, DEMOS } from "./data/pending.ts";
 import {
   ABOUT,
   EDUCATION,
@@ -52,11 +52,10 @@ export function llmsTxt(): string {
     (demo) => `${link(demo.space, `https://huggingface.co/spaces/${demo.space}`)}: ${demo.what.en}`,
   );
 
-  const writing = ARTICLE
-    ? [
-        `${link(ARTICLE.title.en, ARTICLE.url)}: published on ${formatDate(ARTICLE.published, "en")}`,
-      ]
-    : [];
+  const writing = ARTICLES.map(
+    (article) =>
+      `${link(article.title.en, article.url)}: published on ${formatDate(article.published, "en")}`,
+  );
 
   const pullRequests = PULL_REQUESTS.map((pr) => {
     const state = pr.merged ? `merged on ${formatDate(pr.merged, "en")}` : "open";

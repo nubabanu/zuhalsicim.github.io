@@ -75,13 +75,23 @@ export interface Article {
   readonly published: string;
 }
 
-/** Set once the article is online. The copy on DEV names this URL as its canonical one. */
-export const ARTICLE: Article | null = {
-  url: "https://huggingface.co/blog/ZuhalSicim/4-bit-loss-200-questions-could-not-see",
-  // The article is in English, so the German page keeps its title and says so.
-  title: {
-    en: "The 4-bit loss that 200 test questions could not see",
-    de: "The 4-bit loss that 200 test questions could not see (auf Englisch)",
+/** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
+export const ARTICLES: readonly Article[] = [
+  {
+    url: "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100",
+    title: {
+      en: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel",
+      de: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel (auf Englisch)",
+    },
+    published: "2026-12-03",
   },
-  published: "2026-11-29",
-};
+  {
+    url: "https://huggingface.co/blog/ZuhalSicim/4-bit-loss-200-questions-could-not-see",
+    // The article is in English, so the German page keeps its title and says so.
+    title: {
+      en: "The 4-bit loss that 200 test questions could not see",
+      de: "The 4-bit loss that 200 test questions could not see (auf Englisch)",
+    },
+    published: "2026-11-29",
+  },
+];
