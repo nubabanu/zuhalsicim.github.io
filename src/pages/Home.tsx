@@ -119,18 +119,6 @@ export function Home({ lang }: { lang: Lang }) {
             <a href={PERSON.devto}>DEV</a>
           </li>
           <li>
-            <a href={PERSON.medium}>Medium</a>
-          </li>
-          <li>
-            <a href={PERSON.pypi}>PyPI</a>
-          </li>
-          <li>
-            <a href={PERSON.marketplace}>Marketplace</a>
-          </li>
-          <li>
-            <a href={PERSON.mcpRegistry}>MCP Registry</a>
-          </li>
-          <li>
             <a href={PERSON.orcid}>ORCID</a>
           </li>
           <li>
@@ -204,6 +192,20 @@ export function Home({ lang }: { lang: Lang }) {
         <p className="section-lede">
           {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
         </p>
+        <ul className="contact">
+          <li>
+            <a href={PERSON.marketplace}>GitHub Marketplace (release-gate@v1)</a>
+          </li>
+          <li>
+            <a href={PERSON.pypi}>PyPI (4 packages)</a>
+          </li>
+          <li>
+            <a href={PERSON.mcpRegistry}>Official MCP Registry (sim-tools-mcp)</a>
+          </li>
+          <li>
+            <a href={PERSON.medium}>Medium</a>
+          </li>
+        </ul>
         <table className="oss">
           <thead>
             <tr>
