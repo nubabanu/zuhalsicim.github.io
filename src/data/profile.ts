@@ -9,6 +9,10 @@ export const PERSON = {
   huggingface: "https://huggingface.co/ZuhalSicim",
   xing: "https://www.xing.com/profile/Zuhal_Karadavut",
   devto: "https://dev.to/zuhalsicim",
+  medium: "https://medium.com/@sicimzuhal",
+  pypi: "https://pypi.org/user/zuhalsicim/",
+  marketplace: "https://github.com/marketplace/actions/release-gate-for-model-evals",
+  mcpRegistry: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
   orcid: "https://orcid.org/0009-0008-0228-3282",
   cv: "/Zuhal_Karadavut_CV.pdf",
   cvDe: "/Zuhal_Karadavut_Lebenslauf.pdf",
@@ -81,6 +85,24 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
     label: { en: "Merged: solver-benchmark #691", de: "Gemerged: solver-benchmark #691" },
     href: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
     merged: true,
+  },
+  {
+    label: {
+      en: "GitHub Marketplace · release-gate@v1",
+      de: "GitHub Marketplace · release-gate@v1",
+    },
+    href: "https://github.com/marketplace/actions/release-gate-for-model-evals",
+  },
+  {
+    label: { en: "PyPI · 4 published packages", de: "PyPI · 4 Pakete" },
+    href: "https://pypi.org/user/zuhalsicim/",
+  },
+  {
+    label: {
+      en: "Official MCP Registry · sim-tools-mcp",
+      de: "Official MCP Registry · sim-tools-mcp",
+    },
+    href: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
   },
 ];
 

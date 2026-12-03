@@ -1,8 +1,12 @@
 # Link check settings for lychee (CI and the weekly run).
 
-# LinkedIn answers every automated request with status 999, so a check would always fail; the
-# profile link is checked by hand when it changes.
-exclude = ["^https://www\\.linkedin\\.com/"]
+# LinkedIn (999), Medium (403) and PyPI user profiles (JS bot challenge) reject automated HTTP
+# checks; those profile links are verified directly in the browser when they change.
+exclude = [
+  "^https://www\\.linkedin\\.com/",
+  "^https://medium\\.com/",
+  "^https://pypi\\.org/user/",
+]
 
 # GitHub limits unauthenticated requests; a few retries ride out a short rate limit.
 max_retries = 3

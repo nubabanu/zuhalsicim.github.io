@@ -65,6 +65,8 @@ function personLd(lang: Lang) {
       PERSON.huggingface,
       PERSON.xing,
       PERSON.devto,
+      PERSON.medium,
+      PERSON.pypi,
       PERSON.orcid,
     ],
   };

@@ -119,6 +119,12 @@ export function Home({ lang }: { lang: Lang }) {
             <a href={PERSON.devto}>DEV</a>
           </li>
           <li>
+            <a href={PERSON.medium}>Medium</a>
+          </li>
+          <li>
+            <a href={PERSON.pypi}>PyPI</a>
+          </li>
+          <li>
             <a href={PERSON.orcid}>ORCID</a>
           </li>
           <li>
