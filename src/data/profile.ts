@@ -10,6 +10,7 @@ export const PERSON = {
   xing: "https://www.xing.com/profile/Zuhal_Karadavut",
   devto: "https://dev.to/zuhalsicim",
   medium: "https://medium.com/@sicimzuhal",
+  x: "https://x.com/zuhalsicim",
   pypi: "https://pypi.org/user/zuhalsicim/",
   marketplace: "https://github.com/marketplace/actions/release-gate-for-model-evals",
   mcpRegistry: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",

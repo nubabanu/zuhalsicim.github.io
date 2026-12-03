@@ -1,10 +1,11 @@
 # Link check settings for lychee (CI and the weekly run).
 
-# LinkedIn (999), Medium (403) and PyPI user profiles (JS bot challenge) reject automated HTTP
-# checks; those profile links are verified directly in the browser when they change.
+# LinkedIn (999), Medium (403), X (400/403) and PyPI user profiles (JS bot challenge) reject
+# automated HTTP checks; those profile links are verified directly in the browser when they change.
 exclude = [
   "^https://www\\.linkedin\\.com/",
   "^https://medium\\.com/",
+  "^https://x\\.com/",
   "^https://pypi\\.org/user/",
 ]
 

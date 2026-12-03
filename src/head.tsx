@@ -66,6 +66,7 @@ function personLd(lang: Lang) {
       PERSON.xing,
       PERSON.devto,
       PERSON.medium,
+      PERSON.x,
       PERSON.pypi,
       PERSON.orcid,
     ],
@@ -206,6 +207,7 @@ export function Head({ route }: { route: Route }) {
         <meta property="og:locale:alternate" content={meta.lang === "de" ? "en_GB" : "de_DE"} />
       )}
       <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:creator" content="@zuhalsicim" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: scriptSafeJson(meta.jsonLd) }}

@@ -66,6 +66,7 @@ export function llmsTxt(): string {
     `${link("GitHub", PERSON.github)}: ${github}`,
     `${link("Hugging Face", PERSON.huggingface)}: ${huggingFace}`,
     `${link("DEV", PERSON.devto)}: ${github}`,
+    `${link("X", PERSON.x)}: @${github}`,
     link("Medium", PERSON.medium),
     link("PyPI (4 packages)", PERSON.pypi),
     link("GitHub Marketplace (release-gate@v1)", PERSON.marketplace),

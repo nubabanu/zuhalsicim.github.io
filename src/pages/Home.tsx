@@ -205,6 +205,9 @@ export function Home({ lang }: { lang: Lang }) {
           <li>
             <a href={PERSON.medium}>Medium</a>
           </li>
+          <li>
+            <a href={PERSON.x}>X (@zuhalsicim)</a>
+          </li>
         </ul>
         <table className="oss">
           <thead>
