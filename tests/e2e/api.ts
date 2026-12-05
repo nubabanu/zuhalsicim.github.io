@@ -30,6 +30,15 @@ export function answer(body: unknown) {
 export const test = base.extend({
   page: async ({ page }, use) => {
     await page.route(API_URL, (route) => route.fulfill(answer(ANSWER)));
+    await page.route("https://cloudflareinsights.com/cdn-cgi/rum*", (route) =>
+      route.fulfill({
+        status: 204,
+        headers: {
+          "access-control-allow-origin": route.request().headers().origin ?? "*",
+          "access-control-allow-credentials": "true",
+        },
+      }),
+    );
     await use(page);
   },
 });
