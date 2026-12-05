@@ -27,3 +27,9 @@ export const RESULTS_API: ResultsApi = {
 
 /** Count-up length for a figure entering the viewport. Long enough to see, short enough not to wait for. */
 export const COUNT_UP_MS = 900;
+
+/** Cookieless Cloudflare Web Analytics beacon (JS snippet only, no DNS proxy). */
+export const CLOUDFLARE_WEB_ANALYTICS = {
+  scriptOrigin: "https://static.cloudflareinsights.com",
+  connectOrigin: "https://cloudflareinsights.com",
+} as const;
