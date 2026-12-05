@@ -82,7 +82,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut (Zuhal Sicim): AI / ML engineer for LLM inference, evaluation and scientific computing",
             description:
-              "AI/ML engineer (Germany / EMEA remote): 5 merged PRs, CI eval gates, PostgreSQL RLS, MCP & CUDA.",
+              "AI/ML engineer (Germany / EMEA remote): 5 merged PRs, evals, cybersecurity, CUDA, MCP & scientific computing.",
             lang: "en",
             index: true,
             jsonLd: profilePageLd("en"),
@@ -91,7 +91,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut (Zuhal Sicim): KI- / ML-Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
             description:
-              "KI-/ML-Engineer (Deutschland/EMEA-Remote): 5 gemergte PRs, CI-Eval-Gates, PostgreSQL RLS, MCP & CUDA.",
+              "KI-/ML-Engineer (Deutschland/EMEA-Remote): 5 gemergte PRs, Evals, Cybersecurity, CUDA, MCP & Scientific Computing.",
             lang: "de",
             index: true,
             jsonLd: profilePageLd("de"),

@@ -85,7 +85,7 @@ const html = `<!doctype html>
       .role {
         margin-top: 12px;
         font-family: "IBM Plex Mono", monospace;
-        font-size: 19.5px;
+        font-size: 16.2px;
         color: #16181b;
       }
       .portrait {
@@ -103,14 +103,14 @@ const html = `<!doctype html>
       }
       .rows {
         display: grid;
-        grid-template-columns: 220px 1fr;
+        grid-template-columns: 248px 1fr;
         row-gap: 22px;
         column-gap: 20px;
         align-items: baseline;
       }
       .metric {
         font-family: "IBM Plex Mono", monospace;
-        font-size: 21px;
+        font-size: 20px;
         font-weight: 400;
         color: #2340c4;
       }
@@ -153,7 +153,7 @@ const html = `<!doctype html>
               <h1>Zuhal Karadavut</h1>
               <span class="nee">née Sicim · @zuhalsicim</span>
             </div>
-            <p class="role">AI / ML Engineer: LLM inference, evaluation, CUDA, MCP, scientific computing</p>
+            <p class="role">AI/ML Engineer: LLM inference, evaluation, cybersecurity, CUDA, MCP, scientific computing</p>
           </div>
           <img class="portrait" src="${portrait}" alt="Portrait of Zuhal Karadavut" />
         </div>
@@ -163,10 +163,10 @@ const html = `<!doctype html>
           <div class="desc"><span class="mono-inline">llama.cpp · SciPy · PhiFlow · ClickHouse · solver-benchmark</span></div>
           <div class="metric">Evals &amp; SQL</div>
           <div class="desc">Proved small evals miss silent 4-bit SQL loss and shipped a statistical CI gate on GitHub Marketplace.</div>
-          <div class="metric">Security &amp; MCP</div>
+          <div class="metric">Cybersecurity &amp; MCP</div>
           <div class="desc">Blocked every cross-tenant leak with PostgreSQL RLS + Keycloak and published gated MCP agent tools.</div>
-          <div class="metric">GPU &amp; Inference</div>
-          <div class="desc">Wrote a 4-bit CUDA kernel (3.57x over cuBLAS) and run self-hosted vLLM on Kubernetes in production.</div>
+          <div class="metric">GPU &amp; Science</div>
+          <div class="desc">Wrote a 4-bit CUDA kernel (3.57x over cuBLAS), run vLLM on Kubernetes, and build scientific computing software.</div>
         </div>
       </div>
       <div class="foot">
