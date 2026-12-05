@@ -159,8 +159,8 @@ const html = `<!doctype html>
         </div>
         <div class="divider"></div>
         <div class="rows">
-          <div class="metric metric-ok">● 4 merged PRs</div>
-          <div class="desc"><span class="mono-inline">llama.cpp #33312 · SciPy #26906 · ClickHouse #275 · solver-benchmark #691</span></div>
+          <div class="metric metric-ok">● 5 merged PRs</div>
+          <div class="desc"><span class="mono-inline">llama.cpp #33312 · SciPy #26906 · PhiFlow #219 · ClickHouse #275 · <span style="white-space: nowrap">solver-benchmark #691</span></span></div>
           <div class="metric">1,289 GB/s int4</div>
           <div class="desc">3.57x over fp16 cuBLAS on Blackwell · Scientia Finita (55 Lean 4 proofs)</div>
           <div class="metric">82 A100 runs</div>
