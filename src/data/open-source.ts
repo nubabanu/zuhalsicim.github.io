@@ -11,7 +11,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-03";
+export const PR_STATES_CHECKED = "2026-12-05";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -59,6 +59,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "PhiFlow",
+    number: 219,
+    url: "https://github.com/tum-pbs/PhiFlow/pull/219",
+    state: "merged",
+    merged: "2026-12-04",
+    what: {
+      en: "Uses rhs3 instead of rhs2 in stage 4 of fluid.incompressible_rk4; with rhs2 the step was only third-order in time (measured order 3.05, now 4.06), and a new test checks the order.",
+      de: "Nutzt in Stufe 4 von fluid.incompressible_rk4 rhs3 statt rhs2; mit rhs2 war der Schritt in der Zeit nur dritter Ordnung (gemessene Ordnung 3,05, jetzt 4,06), ein neuer Test prüft die Ordnung.",
+    },
+  },
+  {
     repo: "llama.cpp",
     number: 33624,
     url: "https://github.com/ggml-org/llama.cpp/pull/33624",
@@ -86,16 +97,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Emits u-suffixed wp::uint32 literals directly in C++ codegen for constants in [0, 2**32) instead of narrowing via signed wp::int32, eliminating clang -Wconstant-conversion warnings.",
       de: "Gibt wp::uint32-Literale für Konstanten in [0, 2**32) im C++-Codegen direkt mit u-Suffix aus statt über vorzeichenbehaftetes wp::int32 zu verengen und beseitigt so clang-Warnungen (-Wconstant-conversion).",
-    },
-  },
-  {
-    repo: "PhiFlow",
-    number: 219,
-    url: "https://github.com/tum-pbs/PhiFlow/pull/219",
-    state: "open",
-    what: {
-      en: "Uses rhs3 instead of rhs2 in stage 4 of fluid.incompressible_rk4, restoring fourth-order accuracy in time.",
-      de: "Nutzt in Stufe 4 von fluid.incompressible_rk4 rhs3 statt rhs2 und stellt damit die vierte Ordnung in der Zeit wieder her.",
     },
   },
   {

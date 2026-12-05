@@ -162,10 +162,10 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "AI and ML engineer in Marburg, Germany (Python, FastAPI, vLLM on Kubernetes, CUDA, PostgreSQL, MCP, RAG), working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp, SciPy and ClickHouse mcp-clickhouse.";
+  "AI and ML engineer in Marburg, Germany (Python, FastAPI, vLLM on Kubernetes, CUDA, PostgreSQL, MCP, RAG), working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp, SciPy, PhiFlow (TUM) and ClickHouse mcp-clickhouse.";
 
 export const ABOUT_DE =
-  "KI- und ML-Ingenieurin in Marburg (Python, FastAPI, vLLM auf Kubernetes, CUDA, PostgreSQL, MCP, RAG), Schwerpunkt LLM-Inferenz, Evaluation und wissenschaftliches Rechnen, mit in llama.cpp, SciPy und ClickHouse mcp-clickhouse gemergten Fixes.";
+  "KI- und ML-Ingenieurin in Marburg (Python, FastAPI, vLLM auf Kubernetes, CUDA, PostgreSQL, MCP, RAG), Schwerpunkt LLM-Inferenz, Evaluation und wissenschaftliches Rechnen, mit in llama.cpp, SciPy, PhiFlow (TUM) und ClickHouse mcp-clickhouse gemergten Fixes.";
 
 export const ROLE: Localized<string> = {
   en: "AI / ML Engineer: LLM inference, evaluation, CUDA, RAG, MCP, scientific computing",
@@ -199,6 +199,11 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: { en: "Merged: SciPy #26906", de: "Gemerged: SciPy #26906" },
     href: "https://github.com/scipy/scipy/pull/26906",
+    merged: true,
+  },
+  {
+    label: { en: "Merged: PhiFlow #219", de: "Gemerged: PhiFlow #219" },
+    href: "https://github.com/tum-pbs/PhiFlow/pull/219",
     merged: true,
   },
   {
@@ -236,8 +241,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "oss",
     heading: { en: "Upstream open source", de: "Upstream-Open-Source" },
     body: {
-      en: "4 merged fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691); shipped on GitHub Marketplace (release-gate@v1), PyPI (4 packages) and Official MCP Registry (sim-tools-mcp).",
-      de: "4 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691); veröffentlicht auf GitHub Marketplace (release-gate@v1), PyPI (4 Pakete) und Official MCP Registry (sim-tools-mcp).",
+      en: "5 merged fixes in llama.cpp (#33312), SciPy (#26906), PhiFlow (#219, TUM), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691); shipped on GitHub Marketplace (release-gate@v1), PyPI (4 packages) and Official MCP Registry (sim-tools-mcp).",
+      de: "5 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), PhiFlow (#219, TU München), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691); veröffentlicht auf GitHub Marketplace (release-gate@v1), PyPI (4 Pakete) und Official MCP Registry (sim-tools-mcp).",
     },
     href: "#open-source",
     linkLabel: { en: "All 19 pull requests", de: "Alle 19 Pull Requests" },
