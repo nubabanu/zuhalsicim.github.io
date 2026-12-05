@@ -1,5 +1,6 @@
 import { Layout } from "../components/Layout.tsx";
 import { Portrait } from "../components/Portrait.tsx";
+import { ProfileItems } from "../components/ProfileLinks.tsx";
 import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
 import { INTRO, PERSON, PLACE, ROLE } from "../data/profile.ts";
 import { STRINGS } from "../i18n.ts";
@@ -35,24 +36,7 @@ export function AliasPage({ slug }: { slug: AliasSlug }) {
           <li>
             <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
           </li>
-          <li>
-            <a href={PERSON.github}>GitHub</a>
-          </li>
-          <li>
-            <a href={PERSON.linkedin}>LinkedIn</a>
-          </li>
-          <li>
-            <a href={PERSON.huggingface}>Hugging Face</a>
-          </li>
-          <li>
-            <a href={PERSON.x}>X (@zuhalsicim)</a>
-          </li>
-          <li>
-            <a href={PERSON.xing}>XING</a>
-          </li>
-          <li>
-            <a href={PERSON.orcid}>ORCID</a>
-          </li>
+          <ProfileItems />
         </ul>
       </section>
 

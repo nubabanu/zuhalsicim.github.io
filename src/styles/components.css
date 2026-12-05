@@ -179,6 +179,16 @@
   font-size: var(--step--1);
 }
 
+/*
+ * A brand logo before a link text (src/components/ProfileLinks.tsx): one em square, sitting on the
+ * baseline like a capital, drawn in the colour of the link, so it follows the theme and the hover.
+ */
+.logo {
+  margin-right: 0.4em;
+  vertical-align: -0.125em;
+  fill: currentcolor;
+}
+
 /* A figure: a measured value that is also the link to its proof. */
 .fig {
   font-family: var(--mono);

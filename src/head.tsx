@@ -1,5 +1,5 @@
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
-import { ABOUT, ABOUT_DE, ALTERNATE_NAMES, PERSON } from "./data/profile.ts";
+import { ABOUT, ABOUT_DE, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
 import { clipDescription } from "./lib/description.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
@@ -59,17 +59,7 @@ function personLd(lang: Lang) {
       "TypeScript",
       "React",
     ],
-    sameAs: [
-      PERSON.github,
-      PERSON.linkedin,
-      PERSON.huggingface,
-      PERSON.xing,
-      PERSON.devto,
-      PERSON.medium,
-      PERSON.x,
-      PERSON.pypi,
-      PERSON.orcid,
-    ],
+    sameAs: PROFILES.filter((profile) => profile.sameAs).map((profile) => profile.href),
   };
 }
 

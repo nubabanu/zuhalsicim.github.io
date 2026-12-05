@@ -97,6 +97,17 @@ for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
   if (!llms.includes(`(${SITE}${path})`)) problems.push(`llms.txt: missing ${path}`);
 }
 
+// Bluesky resolves the handle zuhalsicimkaradavut.com by reading this file: one DID, nothing else.
+// The contact list links the profile by the same DID, so the two cannot point at different accounts.
+const did = await readFile(join(DIST, ".well-known", "atproto-did"), "utf8").catch(() => "");
+if (!/^did:plc:[a-z2-7]{24}$/.test(did)) {
+  problems.push(".well-known/atproto-did: must hold one did:plc and no line break");
+}
+const home = await readFile(join(DIST, "index.html"), "utf8");
+if (!home.includes(`https://bsky.app/profile/${did}"`)) {
+  problems.push(".well-known/atproto-did: the home page must link the Bluesky profile by this DID");
+}
+
 if (problems.length > 0) {
   console.error(problems.join("\n"));
   process.exit(1);

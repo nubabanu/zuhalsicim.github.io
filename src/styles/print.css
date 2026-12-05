@@ -49,6 +49,8 @@
   .lede,
   .portrait-pic,
   .cv,
+  .logo,
+  .screen-only,
   .contact li:has(a[href$=".pdf"]) {
     display: none;
   }

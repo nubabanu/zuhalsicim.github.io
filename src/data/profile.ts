@@ -4,26 +4,149 @@ export const PERSON = {
   name: "Zuhal Karadavut",
   birthName: "Sicim",
   email: "sicimzuhal@gmail.com",
-  github: "https://github.com/zuhalsicim",
-  linkedin: "https://www.linkedin.com/in/zuhal-sicim-70908b167",
-  huggingface: "https://huggingface.co/ZuhalSicim",
-  xing: "https://www.xing.com/profile/Zuhal_Karadavut",
-  devto: "https://dev.to/zuhalsicim",
-  medium: "https://medium.com/@sicimzuhal",
-  x: "https://x.com/zuhalsicim",
-  pypi: "https://pypi.org/user/zuhalsicim/",
-  marketplace: "https://github.com/marketplace/actions/release-gate-for-model-evals",
-  mcpRegistry: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
-  orcid: "https://orcid.org/0009-0008-0228-3282",
   cv: "/Zuhal_Karadavut_CV.pdf",
   cvDe: "/Zuhal_Karadavut_Lebenslauf.pdf",
 } as const;
+
+interface Profile {
+  /** Also names its logo in src/components/logos.ts. */
+  readonly id: string;
+  /** The visible text of the link, and so its accessible name. */
+  readonly label: string;
+  readonly href: string;
+  /** My name there, for llms.txt, when it is one of my usernames. */
+  readonly handle?: string;
+  /** What I published there. The open-source section lists every profile that has one. */
+  readonly published?: string;
+  /** A page about me, not about one project, so the Person record names it in sameAs. */
+  readonly sameAs: boolean;
+  /** Printed with its address on the one-page summary, which has room for six. */
+  readonly printed: boolean;
+}
+
+/**
+ * Every profile, in the order the contact list shows them. Adding a profile is one entry here
+ * and its logo; the pages, the Person record, llms.txt and the command palette read this list.
+ * Bluesky is linked by its DID, which stays the same when the handle changes.
+ */
+const PROFILE_LIST = [
+  {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/zuhalsicim",
+    handle: "zuhalsicim",
+    sameAs: true,
+    printed: true,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/zuhal-sicim-70908b167",
+    sameAs: true,
+    printed: true,
+  },
+  {
+    id: "huggingface",
+    label: "Hugging Face",
+    href: "https://huggingface.co/ZuhalSicim",
+    handle: "ZuhalSicim",
+    sameAs: true,
+    printed: true,
+  },
+  {
+    id: "kaggle",
+    label: "Kaggle",
+    href: "https://www.kaggle.com/zuhalsicim",
+    handle: "zuhalsicim",
+    sameAs: true,
+    printed: false,
+  },
+  {
+    id: "x",
+    label: "X",
+    href: "https://x.com/zuhalsicim",
+    handle: "@zuhalsicim",
+    sameAs: true,
+    printed: false,
+  },
+  {
+    id: "bluesky",
+    label: "Bluesky",
+    href: "https://bsky.app/profile/did:plc:coo2sbjk23pqqift2ujo5lqh",
+    sameAs: true,
+    printed: false,
+  },
+  {
+    id: "xing",
+    label: "XING",
+    href: "https://www.xing.com/profile/Zuhal_Karadavut",
+    sameAs: true,
+    printed: true,
+  },
+  {
+    id: "wellfound",
+    label: "Wellfound",
+    href: "https://wellfound.com/u/zuhal-karadavut",
+    sameAs: true,
+    printed: false,
+  },
+  {
+    id: "devto",
+    label: "DEV",
+    href: "https://dev.to/zuhalsicim",
+    handle: "zuhalsicim",
+    sameAs: true,
+    printed: true,
+  },
+  {
+    id: "medium",
+    label: "Medium",
+    href: "https://medium.com/@sicimzuhal",
+    sameAs: true,
+    printed: false,
+  },
+  {
+    id: "orcid",
+    label: "ORCID",
+    href: "https://orcid.org/0009-0008-0228-3282",
+    sameAs: true,
+    printed: true,
+  },
+  {
+    id: "pypi",
+    label: "PyPI",
+    href: "https://pypi.org/user/zuhalsicim/",
+    published: "4 packages",
+    sameAs: true,
+    printed: false,
+  },
+  {
+    id: "marketplace",
+    label: "GitHub Marketplace",
+    href: "https://github.com/marketplace/actions/release-gate-for-model-evals",
+    published: "release-gate@v1",
+    sameAs: false,
+    printed: false,
+  },
+  {
+    id: "mcpRegistry",
+    label: "Official MCP Registry",
+    href: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
+    published: "sim-tools-mcp",
+    sameAs: false,
+    printed: false,
+  },
+] as const satisfies readonly Profile[];
+
+export type ProfileId = (typeof PROFILE_LIST)[number]["id"];
+
+export const PROFILES: readonly (Profile & { readonly id: ProfileId })[] = PROFILE_LIST;
 
 export function cvFor(lang: "en" | "de"): string {
   return lang === "de" ? PERSON.cvDe : PERSON.cv;
 }
 
-/** My usernames still carry my birth name: the first on GitHub and DEV, the second on Hugging Face. */
+/** My usernames still carry my birth name: the first on GitHub, Kaggle, X and DEV, the second on Hugging Face. */
 export const USERNAMES = ["zuhalsicim", "ZuhalSicim"] as const;
 
 /** Every handle and concatenated name variant recruiters or search engines query. */

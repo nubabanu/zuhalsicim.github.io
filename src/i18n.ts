@@ -43,7 +43,7 @@ const en = {
   themeLight: "Light",
   themeDark: "Dark",
   palette: "Jump to",
-  paletteLabel: "Jump to a section, project or action",
+  paletteLabel: "Jump to a section, project, profile or action",
   paletteEmpty: "Nothing matches.",
   copyEmail: "Copy e-mail address",
   copied: "E-mail address copied",
@@ -51,6 +51,7 @@ const en = {
   groupSections: "Sections",
   groupProjects: "Projects",
   groupActions: "Actions",
+  groupProfiles: "Profiles",
   otherLanguage: "Deutsche Version",
   themeTo: "Theme",
   heroCaption:
@@ -114,7 +115,7 @@ const de: Strings = {
   themeLight: "Hell",
   themeDark: "Dunkel",
   palette: "Springen zu",
-  paletteLabel: "Zu einem Abschnitt, Projekt oder einer Aktion springen",
+  paletteLabel: "Zu einem Abschnitt, Projekt, Profil oder einer Aktion springen",
   paletteEmpty: "Kein Treffer.",
   copyEmail: "E-Mail-Adresse kopieren",
   copied: "E-Mail-Adresse kopiert",
@@ -122,6 +123,7 @@ const de: Strings = {
   groupSections: "Abschnitte",
   groupProjects: "Projekte",
   groupActions: "Aktionen",
+  groupProfiles: "Profile",
   otherLanguage: "English version",
   themeTo: "Farbschema",
   heroCaption:

@@ -8,3 +8,7 @@ trim_trailing_whitespace = true
 
 [*.md]
 trim_trailing_whitespace = false
+
+# Bluesky reads the DID from this file; it holds that one line and nothing after it.
+[public/.well-known/atproto-did]
+insert_final_newline = false

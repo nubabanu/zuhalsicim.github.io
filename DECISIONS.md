@@ -106,6 +106,28 @@ project.
 `src/styles/print.css` turns the home page into a two-column A4 page; a Playwright test counts the
 pages of the PDF. Rejected: a separate print page that could drift from the site.
 
+### Profile links with their logos
+
+Every profile is one entry of `PROFILES` in `src/data/profile.ts`. The contact lists, the
+open-source section, the alias pages, the Person record, llms.txt and the command palette all read
+that list, so a new profile is one entry there and its logo. Each link shows the brand logo before
+its name: an inline `<svg>` with one path, one em high on the baseline of the text, filled with
+`currentColor`, so it takes the colour of the link in both themes and on hover. The logo has
+`aria-hidden` and `focusable="false"`; the visible name stays the name of the link. The paths are
+copied from Simple Icons 16.39.0 (CC0) into `src/components/logos.ts`. LinkedIn left Simple Icons
+in 14.0.0, so its path comes from 13.21.0, the last release that had it, under the same licence.
+Simple Icons has Kaggle only as its wordmark, which cannot be read at text size, so the logo is the
+first letter of that wordmark, the k. The paths go into the HTML and never into the islands, so the
+JavaScript before any interaction does not grow. Rejected: an icon font (a font file for fourteen
+glyphs, read out as stray letters when it fails to load), the simple-icons package or another icon
+library (over 3,400 icons installed for fourteen paths), `<img>` files (a request each, and an
+image cannot take the colour of the link), and brand colours (several brands are black, which
+disappears in dark mode).
+
+Printed, the logos are left out. The contact line prints the six profiles it printed before, each
+with its address (`printed` in `PROFILES`), and the open-source section its three package
+listings. The other profiles are screen-only, because fourteen addresses do not fit on one page.
+
 ## Motion
 
 ### Only transform and opacity, and nothing moves with reduced motion
@@ -268,7 +290,7 @@ and the flip. The band and the section are left out of print.
 ### Command palette on a native dialog
 
 Ctrl+K or Cmd+K opens a `<dialog>`: the browser traps focus, closes it on Escape and returns focus.
-The input is an ARIA combobox and arrow keys move through the list. The palette is a separate 1.5 KB
+The input is an ARIA combobox and arrow keys move through the list. The palette is a separate 2 KB
 chunk fetched when it first opens. Rejected: cmdk and similar libraries.
 
 ### A live check against the results API
@@ -308,12 +330,13 @@ hidden HTML, which crawlers and link checkers still follow.
 ### One Person record that names every profile
 
 The home page carries one JSON-LD `ProfilePage` (Google's type for a page about one person) whose
-main entity is a `Person` with my name, my birth name and my two usernames as `alternateName` (the
-usernames still read "sicim": zuhalsicim on GitHub and DEV, ZuhalSicim on Hugging Face) and a
-`sameAs` list of the profiles that link back here: GitHub, LinkedIn, Hugging Face, XING, DEV and
-ORCID. Search engines use those two-way links to treat the profiles as one person, and the
-usernames let a search for one of them find the same record. A profile that does not link back is
-left out of the list.
+main entity is a `Person` with my name, my birth name and my usernames as `alternateName` (the
+usernames still read "sicim": zuhalsicim on GitHub, Kaggle, X and DEV, ZuhalSicim on Hugging Face)
+and a `sameAs` list of my profile pages. Search engines use the links between those pages and this
+site to treat them as one person, and the usernames let a search for one of them find the same
+record. `sameAs` takes every entry of `PROFILES` marked `sameAs`, the pages about me from GitHub
+to PyPI. The GitHub Marketplace listing and the registry search are pages about a project, so they
+stay out.
 
 ### llms.txt, built from the same data as the pages
 
@@ -338,6 +361,18 @@ The key file in `public/` lets the site tell Bing, Yandex, Seznam and Naver abou
 with one request to `api.indexnow.org` after a deploy; no account is needed. Google does not take
 IndexNow, so the site is verified in Google Search Console and the sitemap is submitted there.
 Rejected: a third-party SEO plugin, which would add code the CSP and the no-tracking rule forbid.
+
+### A Bluesky handle on my domain
+
+`public/.well-known/atproto-did` holds my Bluesky DID and nothing else, not even a line break: it is
+how Bluesky checks over HTTPS that zuhalsicimkaradavut.com may be my handle. The site links the
+profile by that DID, which stays the same when the handle changes, and `verify-dist` fails if the
+file holds anything but one DID or the home page links another one. Bluesky reads the first line of
+the body and ignores the content type, so the type Pages picks for a file without an extension does
+not matter. `actions/upload-pages-artifact` leaves out names that start with a dot unless
+`include-hidden-files` is set, so `ci.yml` sets it. Vite's `manifest: true` went at the same time:
+nothing read the manifest, and its `.vite/` folder would have been published too. Rejected: a DNS
+TXT record, which would live outside this repository and its checks.
 
 ## Security
 

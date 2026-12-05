@@ -4,12 +4,15 @@ import { expect, test } from "./api.ts";
 const MAX_LAYOUT_SHIFT = 0.05;
 
 test("the hero waits for the visitor, runs, and pauses off screen", async ({ page }) => {
-  // Under the automaton band the hero starts below the fold of a 720-pixel window. A taller window
-  // shows it without scrolling, which would itself count as the first interaction.
+  // Under the automaton band and the intro the hero starts below the fold. A window tall enough to
+  // show its top edge shows it without scrolling, which would itself count as the first interaction.
+  // The height is measured, so a longer intro (or a narrower phone) cannot hide the hero again.
   const { width } = page.viewportSize() ?? { width: 1280 };
-  await page.setViewportSize({ width, height: 1100 });
   await page.goto("/");
   const hero = page.locator(".hero");
+  const top = (await hero.boundingBox())?.y ?? 0;
+  await page.setViewportSize({ width, height: Math.ceil(top) + 200 });
+  await page.goto("/");
   await page.waitForTimeout(500);
   await expect(hero).toHaveAttribute("data-sim", "poster");
   await page.keyboard.press("Shift");

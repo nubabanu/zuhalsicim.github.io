@@ -11,6 +11,7 @@ import {
   MORE_REPOS,
   PERSON,
   PLACE,
+  PROFILES,
   USERNAMES,
   WORK,
   WORK_INTRO,
@@ -25,6 +26,12 @@ const GITHUB = "https://github.com/zuhalsicim";
 
 function link(label: string, url: string): string {
   return `[${label}](${url})`;
+}
+
+/** The sites where a username is mine, as an English list: "GitHub, Kaggle, X and DEV". */
+function sitesOf(username: string): string {
+  const sites = PROFILES.filter((profile) => profile.handle?.replace(/^@/, "") === username);
+  return new Intl.ListFormat("en-GB").format(sites.map((profile) => profile.label));
 }
 
 /** A headed list; a section without entries is left out, as the page leaves it out. */
@@ -63,17 +70,12 @@ export function llmsTxt(): string {
   });
 
   const profiles = [
-    `${link("GitHub", PERSON.github)}: ${github}`,
-    `${link("Hugging Face", PERSON.huggingface)}: ${huggingFace}`,
-    `${link("DEV", PERSON.devto)}: ${github}`,
-    `${link("X", PERSON.x)}: @${github}`,
-    link("Medium", PERSON.medium),
-    link("PyPI (4 packages)", PERSON.pypi),
-    link("GitHub Marketplace (release-gate@v1)", PERSON.marketplace),
-    link("Official MCP Registry (sim-tools-mcp)", PERSON.mcpRegistry),
-    link("LinkedIn", PERSON.linkedin),
-    link("XING", PERSON.xing),
-    link("ORCID", PERSON.orcid),
+    ...PROFILES.map((profile) => {
+      const label =
+        profile.published === undefined ? profile.label : `${profile.label} (${profile.published})`;
+      const item = link(label, profile.href);
+      return profile.handle === undefined ? item : `${item}: ${profile.handle}`;
+    }),
     link("CV (PDF, English)", `${SITE_URL}${PERSON.cv}`),
     link("Lebenslauf (PDF, German)", `${SITE_URL}${PERSON.cvDe}`),
     link(PERSON.email, `mailto:${PERSON.email}`),
@@ -91,7 +93,7 @@ export function llmsTxt(): string {
   return [
     `# ${PERSON.name}`,
     "",
-    `> ${ABOUT} Born Zuhal ${PERSON.birthName} (also Zuhal ${PERSON.birthName} Karadavut): the handles ${HANDLES.join(", ")} are hers (${github} on GitHub, X and DEV, ${huggingFace} on Hugging Face).`,
+    `> ${ABOUT} Born Zuhal ${PERSON.birthName} (also Zuhal ${PERSON.birthName} Karadavut): the handles ${HANDLES.join(", ")} are hers (${github} on ${sitesOf(github)}, ${huggingFace} on ${sitesOf(huggingFace)}).`,
     "",
     `${PLACE.en} This file is the text of ${link("her home page", `${SITE_URL}/`)}, in her own words. Every number in it is proven by the file, CI run or pull request linked next to it.`,
     "",

@@ -4,6 +4,7 @@ import { RESULTS_API } from "../config.ts";
 import { Layout } from "../components/Layout.tsx";
 import { Island } from "../components/Island.tsx";
 import { Portrait } from "../components/Portrait.tsx";
+import { ProfileItems, PublishedItems } from "../components/ProfileLinks.tsx";
 import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS } from "../data/open-source.ts";
@@ -103,24 +104,7 @@ export function Home({ lang }: { lang: Lang }) {
           <li>
             <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
           </li>
-          <li>
-            <a href={PERSON.github}>GitHub</a>
-          </li>
-          <li>
-            <a href={PERSON.linkedin}>LinkedIn</a>
-          </li>
-          <li>
-            <a href={PERSON.huggingface}>Hugging Face</a>
-          </li>
-          <li>
-            <a href={PERSON.xing}>XING</a>
-          </li>
-          <li>
-            <a href={PERSON.devto}>DEV</a>
-          </li>
-          <li>
-            <a href={PERSON.orcid}>ORCID</a>
-          </li>
+          <ProfileItems />
           <li>
             <a href={cvFor(lang)}>{t.cvPdf}</a>
           </li>
@@ -193,21 +177,7 @@ export function Home({ lang }: { lang: Lang }) {
           {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
         </p>
         <ul className="contact">
-          <li>
-            <a href={PERSON.marketplace}>GitHub Marketplace (release-gate@v1)</a>
-          </li>
-          <li>
-            <a href={PERSON.pypi}>PyPI (4 packages)</a>
-          </li>
-          <li>
-            <a href={PERSON.mcpRegistry}>Official MCP Registry (sim-tools-mcp)</a>
-          </li>
-          <li>
-            <a href={PERSON.medium}>Medium</a>
-          </li>
-          <li>
-            <a href={PERSON.x}>X (@zuhalsicim)</a>
-          </li>
+          <PublishedItems />
         </ul>
         <table className="oss">
           <thead>
