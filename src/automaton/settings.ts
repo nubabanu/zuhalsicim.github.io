@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 /**
  * Shared by the code that draws the band, the build-time poster and src/styles/automaton.css;
  * src/automaton/settings.test.ts checks that the stylesheet and the poster agree with these.

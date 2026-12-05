@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from "react";
 import type { Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";

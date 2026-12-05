@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { PERSON, PROFILES, cvFor } from "../data/profile.ts";
 import { PROJECT_SLUGS, type Lang } from "../data/types.ts";

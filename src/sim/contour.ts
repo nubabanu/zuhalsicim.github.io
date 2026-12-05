@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 /**
  * How the wave field becomes contour lines. The shader in hero.ts, the Canvas2D fallback and the
  * build-time poster all use this formula; the shader gets `change` from fwidth().

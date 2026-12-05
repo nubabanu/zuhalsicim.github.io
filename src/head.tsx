@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { ABOUT, ABOUT_DE, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
 import { clipDescription } from "./lib/description.ts";

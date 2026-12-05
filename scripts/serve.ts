@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Serves dist/ the way GitHub Pages does: directory paths get index.html, a path without its
 // trailing slash is redirected to it, anything else answers 404 with 404.html, and text is sent
 // gzip-compressed. The e2e tests and Lighthouse run against this, so they see what production serves.

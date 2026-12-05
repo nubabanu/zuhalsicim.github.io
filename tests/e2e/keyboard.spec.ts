@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { expect, test } from "./api.ts";
 
 test.skip(({ isMobile }) => isMobile, "keyboard use is tested on desktop");

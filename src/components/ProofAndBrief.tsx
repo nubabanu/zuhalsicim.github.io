@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { EXECUTIVE_BRIEF, PROOF_STRIP, cvFor } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";

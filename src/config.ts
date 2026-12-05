@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 export const SITE_URL = "https://zuhalsicimkaradavut.com";
 
 /** Proves the site to Google Search Console; removing it ends the verification. */

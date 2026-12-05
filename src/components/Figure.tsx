@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { Source } from "../data/types.ts";
 
 /** A measured value as a link to its proof. src/lib/count-up.ts animates it in the browser. */

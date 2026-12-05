@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { Claim, Sources } from "../data/types.ts";
 import { parseClaim, sourceOf } from "../lib/claim.ts";
 import { Figure } from "./Figure.tsx";

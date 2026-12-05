@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { flipSweep, growthSweep, paintCells, windowAt } from "./animation.ts";
 import { RULE, grow } from "./rule.ts";

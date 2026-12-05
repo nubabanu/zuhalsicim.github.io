@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // The brand logos beside the profile links. The paths are copied from Simple Icons 16.39.0
 // (https://simpleicons.org), released under CC0 1.0. LinkedIn left Simple Icons in 14.0.0, so its
 // path comes from 13.21.0, the last release that had it, under the same licence. Simple Icons has

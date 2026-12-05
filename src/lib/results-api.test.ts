@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { describe, expect, it } from "vitest";
 import answer from "../../tests/fixtures/results-api-summary.json";
 import { SQL_PRINTED } from "../data/live.ts";

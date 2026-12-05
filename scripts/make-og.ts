@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Renders public/og.png (1200x630) with the site's own fonts, palette and portrait. Run `npm run og`
 // when headline results or the domain change; the PNG stays committed so CI builds without a browser.
 import { readFile, writeFile } from "node:fs/promises";

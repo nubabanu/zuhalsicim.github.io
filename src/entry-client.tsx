@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { isIslandName, ISLANDS } from "./islands.tsx";

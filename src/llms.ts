@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // The home page as plain Markdown for language models, in the form llmstxt.org describes: a title,
 // a one-paragraph summary, free text, then headed lists in which every item starts with a link.
 // It is built from the same data as the pages, so it cannot state a number they do not state.

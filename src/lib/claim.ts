@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { Claim, Source, Sources } from "../data/types.ts";
 
 export type Segment =

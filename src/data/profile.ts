@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { Localized } from "./types.ts";
 
 export const PERSON = {

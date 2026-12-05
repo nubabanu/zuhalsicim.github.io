@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
 // whether the automaton band has already grown in this tab, so neither the controls that need
 // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every

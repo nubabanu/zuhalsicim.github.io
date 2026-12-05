@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { RULE, ruleTable, type Cell } from "../automaton/rule.ts";
 import { RULE_SECTION } from "../data/rule-30.ts";
 import type { Lang } from "../data/types.ts";

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { inflateSync } from "node:zlib";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./api.ts";

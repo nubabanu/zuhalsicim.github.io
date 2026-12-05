@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // A minimal PNG writer for the build-time posters: 8-bit grey plus alpha, no filters, one IDAT.
 // Node's zlib has deflate and CRC-32, so no image library is needed.
 import { crc32, deflateSync } from "node:zlib";

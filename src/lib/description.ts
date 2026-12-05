@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 /** Bing flags meta descriptions over 160 characters, and Google cuts them near that length. */
 const DESCRIPTION_MAX = 160;
 

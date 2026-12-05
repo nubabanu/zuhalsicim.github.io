@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./api.ts";
 

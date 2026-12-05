@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { expect, test } from "@playwright/test";
 
 test("without JavaScript the whole page is readable and nothing is hidden", async ({ page }) => {

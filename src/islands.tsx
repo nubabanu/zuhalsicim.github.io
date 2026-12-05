@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { ComponentType } from "react";
 import { Automaton } from "./components/Automaton.tsx";
 import { Hero } from "./components/Hero.tsx";

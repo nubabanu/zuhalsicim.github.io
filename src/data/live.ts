@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { sqlSources } from "./projects/sql-under-compression.ts";
 import type { Source } from "./types.ts";
 

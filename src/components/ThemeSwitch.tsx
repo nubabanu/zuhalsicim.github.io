@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { Lang } from "../data/types.ts";
 import { STRINGS, type Strings } from "../i18n.ts";
 import { THEME_CHOICES, setTheme, useTheme, type ThemeChoice } from "../lib/theme.ts";

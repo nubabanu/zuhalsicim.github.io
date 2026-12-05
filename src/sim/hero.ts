@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { observeVisibility } from "../lib/visibility.ts";
 import { CONTOUR, GAIN, contourAlpha, contourPosition } from "./contour.ts";
 import { DROP, GRID_WIDTH, HERO_WAVE } from "./settings.ts";

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Measures the JavaScript each page loads before any interaction, gzipped as GitHub Pages sends it,
 // and fails above the budget. Chunks loaded later (the simulation, the palette) are listed apart.
 import { readFile, readdir } from "node:fs/promises";

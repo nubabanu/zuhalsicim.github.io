@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { AUTOMATON, growthSeconds, type Layout } from "./settings.ts";
 
 /**

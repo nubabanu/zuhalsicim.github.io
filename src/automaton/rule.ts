@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 /**
  * Elementary cellular automata in Stephen Wolfram's numbering. A cell and its two neighbours form
  * a three-bit pattern n = 4·left + 2·centre + right, and bit n of the rule number is the cell's

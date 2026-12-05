@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Renders the grown band as a still, with the same rule and the same layout as the page, for
 // visitors without JavaScript or with reduced motion and for the first paint of a later page view.
 // Generation 0 is the image's left edge and the first cell's row its middle, so the stylesheet

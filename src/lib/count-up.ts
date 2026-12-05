@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { COUNT_UP_MS } from "../config.ts";
 import { prefersReducedMotion } from "./motion.ts";
 import { countUpFrame, isCountable } from "./numbers.ts";

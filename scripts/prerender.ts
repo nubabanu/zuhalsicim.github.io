@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Turns the client build into one static HTML file per route. Runs after both Vite builds:
 // dist/ holds the client bundle and its index.html template, dist-ssr/ the server bundle.
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";

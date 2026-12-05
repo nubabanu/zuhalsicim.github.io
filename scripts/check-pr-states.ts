@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Compares each pull request's state on the site with its state on GitHub. Runs weekly in CI, so
 // a merge or a close shows up as a failing run instead of an outdated line on the site.
 import { PULL_REQUESTS } from "../src/data/open-source.ts";

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 /** Shared by the live hero and the build-time poster, so the poster is a frame of the same system. */
 export const GRID_WIDTH = 160;
 export const HERO_WAVE = { courant: 0.5, damping: 0.006, absorbingCells: 14 } as const;

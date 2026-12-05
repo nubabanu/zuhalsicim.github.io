@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { readFileSync } from "node:fs";
 import { test as base } from "@playwright/test";
 

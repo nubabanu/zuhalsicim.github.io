@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { useId, type ReactNode } from "react";
 import type {
   ChartSpec,

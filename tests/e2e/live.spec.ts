@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { Page } from "@playwright/test";
 import { ANSWER, API_URL, answer, expect, test } from "./api.ts";
 

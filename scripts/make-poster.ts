@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Renders the hero's still image with the same solver and shading as the live simulation, so
 // visitors without JavaScript or with reduced motion see a real frame, not an illustration.
 // The PNG holds only opacity; CSS uses it as a mask over the theme's accent colour.

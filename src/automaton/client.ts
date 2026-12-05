@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { observeVisibility } from "../lib/visibility.ts";
 import { flipSweep, growthSweep, paintCells, windowAt, type Sweep } from "./animation.ts";
 import { RULE, flip, grow } from "./rule.ts";

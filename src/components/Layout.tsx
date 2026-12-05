@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { ReactNode } from "react";
 import { PERSON } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { describe, expect, it } from "vitest";
 import { SITE_URL } from "./config.ts";
 import { DEMOS } from "./data/pending.ts";

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 // Checks the built site for rules a unit test cannot see, because they hold for the output:
 // the security tags, the head of every page, and the content rules. Fails with one line per problem.
 import { createHash } from "node:crypto";

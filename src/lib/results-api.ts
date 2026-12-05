@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import type { PrecisionCounts, Summary } from "../data/live.ts";
 
 export type LiveCheck =

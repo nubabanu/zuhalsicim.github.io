@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 /**
  * The damped 2D wave equation u_tt + γ u_t = c² ∇²u on a grid with u = 0 at the edges, stepped
  * with the leapfrog scheme. Grid spacing and time step are 1, so the Courant number C = c·dt/dx is

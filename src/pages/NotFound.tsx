@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { Layout } from "../components/Layout.tsx";
 
 /** One page for both languages, because GitHub Pages serves the same 404.html for every path. */

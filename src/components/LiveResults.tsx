@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { useEffect, useState } from "react";
 import { RESULTS_API } from "../config.ts";
 import { SQL_PRINTED } from "../data/live.ts";

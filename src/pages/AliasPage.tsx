@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { Layout } from "../components/Layout.tsx";
 import { Portrait } from "../components/Portrait.tsx";
 import { ProfileItems } from "../components/ProfileLinks.tsx";

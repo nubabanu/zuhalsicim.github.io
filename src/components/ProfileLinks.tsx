@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { PROFILES, type ProfileId } from "../data/profile.ts";
 import { LOGOS } from "./logos.ts";
 

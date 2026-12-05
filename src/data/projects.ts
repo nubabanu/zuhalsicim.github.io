@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Zuhal Karadavut
+
 import { cancelBeforeSynthesis } from "./projects/cancel-before-synthesis.ts";
 import { coolingSurrogate } from "./projects/cooling-surrogate.ts";
 import { differentiableOptics } from "./projects/differentiable-optics.ts";
