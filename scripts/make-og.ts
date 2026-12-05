@@ -166,7 +166,7 @@ const html = `<!doctype html>
           <div class="metric">Cybersecurity &amp; MCP</div>
           <div class="desc">Blocked every cross-tenant leak with PostgreSQL RLS + Keycloak and published gated MCP agent tools.</div>
           <div class="metric">GPU &amp; Science</div>
-          <div class="desc">Wrote a 4-bit CUDA kernel (3.57x over cuBLAS), run vLLM on Kubernetes, and build scientific computing software.</div>
+          <div class="desc">Wrote a 4-bit CUDA kernel (3.57x over fp16 cuBLAS), run vLLM on Kubernetes, and build scientific computing software.</div>
         </div>
       </div>
       <div class="foot">
