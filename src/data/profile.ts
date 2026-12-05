@@ -73,6 +73,7 @@ const PROFILE_LIST = [
     id: "bluesky",
     label: "Bluesky",
     href: "https://bsky.app/profile/did:plc:coo2sbjk23pqqift2ujo5lqh",
+    handle: "@zuhalsicimkaradavut.com",
     sameAs: true,
     printed: false,
   },
