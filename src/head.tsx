@@ -124,7 +124,7 @@ function metaFor(route: Route): PageMeta {
       return {
         title: `Zuhal Karadavut (@${route.slug}): AI / ML engineer portfolio and proof`,
         description: clipDescription(
-          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): AI/ML engineer with fixes merged into llama.cpp, SciPy and ClickHouse, open to Germany/EMEA remote.`,
+          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): AI/ML engineer with fixes merged into llama.cpp, SciPy, PhiFlow and ClickHouse, open to Germany/EMEA remote.`,
         ),
         lang: "en",
         index: true,
