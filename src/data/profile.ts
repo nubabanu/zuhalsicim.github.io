@@ -254,8 +254,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "benchmarks",
     heading: { en: "Measured engineering proof", de: "Gemessene Nachweise" },
     body: {
-      en: "1,289 GB/s custom CUDA int4 GEMV on RTX PRO 6000 Blackwell (3.57x over fp16 cuBLAS), 82-run A100 vLLM speculative-decoding study (up to 128 in flight, 1,034/1,034 lossless SQL), 4-bit SQL loss on 1,034 Spider questions (p < 0.001), and finite-state systems experiments (55 Lean 4 theorems, 182.11 Gcells/s Rust SWAR).",
-      de: "1.289 GB/s eigener CUDA-int4-GEMV-Kernel auf RTX PRO 6000 Blackwell (3,57x über fp16-cuBLAS), 82 A100-Läufe zu spekulativem Dekodieren in vLLM (bis Last 128, 1.034/1.034 verlustfreies SQL), 4-Bit-SQL-Verlust auf 1.034 Spider-Fragen (p < 0,001) sowie System- und Verifikationsexperimente (55 Lean-4-Sätze, 182,11 Gcells/s Rust-SWAR).",
+      en: "Wrote a 4-bit CUDA decode kernel hitting 1,289 GB/s on Blackwell (3.57x over fp16 cuBLAS). Ran 82 A100 vLLM speculative-decoding benchmarks up to 128 requests in flight, proved 200-question evals miss real 4-bit SQL regressions, and verified 55 Lean 4 invariants.",
+      de: "Eigener 4-Bit-CUDA-Decode-Kernel mit 1.289 GB/s auf Blackwell (3,57x über fp16-cuBLAS). 82 A100-vLLM-Läufe zu spekulativem Dekodieren bis Last 128, Nachweis, dass 200-Fragen-Evals echte 4-Bit-SQL-Verluste übersehen, sowie 55 konstruktive Lean-4-Invarianten.",
     },
     href: "#results",
     linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },
