@@ -8,7 +8,7 @@ import { STRINGS, formatDate } from "../i18n.ts";
 import { Island } from "./Island.tsx";
 
 /** The date the content was last checked against its sources. */
-export const UPDATED = "2026-12-01";
+export const UPDATED = "2026-12-05";
 
 export const SITE_REPO = "https://github.com/zuhalsicim/zuhalsicim.github.io";
 

@@ -27,62 +27,6 @@ const sfWeb = "925605f63f2c7ee400a863986ece39faa823323e";
 
 export const RESULTS: readonly Result[] = [
   {
-    id: "scientia-finita",
-    claim: {
-      en: "Scientia Finita unifies constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), safe Rust reversible automata ({182.11 Gcells/s|automata} SWAR, {0.0 bits|automata} microscopic loss in 2D HppGas), and multi-GPU physics: on datacenter NVIDIA L4 ({24 GB|l4}), cold-L2 int4 runs the {28,672 by 8,192|l4} Llama-{70|l4}B gate at {251.14 GB/s|l4} ({3.69 times|l4} faster than f16), and mixed-precision CG reaches {2.37e-11|l4} error.",
-      de: "Scientia Finita vereint konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), sichere reversible Rust-Automaten ({182,11 Gcells/s|automata} SWAR, {0,0 Bits|automata} mikroskopischer Verlust in 2D-HppGas) und Multi-GPU-Physik: auf einer NVIDIA L4 ({24 GB|l4}) berechnet Cold-L2-int4 das {28.672 mal 8.192|l4} Llama-{70|l4}B-Gatter mit {251,14 GB/s|l4} ({3,69-mal|l4} schneller als f16), und gemischtgenaues CG erreicht {2,37e-11|l4} Fehler.",
-    },
-    sources: {
-      proofs: {
-        label: "Scientia-finita/proofs",
-        url: `https://github.com/Scientia-finita/proofs/blob/${sfProofs}/results/lean_certificates.json`,
-      },
-      automata: {
-        label: "automata_thermodynamics.json",
-        url: `https://github.com/Scientia-finita/automata/blob/${sfAutomata}/results/automata_thermodynamics.json`,
-      },
-      l4: {
-        label: "l4_24gb_gpu_profile.json",
-        url: `https://github.com/Scientia-finita/physics/blob/${sfPhysics}/results/l4_24gb_gpu_profile.json`,
-      },
-      monograph: {
-        label: "8-page monograph (PDF)",
-        url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
-      },
-      zenodo: {
-        label: "DOI 10.5281/zenodo.24733980",
-        url: "https://doi.org/10.5281/zenodo.24733980",
-      },
-      dataset: {
-        label: "dataset, Hugging Face",
-        url: "https://huggingface.co/datasets/ZuhalSicim/scientia-finita",
-      },
-    },
-    proof: ["proofs", "automata", "l4", "monograph", "zenodo", "dataset"],
-  },
-  {
-    id: "llama-cpp",
-    claim: {
-      en: "My change to the GGUF converter of llama.cpp was reviewed and merged on {29 November 2026|pr}. The converter could dequantize per-channel FP8 weights without a word, which makes the output file larger; now it warns.",
-      de: "Meine Änderung am GGUF-Konverter von llama.cpp wurde geprüft und am {29. November 2026|pr} gemerged. Der Konverter konnte FP8-Gewichte mit Skalierung pro Kanal stillschweigend dequantisieren, wodurch die Ausgabedatei größer wird; jetzt warnt er.",
-    },
-    sources: {
-      pr: { label: "llama.cpp #33312", url: "https://github.com/ggml-org/llama.cpp/pull/33312" },
-    },
-    proof: ["pr"],
-  },
-  {
-    id: "scipy",
-    claim: {
-      en: "My fix to SciPy's odeint was reviewed and merged on {30 November 2026|pr}. With full_output=True and an empty list of times it stopped with an error instead of returning empty arrays; now it returns them.",
-      de: "Mein Fix für odeint in SciPy wurde geprüft und am {30. November 2026|pr} gemerged. Mit full_output=True und einer leeren Liste von Zeitpunkten brach die Funktion mit einem Fehler ab, statt leere Arrays zurückzugeben; jetzt gibt sie diese zurück.",
-    },
-    sources: {
-      pr: { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906" },
-    },
-    proof: ["pr"],
-  },
-  {
     id: "spec-decode",
     claim: {
       en: "Across {82|summary} vLLM 0.33.0 runs of Qwen3-8B on an NVIDIA A100 ({40 GB|env}), BF16 EAGLE-3 ({3|tables} draft tokens) reaches {2.03 times|tables} single-stream output speed on MT-Bench ({154 against 76 tokens/s|tables}) and pays up to {112|tables} requests in flight; {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}). A Qwen3-0.6B draft model slows every load ({0.39 to 0.94 times|tables}) despite the longest accepted drafts ({3.22 tokens/step|tables}), and VLLM_BATCH_INVARIANT=1 keeps EAGLE-3 token-identical on {1,034 of 1,034|tables} Spider SQL prompts ({1.56 times|tables} faster at load {8|tables}).",
@@ -146,6 +90,28 @@ export const RESULTS: readonly Result[] = [
     sources: PROJECTS["release-gate"].sources,
     proof: ["ci"],
     project: "release-gate",
+  },
+  {
+    id: "llama-cpp",
+    claim: {
+      en: "My change to the GGUF converter of llama.cpp was reviewed and merged on {29 November 2026|pr}. The converter could dequantize per-channel FP8 weights without a word, which makes the output file larger; now it warns.",
+      de: "Meine Änderung am GGUF-Konverter von llama.cpp wurde geprüft und am {29. November 2026|pr} gemerged. Der Konverter konnte FP8-Gewichte mit Skalierung pro Kanal stillschweigend dequantisieren, wodurch die Ausgabedatei größer wird; jetzt warnt er.",
+    },
+    sources: {
+      pr: { label: "llama.cpp #33312", url: "https://github.com/ggml-org/llama.cpp/pull/33312" },
+    },
+    proof: ["pr"],
+  },
+  {
+    id: "scipy",
+    claim: {
+      en: "My fix to SciPy's odeint was reviewed and merged on {30 November 2026|pr}. With full_output=True and an empty list of times it stopped with an error instead of returning empty arrays; now it returns them.",
+      de: "Mein Fix für odeint in SciPy wurde geprüft und am {30. November 2026|pr} gemerged. Mit full_output=True und einer leeren Liste von Zeitpunkten brach die Funktion mit einem Fehler ab, statt leere Arrays zurückzugeben; jetzt gibt sie diese zurück.",
+    },
+    sources: {
+      pr: { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906" },
+    },
+    proof: ["pr"],
   },
   {
     id: "resumable-eval",
@@ -222,5 +188,39 @@ export const RESULTS: readonly Result[] = [
     proof: ["main", "sensitivity", "calibration"],
     project: "gpu-fleet-scheduling",
     chart: true,
+  },
+  {
+    id: "scientia-finita",
+    claim: {
+      en: "Independent finite-state and low-level systems experiments (Scientia Finita): constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), a safe Rust SWAR reversible cellular automaton ({182.11 Gcells/s|automata}, {0.0 bits|automata} loss in 2D HppGas), and NVIDIA L4 ({24 GB|l4}) GPU kernels streaming the {28,672 by 8,192|l4} Llama-{70|l4}B gate in int4 at {251.14 GB/s|l4} ({3.69 times|l4} faster than f16) with mixed-precision CG at {2.37e-11|l4} error.",
+      de: "Eigenständige System- und Verifikationsexperimente zu endlichen Zuständen (Scientia Finita): konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), ein sicherer reversibler Rust-SWAR-Zellularautomat ({182,11 Gcells/s|automata}, {0,0 Bits|automata} Verlust in 2D-HppGas) sowie NVIDIA-L4-GPU-Kernels ({24 GB|l4}), die das {28.672 mal 8.192|l4} Llama-{70|l4}B-Gatter in int4 mit {251,14 GB/s|l4} ({3,69-mal|l4} schneller als f16) streamen und mit gemischtgenauem CG {2,37e-11|l4} Fehler erreichen.",
+    },
+    sources: {
+      proofs: {
+        label: "Scientia-finita/proofs",
+        url: `https://github.com/Scientia-finita/proofs/blob/${sfProofs}/results/lean_certificates.json`,
+      },
+      automata: {
+        label: "automata_thermodynamics.json",
+        url: `https://github.com/Scientia-finita/automata/blob/${sfAutomata}/results/automata_thermodynamics.json`,
+      },
+      l4: {
+        label: "l4_24gb_gpu_profile.json",
+        url: `https://github.com/Scientia-finita/physics/blob/${sfPhysics}/results/l4_24gb_gpu_profile.json`,
+      },
+      writeup: {
+        label: "technical write-up (PDF)",
+        url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
+      },
+      dataset: {
+        label: "dataset, Hugging Face",
+        url: "https://huggingface.co/datasets/ZuhalSicim/scientia-finita",
+      },
+      zenodo: {
+        label: "archived snapshot (Zenodo)",
+        url: "https://doi.org/10.5281/zenodo.24733980",
+      },
+    },
+    proof: ["proofs", "automata", "l4", "writeup", "dataset", "zenodo"],
   },
 ];

@@ -189,10 +189,10 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "Scientia Finita · 55 Lean 4 proofs & WebGPU",
-      de: "Scientia Finita · 55 Lean-4-Sätze & WebGPU",
+      en: "Inference Lab · A100 vLLM & CUDA",
+      de: "Inference Lab · A100-vLLM & CUDA",
     },
-    href: "https://scientia-finita.github.io/",
+    href: "https://huggingface.co/spaces/ZuhalSicim/gpu-inference-lab",
   },
   {
     label: { en: "Merged: llama.cpp #33312", de: "Gemerged: llama.cpp #33312" },
@@ -254,8 +254,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "benchmarks",
     heading: { en: "Measured engineering proof", de: "Gemessene Nachweise" },
     body: {
-      en: "1,289 GB/s custom CUDA int4 GEMV on RTX PRO 6000 Blackwell (3.57x over fp16 cuBLAS), 82-run A100 vLLM speculative-decoding study (up to 128 in flight, 1,034/1,034 lossless SQL), Scientia Finita (55 Lean 4 theorems, 182.11 Gcells/s Rust SWAR), and 4-bit SQL loss on 1,034 Spider questions (p < 0.001, Zenodo DOI).",
-      de: "1.289 GB/s eigener CUDA-int4-GEMV-Kernel auf RTX PRO 6000 Blackwell (3,57x über fp16-cuBLAS), 82 A100-Läufe zu spekulativem Dekodieren in vLLM (bis Last 128, 1.034/1.034 verlustfreies SQL), Scientia Finita (55 Lean-4-Sätze, 182,11 Gcells/s Rust-SWAR) und 4-Bit-SQL-Verlust auf 1.034 Spider-Fragen (p < 0,001, Zenodo-DOI).",
+      en: "1,289 GB/s custom CUDA int4 GEMV on RTX PRO 6000 Blackwell (3.57x over fp16 cuBLAS), 82-run A100 vLLM speculative-decoding study (up to 128 in flight, 1,034/1,034 lossless SQL), 4-bit SQL loss on 1,034 Spider questions (p < 0.001), and finite-state systems experiments (55 Lean 4 theorems, 182.11 Gcells/s Rust SWAR).",
+      de: "1.289 GB/s eigener CUDA-int4-GEMV-Kernel auf RTX PRO 6000 Blackwell (3,57x über fp16-cuBLAS), 82 A100-Läufe zu spekulativem Dekodieren in vLLM (bis Last 128, 1.034/1.034 verlustfreies SQL), 4-Bit-SQL-Verlust auf 1.034 Spider-Fragen (p < 0,001) sowie System- und Verifikationsexperimente (55 Lean-4-Sätze, 182,11 Gcells/s Rust-SWAR).",
     },
     href: "#results",
     linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },

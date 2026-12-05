@@ -26,21 +26,21 @@ export const DEMOS: readonly Demo[] = [
     },
   },
   {
-    space: "ZuhalSicim/scientia-finita",
-    project: "mixed-precision-stencils",
-    live: true,
-    what: {
-      en: "Scientia Finita Observatory: four interactive WebGPU labs (reversible HppGas, shifted float32, rational Buckingham-Pi, coronagraph & power) plus 55 Lean 4 theorems and the 8-page monograph.",
-      de: "Scientia-Finita-Observatorium: vier interaktive WebGPU-Experimente (reversibles HppGas, verschobenes float32, rationales Buckingham-Pi, Koronograf & Teststärke) samt 55 Lean-4-Sätzen und 8-seitiger Monografie.",
-    },
-  },
-  {
     space: "ZuhalSicim/sql-under-compression-explorer",
     project: "sql-under-compression",
     live: true,
     what: {
       en: "Every answer of the four precisions, question by question, with the paired comparison.",
       de: "Jede Antwort der vier Präzisionen, Frage für Frage, mit dem gepaarten Vergleich.",
+    },
+  },
+  {
+    space: "ZuhalSicim/release-gate",
+    project: "release-gate",
+    live: true,
+    what: {
+      en: "The release gate on the real benchmark files: change the policy and watch the decision.",
+      de: "Das Release-Gate auf den echten Benchmark-Dateien: die Policy ändern und die Entscheidung beobachten.",
     },
   },
   {
@@ -62,12 +62,12 @@ export const DEMOS: readonly Demo[] = [
     },
   },
   {
-    space: "ZuhalSicim/release-gate",
-    project: "release-gate",
+    space: "ZuhalSicim/scientia-finita",
+    project: "mixed-precision-stencils",
     live: true,
     what: {
-      en: "The release gate on the real benchmark files: change the policy and watch the decision.",
-      de: "Das Release-Gate auf den echten Benchmark-Dateien: die Policy ändern und die Entscheidung beobachten.",
+      en: "Interactive WebGPU labs for finite-state computation (reversible HppGas, shifted float32, rational Buckingham-Pi, coronagraph & power) alongside 55 Lean 4 theorems and technical write-up.",
+      de: "Interaktive WebGPU-Experimente zu endlichen Zuständen (reversibles HppGas, verschobenes float32, rationales Buckingham-Pi, Koronograf & Teststärke) samt 55 Lean-4-Sätzen und technischer Ausarbeitung.",
     },
   },
 ];
