@@ -82,7 +82,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut (Zuhal Sicim): AI / ML engineer for LLM inference, evaluation and scientific computing",
             description:
-              "AI/ML engineer in Marburg (Germany or EMEA remote): fixes merged into llama.cpp, SciPy, PhiFlow and ClickHouse, 4-bit LLM evals on 1,034 questions, simulators.",
+              "AI/ML engineer (Germany / EMEA remote): 5 merged PRs, CI eval gates, PostgreSQL RLS, MCP & CUDA.",
             lang: "en",
             index: true,
             jsonLd: profilePageLd("en"),
@@ -91,7 +91,7 @@ function metaFor(route: Route): PageMeta {
             title:
               "Zuhal Karadavut (Zuhal Sicim): KI- / ML-Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
             description:
-              "KI-/ML-Engineer in Marburg (Deutschland/EMEA-Remote): Fixes in llama.cpp, SciPy, PhiFlow und ClickHouse gemerged, 4-Bit-LLM-Evals auf 1.034 Fragen, Simulatoren.",
+              "KI-/ML-Engineer (Deutschland/EMEA-Remote): 5 gemergte PRs, CI-Eval-Gates, PostgreSQL RLS, MCP & CUDA.",
             lang: "de",
             index: true,
             jsonLd: profilePageLd("de"),

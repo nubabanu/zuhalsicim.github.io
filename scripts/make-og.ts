@@ -103,14 +103,14 @@ const html = `<!doctype html>
       }
       .rows {
         display: grid;
-        grid-template-columns: 215px 1fr;
-        row-gap: 23px;
-        column-gap: 18px;
+        grid-template-columns: 220px 1fr;
+        row-gap: 22px;
+        column-gap: 20px;
         align-items: baseline;
       }
       .metric {
         font-family: "IBM Plex Mono", monospace;
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 400;
         color: #2340c4;
       }
@@ -119,7 +119,7 @@ const html = `<!doctype html>
       }
       .desc {
         font-size: 21.5px;
-        line-height: 1.3;
+        line-height: 1.32;
         color: #16181b;
       }
       .mono-inline {
@@ -160,13 +160,13 @@ const html = `<!doctype html>
         <div class="divider"></div>
         <div class="rows">
           <div class="metric metric-ok">● 5 merged PRs</div>
-          <div class="desc"><span class="mono-inline">llama.cpp #33312 · SciPy #26906 · PhiFlow #219 · ClickHouse #275 · <span style="white-space: nowrap">solver-benchmark #691</span></span></div>
-          <div class="metric">1,289 GB/s int4</div>
-          <div class="desc">3.57x over fp16 cuBLAS on Blackwell · Scientia Finita (55 Lean 4 proofs)</div>
-          <div class="metric">82 A100 runs</div>
-          <div class="desc">vLLM speculative decoding up to 128 in flight · 1,034 / 1,034 lossless SQL</div>
-          <div class="metric">3.2 points</div>
-          <div class="desc">4-bit SQL accuracy loss on 1,034 Spider questions (<span class="mono-inline">p &lt; 0.001</span> · Zenodo DOI)</div>
+          <div class="desc"><span class="mono-inline">llama.cpp · SciPy · PhiFlow · ClickHouse · solver-benchmark</span></div>
+          <div class="metric">Evals &amp; SQL</div>
+          <div class="desc">Proved small evals miss silent 4-bit SQL loss and shipped a statistical CI gate on GitHub Marketplace.</div>
+          <div class="metric">Security &amp; MCP</div>
+          <div class="desc">Blocked every cross-tenant leak with PostgreSQL RLS + Keycloak and published gated MCP agent tools.</div>
+          <div class="metric">GPU &amp; Inference</div>
+          <div class="desc">Wrote a 4-bit CUDA kernel (3.57x over cuBLAS) and run self-hosted vLLM on Kubernetes in production.</div>
         </div>
       </div>
       <div class="foot">
