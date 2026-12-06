@@ -29,7 +29,10 @@ function personLd(lang: Lang) {
     familyName: "Karadavut",
     // Birth name, full combined name and all handles, so any exact-match query finds the same person.
     alternateName: ALTERNATE_NAMES,
-    jobTitle: lang === "de" ? "AI / ML Engineer" : "AI / ML engineer",
+    jobTitle:
+      lang === "de"
+        ? "Informatikerin & Softwareentwicklerin"
+        : "Computer Scientist & Software Engineer",
     // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
     description: lang === "de" ? ABOUT_DE : ABOUT,
     image: `${SITE_URL}/portrait.jpg`,
@@ -39,26 +42,29 @@ function personLd(lang: Lang) {
     alumniOf: { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
     knowsLanguage: ["de", "en", "tr"],
     knowsAbout: [
-      "LLM inference",
-      "Speculative decoding",
-      "CUDA",
-      "LLM evaluation",
-      "Quantization",
-      "llama.cpp",
-      "vLLM",
-      "Model Context Protocol",
-      "Retrieval-augmented generation",
-      "FastAPI",
-      "PostgreSQL",
-      "PyTorch",
-      "JAX",
-      "Kubernetes",
+      "AI for Science",
       "Scientific computing",
       "Numerical simulation",
-      "Statistics for model comparison",
+      "Formal verification",
       "Lean 4",
+      "NVIDIA Warp",
+      "WebGPU",
       "Rust",
       "Python",
+      "PyTorch",
+      "JAX",
+      "PostgreSQL",
+      "FastAPI",
+      "Kubernetes",
+      "Statistics for model comparison",
+      "Model Context Protocol",
+      "CUDA",
+      "Quantization",
+      "Speculative decoding",
+      "LLM evaluation",
+      "LLM inference",
+      "llama.cpp",
+      "vLLM",
       "TypeScript",
       "React",
     ],
@@ -83,18 +89,18 @@ function metaFor(route: Route): PageMeta {
       return route.lang === "en"
         ? {
             title:
-              "Zuhal Karadavut (Zuhal Sicim): AI / ML engineer for LLM inference, evaluation and scientific computing",
+              "Zuhal Karadavut (Zuhal Sicim): AI for Science, numerical solvers and formal verification",
             description:
-              "AI/ML engineer (Germany / EMEA remote): 5 merged PRs, evals, cybersecurity, CUDA, MCP & scientific computing.",
+              "Computer scientist and software engineer in Germany: AI for Science, numerical solvers, formal verification, and merged fixes in SciPy and PhiFlow.",
             lang: "en",
             index: true,
             jsonLd: profilePageLd("en"),
           }
         : {
             title:
-              "Zuhal Karadavut (Zuhal Sicim): KI- / ML-Engineer für LLM-Inferenz, Evaluation und wissenschaftliches Rechnen",
+              "Zuhal Karadavut (Zuhal Sicim): AI for Science, numerische Solver und formale Verifikation",
             description:
-              "KI-/ML-Engineer (Deutschland/EMEA-Remote): 5 gemergte PRs, Evals, Cybersecurity, CUDA, MCP & Scientific Computing.",
+              "Informatikerin und Softwareentwicklerin in Deutschland: AI for Science, numerische Solver, formale Verifikation und gemergte Fixes in SciPy und PhiFlow.",
             lang: "de",
             index: true,
             jsonLd: profilePageLd("de"),
@@ -122,9 +128,9 @@ function metaFor(route: Route): PageMeta {
     }
     case "alias":
       return {
-        title: `Zuhal Karadavut (@${route.slug}): AI / ML engineer portfolio and proof`,
+        title: `Zuhal Karadavut (@${route.slug}): AI for Science and scientific software portfolio`,
         description: clipDescription(
-          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): AI/ML engineer with fixes merged into llama.cpp, SciPy, PhiFlow and ClickHouse, open to Germany/EMEA remote.`,
+          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): computer scientist and software engineer in Germany with fixes merged into SciPy, PhiFlow, solver-benchmark, ClickHouse, and llama.cpp.`,
         ),
         lang: "en",
         index: true,
@@ -193,7 +199,7 @@ export function Head({ route }: { route: Route }) {
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content={`${PERSON.name} (Zuhal Sicim), AI / ML engineer, with checkable results`}
+        content={`${PERSON.name} (Zuhal Sicim), computer scientist and software engineer, with checkable results`}
       />
       <meta property="og:locale" content={meta.lang === "de" ? "de_DE" : "en_GB"} />
       {isHome && (
