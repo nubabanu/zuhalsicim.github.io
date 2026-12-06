@@ -88,7 +88,7 @@ const html = `<!doctype html>
       .role {
         margin-top: 12px;
         font-family: "IBM Plex Mono", monospace;
-        font-size: 16.2px;
+        font-size: 14.8px;
         color: #16181b;
       }
       .portrait {
@@ -156,25 +156,25 @@ const html = `<!doctype html>
               <h1>Zuhal Karadavut</h1>
               <span class="nee">née Sicim · @zuhalsicim</span>
             </div>
-            <p class="role">AI/ML Engineer: LLM inference, evaluation, cybersecurity, CUDA, MCP, scientific computing</p>
+            <p class="role">Computer Scientist &amp; Software Engineer: AI for Science, numerical solvers, formal verification</p>
           </div>
           <img class="portrait" src="${portrait}" alt="Portrait of Zuhal Karadavut" />
         </div>
         <div class="divider"></div>
         <div class="rows">
-          <div class="metric metric-ok">● 5 merged PRs</div>
-          <div class="desc"><span class="mono-inline">llama.cpp · SciPy · PhiFlow · ClickHouse · solver-benchmark</span></div>
-          <div class="metric">Evals &amp; SQL</div>
-          <div class="desc">Proved small evals miss silent 4-bit SQL loss and shipped a statistical CI gate on GitHub Marketplace.</div>
-          <div class="metric">Cybersecurity &amp; MCP</div>
-          <div class="desc">Blocked every cross-tenant leak with PostgreSQL RLS + Keycloak and published gated MCP agent tools.</div>
-          <div class="metric">GPU &amp; Science</div>
-          <div class="desc">Wrote a 4-bit CUDA kernel (3.57x over fp16 cuBLAS), run vLLM on Kubernetes, and build scientific computing software.</div>
+          <div class="metric metric-ok">● Upstream OSS</div>
+          <div class="desc"><span class="mono-inline">SciPy · PhiFlow (TUM) · solver-benchmark · ClickHouse · NVIDIA/warp</span></div>
+          <div class="metric">Physics &amp; Solvers</div>
+          <div class="desc">2D lattice-Boltzmann fluid solver on Warp and WebGPU, float32 climate stencil analysis, and a conservation-gated neural thermal surrogate.</div>
+          <div class="metric">Formal &amp; Security</div>
+          <div class="desc">Constructive Lean 4 proofs paired with a bit-parallel Rust engine, plus PostgreSQL row-level security and schema-grounded tool pipelines.</div>
+          <div class="metric">Production &amp; Bio</div>
+          <div class="desc">Production Python backend engineering (FastAPI, PostgreSQL, Kubernetes) and a clinical Text-to-SQL thesis on the MIMIC-IV dataset.</div>
         </div>
       </div>
       <div class="foot">
         <span class="domain">zuhalsicimkaradavut.com</span>
-        <span class="avail">Germany / EMEA Remote · Senior AI / ML Roles</span>
+        <span class="avail">Marburg, Germany · Scientific Software &amp; Research Engineering</span>
       </div>
     </div>
   </body>
