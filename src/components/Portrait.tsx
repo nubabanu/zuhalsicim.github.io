@@ -12,8 +12,8 @@ export function Portrait({ lang }: { lang: Lang }) {
         className="portrait"
         src="/portrait.jpg"
         alt={STRINGS[lang].portraitAlt}
-        width={112}
-        height={112}
+        width={160}
+        height={160}
         decoding="async"
       />
     </picture>
