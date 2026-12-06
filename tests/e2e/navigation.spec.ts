@@ -38,7 +38,7 @@ test("a project page answers its question with proof and how to reproduce it", a
     "https://github.com/zuhalsicim/cooling-surrogate/actions/runs/46297974432",
   );
   await page.getByRole("link", { name: /Next/ }).click();
-  await expect(page).toHaveURL(/\/projects\/mixed-precision-stencils\/$/);
+  await expect(page).toHaveURL(/\/projects\/differentiable-optics\/$/);
 });
 
 test("the chosen theme survives a reload", async ({ page }) => {
