@@ -6,6 +6,7 @@ import { Layout } from "../components/Layout.tsx";
 import { Island } from "../components/Island.tsx";
 import { Portrait } from "../components/Portrait.tsx";
 import { ProfileItems, PublishedItems } from "../components/ProfileLinks.tsx";
+import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS } from "../data/open-source.ts";
@@ -30,21 +31,32 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   const t = STRINGS[lang];
   return (
     <li className="card reveal">
-      <h4>
-        <a href={`/projects/${project.slug}/`}>{project.slug}</a>
-      </h4>
-      <p>
-        <ClaimText claim={project.summary[lang]} sources={project.sources} />
-      </p>
-      <p className="card-links">
-        <a href={`/projects/${project.slug}/`} hrefLang="en">
-          {t.readProject}
-        </a>
-        {project.liveUrl && (
-          <a href={project.liveUrl}>{project.liveLabel?.[lang] ?? project.slug}</a>
-        )}
-        <a href={`https://github.com/zuhalsicim/${project.slug}`}>{t.code}</a>
-      </p>
+      <a
+        className="card-visual"
+        href={`/projects/${project.slug}/`}
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <ProjectVisual slug={project.slug} />
+      </a>
+      <div className="card-body">
+        <p className="card-slug">{project.slug}</p>
+        <h4>
+          <a href={`/projects/${project.slug}/`}>{project.hook[lang]}</a>
+        </h4>
+        <p className="card-summary">
+          <ClaimText claim={project.summary[lang]} sources={project.sources} />
+        </p>
+        <p className="card-links">
+          <a href={`/projects/${project.slug}/`} hrefLang="en">
+            {t.readProject}
+          </a>
+          {project.liveUrl && (
+            <a href={project.liveUrl}>{project.liveLabel?.[lang] ?? project.slug}</a>
+          )}
+          <a href={`https://github.com/zuhalsicim/${project.slug}`}>{t.code}</a>
+        </p>
+      </div>
     </li>
   );
 }

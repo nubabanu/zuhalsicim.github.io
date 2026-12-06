@@ -11,6 +11,10 @@ export const gpuFleetScheduling: Project = {
   slug: repo,
   area: "science",
   commit,
+  hook: {
+    en: "A 53 % scheduler speedup that vanished in real trace data",
+    de: "Ein 53-%-Scheduler-Gewinn, der im echten Trace verschwand",
+  },
   summary: {
     en: "Replaying Alibaba's GPU cluster trace in a simulator first checked against queueing theory: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} at benchmark GPU speeds, a few percent at the speeds the trace's own repeated jobs show.",
     de: "Replay des GPU-Cluster-Traces von Alibaba in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit bei Benchmark-Geschwindigkeiten um {53 %|main}, bei den Geschwindigkeiten, die wiederholte Jobs im Trace selbst zeigen, um wenige Prozent.",

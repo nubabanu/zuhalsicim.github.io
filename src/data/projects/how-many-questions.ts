@@ -11,6 +11,10 @@ export const howManyQuestions: Project = {
   slug: repo,
   area: "llm",
   commit,
+  hook: {
+    en: "Why a 200-question eval misses real model regressions",
+    de: "Warum eine 200-Fragen-Eval echte Regressionen übersieht",
+  },
   summary: {
     en: "How many questions an eval needs to see a loss, by the exact sign test. A {200-question|readme} run sees the 4-bit loss of sql-under-compression with a chance of {26.9 %|readme}; {668 questions|readme} give {80 %|readme}.",
     de: "Wie viele Fragen eine Evaluation braucht, um mit dem exakten Vorzeichentest einen Verlust zu sehen. Ein Lauf mit {200 Fragen|readme} sieht den 4-Bit-Verlust aus sql-under-compression mit einer Wahrscheinlichkeit von {26,9 %|readme}, einer mit {668 Fragen|readme} mit {80 %|readme}.",

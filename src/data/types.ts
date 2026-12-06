@@ -89,6 +89,8 @@ export interface Project {
   readonly area: "llm" | "science";
   /** The commit every results link on the page points at. */
   readonly commit: string;
+  /** Short, concrete headline highlighting why the experiment matters and its surprising outcome. */
+  readonly hook: Localized<string>;
   readonly summary: Localized<Claim>;
   readonly question: Claim;
   readonly answer: Claim;

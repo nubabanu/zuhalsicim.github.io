@@ -11,6 +11,10 @@ export const cancelBeforeSynthesis: Project = {
   slug: repo,
   area: "science",
   commit,
+  hook: {
+    en: "Why Qiskit keeps redundant quantum gates alive",
+    de: "Warum Qiskit redundante Quantengatter stehen lässt",
+  },
   summary: {
     en: "An exact Qiskit cancellation pass before multi-controlled gates are split: on {209|mqt} MQT Bench circuits it changes almost nothing ({0.07 %|mqt}), while on lowered compute-use-uncompute conditionals it cuts two-qubit gates by up to {62.7 %|lowered}.",
     de: "Ein exakter Qiskit-Pass vor dem Zerlegen mehrfach gesteuerter Gatter: Auf {209|mqt} MQT-Bench-Schaltungen ändert er fast nichts ({0,07 %|mqt}), bei einzeln gelowerten Compute-Use-Uncompute-Bedingungen spart er bis zu {62,7 %|lowered} Zwei-Qubit-Gatter.",

@@ -11,6 +11,10 @@ export const specDecodeUnderLoad: Project = {
   slug: repo,
   area: "llm",
   commit,
+  hook: {
+    en: "The exact load where speculative decoding stops paying",
+    de: "Die genaue Last, ab der spekulatives Dekodieren bremst",
+  },
   summary: {
     en: "When speculative decoding stops paying under vLLM load on an A100: EAGLE-3 doubles single-stream speed ({2.03 times|tables}) and stays ahead to {112|tables} requests in flight, while a standalone Qwen3-0.6B draft model slows every run.",
     de: "Wann sich spekulatives Dekodieren unter vLLM-Last auf einer A100 nicht mehr lohnt: EAGLE-3 verdoppelt den Einzelstrom ({2,03-mal|tables}) und bleibt bis {112|tables} parallele Anfragen schneller, während ein eigenständiges Qwen3-0.6B-Draft-Modell jeden Lauf bremst.",

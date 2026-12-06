@@ -11,6 +11,10 @@ export const differentiableOptics: Project = {
   slug: repo,
   area: "science",
   commit,
+  hook: {
+    en: "Shaping laser light with automatic differentiation",
+    de: "Laserlicht formen mit automatischer Differentiation",
+  },
   summary: {
     en: "Wave propagation in JAX that matches the exact Gaussian beam to {8.43e-16|verification} in float64, then designs phase masks by gradient.",
     de: "Wellenausbreitung in JAX, die den exakten Gauß-Strahl in float64 auf {8,43e-16|verification} trifft und dann Phasenmasken per Gradient entwirft.",

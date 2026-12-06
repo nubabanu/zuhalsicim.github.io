@@ -35,6 +35,9 @@
   #summary,
   .footer-handles,
   .chart,
+  .card-visual,
+  .card-slug,
+  .project-visual,
   .live,
   .proof,
   .card-links,
@@ -163,9 +166,15 @@
     content: ": ";
   }
 
-  .card > p:not(.card-links) {
+  .card-body {
+    display: inline;
+    padding: 0;
+  }
+
+  .card-summary {
     display: inline;
     margin: 0;
+    color: inherit;
   }
 
   .oss th,

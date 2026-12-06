@@ -11,6 +11,10 @@ export const releaseGate: Project = {
   slug: repo,
   area: "llm",
   commit,
+  hook: {
+    en: "Teaching a release gate to say cannot tell",
+    de: "Ein Release-Gate, das „nicht entscheidbar“ sagt",
+  },
   summary: {
     en: "Ship, hold or cannot tell for a model release, with the statistics behind each answer. FastAPI and React, {134 tests|ci} in CI.",
     de: "Freigeben, zurückhalten oder „nicht entscheidbar“ für ein Modell-Release, mit der Statistik hinter jeder Antwort. FastAPI und React, {134 Tests|ci} in der CI.",

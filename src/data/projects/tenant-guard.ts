@@ -11,6 +11,10 @@ export const tenantGuard: Project = {
   slug: repo,
   area: "llm",
   commit,
+  hook: {
+    en: "Attacking my own multi-tenant API 252 times",
+    de: "252 Angriffe auf die eigene Multi-Tenant-API",
+  },
   summary: {
     en: "Multi-tenancy and OIDC auth for FastAPI. With PostgreSQL row-level security, {0 of 252|isolation} cross-tenant attempts got through.",
     de: "Mandantentrennung und OIDC-Authentifizierung für FastAPI. Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Versuchen durch.",

@@ -11,6 +11,10 @@ export const int4GemvCuda: Project = {
   slug: repo,
   area: "science",
   commit,
+  hook: {
+    en: "Streaming 4-bit weights near Blackwell's DRAM ceiling",
+    de: "4-Bit-Gewichte nahe am DRAM-Limit von Blackwell",
+  },
   summary: {
     en: "Hand-written CUDA 4-bit GEMV kernel for single-token decode: {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS on RTX PRO 6000 Blackwell, matching PyTorch tinygemm with {10 times|blackwell} lower numerical error.",
     de: "Handgeschriebener CUDA-4-Bit-GEMV-Kernel für Einzel-Token-Decode: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS auf RTX PRO 6000 Blackwell, auf Augenhöhe mit PyTorch tinygemm bei {10-mal|blackwell} kleinerem Rechenfehler.",

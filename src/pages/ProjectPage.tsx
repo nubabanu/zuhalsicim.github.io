@@ -5,6 +5,7 @@ import { ClaimText } from "../components/ClaimText.tsx";
 import { Chart } from "../components/Chart.tsx";
 import { Island } from "../components/Island.tsx";
 import { Layout } from "../components/Layout.tsx";
+import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { RESULTS_API } from "../config.ts";
 import { repoUrl } from "../data/github.ts";
 import { PROJECTS, doiUrl } from "../data/projects.ts";
@@ -34,10 +35,13 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
       <article className="project">
         <header className="project-head">
           <p className="kicker">
-            {project.area === "llm" ? STRINGS.en.areaLlm : STRINGS.en.areaScience}
+            {project.area === "llm" ? STRINGS.en.areaLlm : STRINGS.en.areaScience} · {slug}
           </p>
-          <h1>{slug}</h1>
+          <h1>{project.hook.en}</h1>
           <p className="question">{project.question}</p>
+          <div className="project-visual">
+            <ProjectVisual slug={slug} />
+          </div>
         </header>
 
         <section aria-labelledby="answer">

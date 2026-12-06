@@ -59,6 +59,8 @@
   --hair: #dcd9d0;
   --accent: #2340c4;
   --ok: #1d6b3c;
+  --warn: #c43d2b;
+  --amber: #a8640a;
   /* The automaton band: navy to cobalt, its label light on navy, in both themes. */
   --band-from: #0c1b58;
   --band-to: #2340c4;
@@ -89,6 +91,8 @@
     --hair: #2a2e35;
     --accent: #8ea2ff;
     --ok: #7fd4a0;
+    --warn: #ff8a75;
+    --amber: #f0b35c;
     --band-from: #070f36;
     --band-to: #1b3198;
   }
@@ -104,6 +108,8 @@
   --hair: #2a2e35;
   --accent: #8ea2ff;
   --ok: #7fd4a0;
+  --warn: #ff8a75;
+  --amber: #f0b35c;
   --band-from: #070f36;
   --band-to: #1b3198;
 }
