@@ -405,6 +405,16 @@ transitive packages of `@lhci/cli` to patched versions, because fixing known adv
 the waiting rule. The lockfile is committed and `npm audit` is clean, including development tools.
 The ESLint 10 and Node 26 update of 30 November used `--before=2026-11-24`, the same seven days.
 
+On 6 December Dependabot reported glob (GHSA-c6wh-w8c3-cv3g, fixed only in 14.0.6) and opened no pull
+request. The copy it meant was glob 7.2.3, three levels below `@lhci/cli`: its newest release still
+asks for chrome-launcher 0.13, which deletes its temporary profile with rimraf 3, and rimraf 3 needs
+glob 7, a line the fix was not ported to. `overrides` now gives `@lhci/cli` chrome-launcher 1.2.3, the
+version Lighthouse itself had already installed. It deletes the profile with Node's own `fs.rmSync`,
+so rimraf, glob 7 and eleven more packages left the lockfile. `@lhci/cli` uses the launcher for one
+call, `Launcher.getInstallations()`, which 1.2.3 still has, and the Lighthouse job in CI runs on it.
+Rejected: dismissing the alert as unreachable. The advisory is about glob's `ignore` option, which
+rimraf 3 does not set by itself, so that may be true today, and nobody would check it again.
+
 ## Tests and CI
 
 ### Vitest and Testing Library for units, Playwright for browsers

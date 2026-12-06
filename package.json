@@ -52,6 +52,9 @@
   "overrides": {
     "eslint-plugin-jsx-a11y-x": {
       "minimatch": "^11.0.9"
+    },
+    "@lhci/cli": {
+      "chrome-launcher": "^1.2.3"
     }
   }
 }
