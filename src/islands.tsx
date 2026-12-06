@@ -6,6 +6,7 @@ import { Automaton } from "./components/Automaton.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LiveResults } from "./components/LiveResults.tsx";
 import { PaletteLauncher } from "./components/PaletteLauncher.tsx";
+import { SidebarLauncher } from "./components/SidebarLauncher.tsx";
 import { ThemeSwitch } from "./components/ThemeSwitch.tsx";
 import type { Lang } from "./data/types.ts";
 
@@ -18,6 +19,7 @@ export const ISLANDS = {
   hero: Hero,
   live: LiveResults,
   palette: PaletteLauncher,
+  sidebar: SidebarLauncher,
   theme: ThemeSwitch,
 } as const satisfies Record<string, ComponentType<{ lang: Lang }>>;
 

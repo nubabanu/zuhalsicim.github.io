@@ -14,6 +14,7 @@ test("without JavaScript the whole page is readable and nothing is hidden", asyn
   await expect(page.locator(".automaton-poster")).toBeVisible();
   await expect(page.locator(".automaton canvas")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Jump to/ })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeHidden();
   await expect(page.locator(".segmented")).toBeHidden();
 });
 

@@ -7,7 +7,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -86,7 +86,7 @@ html:not(.js) .needs-js {
   position: absolute;
   left: var(--gutter);
   top: -3rem;
-  z-index: 10;
+  z-index: 40;
   padding: 0.5rem 0.9rem;
   background: var(--ink);
   color: var(--bg);

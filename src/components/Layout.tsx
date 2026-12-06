@@ -28,6 +28,7 @@ export function Layout({ lang, otherLanguage, children }: Props) {
         {t.skip}
       </a>
       <header className="topbar">
+        <Island name="sidebar" lang={lang} />
         <a className="wordmark" href={home}>
           {PERSON.name}
         </a>

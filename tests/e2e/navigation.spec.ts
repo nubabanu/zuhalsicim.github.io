@@ -49,3 +49,38 @@ test("the chosen theme survives a reload", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
 });
+
+test("the sidebar menu opens, navigates to a section, and closes cleanly", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open navigation menu" });
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+
+  const drawer = page.getByRole("dialog", { name: "Navigation" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("link", { name: "Projects" })).toBeVisible();
+
+  await drawer.getByRole("link", { name: "Open source" }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page).toHaveURL(/#open-source$/);
+
+  await trigger.click();
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole("button", { name: "Close navigation menu" }).click();
+  await expect(drawer).toBeHidden();
+});
+
+test("the sidebar menu highlights Projects on a project page and jumps back home", async ({
+  page,
+}) => {
+  await page.goto("/projects/cooling-surrogate/");
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  const drawer = page.getByRole("dialog", { name: "Navigation" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("link", { name: "Projects" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  await drawer.getByRole("link", { name: "Production work" }).click();
+  await expect(page).toHaveURL(/\/#work$/);
+});

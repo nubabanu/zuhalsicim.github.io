@@ -40,6 +40,33 @@
     transform: translateY(-2px);
   }
 
+  /* The sidebar slides in from the left; display and overlay keep it on screen while it does. */
+  .drawer {
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  .drawer::backdrop {
+    transition:
+      opacity 0.22s ease,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+
+    .drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
   /* The palette drops in when it opens; display and overlay keep it on screen while it does. */
   .palette {
     transition:
