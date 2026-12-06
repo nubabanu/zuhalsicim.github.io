@@ -91,6 +91,8 @@ export interface Project {
   readonly commit: string;
   /** Short, concrete headline highlighting why the experiment matters and its surprising outcome. */
   readonly hook: Localized<string>;
+  /** Crisp 2-second punchline badge shown on the thumbnail corner. */
+  readonly badge: Localized<string>;
   readonly summary: Localized<Claim>;
   readonly question: Claim;
   readonly answer: Claim;

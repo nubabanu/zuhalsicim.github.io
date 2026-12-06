@@ -14,9 +14,10 @@ export const tunnelTaught: Project = {
   liveUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
   liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal" },
   hook: {
-    en: "AI models inside a real fluid wind tunnel",
-    de: "KI-Modelle in einem echten Strömungs-Windkanal",
+    en: "Put 23 AI models in a real wind tunnel. Most got lucky once, then fell apart.",
+    de: "23 KI-Modelle im echten Windkanal. Die meisten hatten einmal Glück und brachen dann ein.",
   },
+  badge: { en: "drag 1.519 → 1.104", de: "Widerstand 1,519 → 1,104" },
   summary: {
     en: "A 2D lattice-Boltzmann wind tunnel in Python/NVIDIA Warp and browser WebGPU scoring aerodynamic fairings from {23|board} AI designers: single attempts ranked shapes rather than models, web and code tools did not beat plain text, and sub-cell grid averaging kept a {2,048|curse}-run optimiser from cheating the coarse grid.",
     de: "Ein 2D-Lattice-Boltzmann-Windkanal in Python/NVIDIA Warp und WebGPU im Browser bewertet Verkleidungen von {23|board} KI-Designern: Einzelversuche ordneten eher Formen als Modelle ein, Web- und Code-Tools schlugen reinen Text nicht, und Subzell-Mittelung verhinderte, dass ein Optimierer mit {2.048|curse} Läufen das grobe Gitter ausnutzte.",

@@ -37,7 +37,7 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
         aria-hidden="true"
         tabIndex={-1}
       >
-        <ProjectVisual slug={project.slug} />
+        <ProjectVisual slug={project.slug} badge={project.badge[lang]} />
       </a>
       <div className="card-body">
         <p className="card-slug">{project.slug}</p>

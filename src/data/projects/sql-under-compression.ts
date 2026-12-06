@@ -27,9 +27,10 @@ export const sqlUnderCompression: Project = {
   area: "llm",
   commit,
   hook: {
-    en: "4-bit quantization breaks SQL and uses more RAM than 5-bit",
-    de: "4-Bit-Quantisierung bricht SQL und braucht mehr RAM als 5-Bit",
+    en: "Shrinking an SQL model to 4-bit drops accuracy and surprisingly uses more RAM than 5-bit.",
+    de: "4-Bit-Quantisierung kostet SQL-Antworten und braucht überraschend mehr RAM als 5 Bit.",
   },
+  badge: { en: "q4 > q5 RAM", de: "q4 > q5 RAM" },
   summary: {
     en: "One small code model at four llama.cpp precisions on {1,034|full} Spider questions. 4-bit costs {3.2 points|accuracyRun}; 8-bit costs nothing this run can see.",
     de: "Ein kleines Code-Modell in vier llama.cpp-Präzisionen auf {1.034|full} Spider-Fragen. 4-Bit kostet {3,2 Punkte|accuracyRun}, 8-Bit nichts, was dieser Lauf sehen kann.",

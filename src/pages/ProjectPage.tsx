@@ -40,7 +40,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
           <h1>{project.hook.en}</h1>
           <p className="question">{project.question}</p>
           <div className="project-visual">
-            <ProjectVisual slug={slug} />
+            <ProjectVisual slug={slug} badge={project.badge.en} eager />
           </div>
         </header>
 

@@ -12,9 +12,10 @@ export const tableAwareChunking: Project = {
   area: "llm",
   commit,
   hook: {
-    en: "Why slicing financial tables in half breaks RAG",
-    de: "Warum zerschnittene Finanztabellen RAG verschlechtern",
+    en: "Slicing financial tables in half blinds RAG search. Keeping headers intact adds 11.7 points.",
+    de: "Zerschnittene Finanztabellen machen RAG blind. Ganze Köpfe bringen plus 11,7 Punkte.",
   },
+  badge: { en: "+11.7 recall@5", de: "+11,7 recall@5" },
   summary: {
     en: "Keeping tables whole when chunking finds the evidence more often: {+11.7|cmp} recall@5 points at the smaller chunk size, on {1,147|cmp} FinQA questions.",
     de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+11,7|cmp} Punkte recall@5 bei der kleineren Chunk-Größe, auf {1.147|cmp} FinQA-Fragen.",

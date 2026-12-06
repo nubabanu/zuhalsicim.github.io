@@ -40,6 +40,14 @@
     transform: translateY(-2px);
   }
 
+  .card .pv-img {
+    transition: transform 0.35s ease;
+  }
+
+  .card:hover .pv-img {
+    transform: scale(1.03);
+  }
+
   /* The sidebar slides in from the left; display and overlay keep it on screen while it does. */
   .drawer {
     transition:

@@ -12,9 +12,10 @@ export const mixedPrecisionStencils: Project = {
   area: "science",
   commit,
   hook: {
-    en: "When float32 quietly erases most climate updates",
-    de: "Wenn float32 still die meisten Klima-Updates auslöscht",
+    en: "A huge baseline hides tiny steps: float32 quietly erased 84.5 % of climate updates.",
+    de: "Ein großer Hintergrund verschluckt kleine Schritte: float32 löschte 84,5 % der Klima-Updates.",
   },
+  badge: { en: "84.5 % erased → fixed", de: "84,5 % gelöscht → behoben" },
   summary: {
     en: "Where float32 is safe in a climate-model-style stencil: it rounds away {84.5 %|diffusion} of the updates of a small perturbation on {288 K|diffusion}; storing the deviation instead fixes it.",
     de: "Wo float32 in einer Schablone wie im Klimamodell sicher ist: Es rundet {84,5 %|diffusion} der Updates einer kleinen Störung auf {288 K|diffusion} weg; die Abweichung zu speichern behebt das.",

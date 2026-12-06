@@ -12,9 +12,10 @@ export const coolingSurrogate: Project = {
   area: "science",
   commit,
   hook: {
-    en: "Passing accuracy tests while breaking physics",
-    de: "Genauigkeitstests bestehen und trotzdem Physik verletzen",
+    en: "The compressed AI passed every accuracy test, then broke the laws of physics 749 times.",
+    de: "Die komprimierte KI bestand jeden Genauigkeitstest und brach 749-mal die Physik.",
   },
+  badge: { en: "749 / 1,000 blocked", de: "749 / 1.000 gestoppt" },
   summary: {
     en: "A neural surrogate for a cooling solver I verified against the exact solution: {0.055 %|evaluation} mean error at {1,266 times|speed} the speed, behind a physics-checked release gate.",
     de: "Ein neuronales Surrogat für einen Abkühl-Solver, den ich gegen die exakte Lösung geprüft habe: {0,055 %|evaluation} mittlerer Fehler bei {1.266-facher|speed} Geschwindigkeit, hinter einem Release-Gate mit Physik-Checks.",
