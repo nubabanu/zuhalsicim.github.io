@@ -27,32 +27,69 @@ const sfWeb = "925605f63f2c7ee400a863986ece39faa823323e";
 
 export const RESULTS: readonly Result[] = [
   {
-    id: "spec-decode",
+    id: "scientia-finita",
     claim: {
-      en: "Across {82|summary} vLLM 0.33.0 runs of Qwen3-8B on an NVIDIA A100 ({40 GB|env}), BF16 EAGLE-3 ({3|tables} draft tokens) reaches {2.03 times|tables} single-stream output speed on MT-Bench ({154 against 76 tokens/s|tables}) and pays up to {112|tables} requests in flight; {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}). A Qwen3-0.6B draft model slows every load ({0.39 to 0.94 times|tables}) despite the longest accepted drafts ({3.22 tokens/step|tables}), and VLLM_BATCH_INVARIANT=1 keeps EAGLE-3 token-identical on {1,034 of 1,034|tables} Spider SQL prompts ({1.56 times|tables} faster at load {8|tables}).",
-      de: "Über {82|summary} Läufe mit vLLM 0.33.0 und Qwen3-8B auf einer NVIDIA A100 ({40 GB|env}) erreicht BF16-EAGLE-3 ({3|tables} Entwurfs-Tokens) auf MT-Bench im Einzelstrom das {2,03-Fache|tables} ({154 gegenüber 76 Tokens/s|tables}) und lohnt sich bis {112|tables} parallele Anfragen; {1|tables} Entwurfs-Token gewinnt noch bei Last {128|tables} ({5.011 gegenüber 4.722 Tokens/s|tables}). Ein Qwen3-0.6B-Entwurfsmodell bremst jede Last ({0,39- bis 0,94-mal|tables}) trotz längster akzeptierter Entwürfe ({3,22 Tokens/Schritt|tables}), und mit VLLM_BATCH_INVARIANT=1 bleibt EAGLE-3 auf {1.034 von 1.034|tables} Spider-SQL-Fragen tokenidentisch ({1,56-mal|tables} schneller bei Last {8|tables}).",
+      en: "Independent finite-state and low-level systems experiments (Scientia Finita): constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), a safe Rust SWAR reversible cellular automaton ({182.11 Gcells/s|automata}, {0.0 bits|automata} loss in 2D HppGas), and NVIDIA L4 ({24 GB|l4}) GPU kernels streaming the {28,672 by 8,192|l4} Llama-{70|l4}B gate in int4 at {251.14 GB/s|l4} ({3.69 times|l4} faster than f16) with mixed-precision CG at {2.37e-11|l4} error.",
+      de: "Eigenständige System- und Verifikationsexperimente zu endlichen Zuständen (Scientia Finita): konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), ein sicherer reversibler Rust-SWAR-Zellularautomat ({182,11 Gcells/s|automata}, {0,0 Bits|automata} Verlust in 2D-HppGas) sowie NVIDIA-L4-GPU-Kernels ({24 GB|l4}), die das {28.672 mal 8.192|l4} Llama-{70|l4}B-Gatter in int4 mit {251,14 GB/s|l4} ({3,69-mal|l4} schneller als f16) streamen und mit gemischtgenauem CG {2,37e-11|l4} Fehler erreichen.",
     },
     sources: {
-      ...PROJECTS["spec-decode-under-load"].sources,
+      proofs: {
+        label: "Scientia-finita/proofs",
+        url: `https://github.com/Scientia-finita/proofs/blob/${sfProofs}/results/lean_certificates.json`,
+      },
+      automata: {
+        label: "automata_thermodynamics.json",
+        url: `https://github.com/Scientia-finita/automata/blob/${sfAutomata}/results/automata_thermodynamics.json`,
+      },
+      l4: {
+        label: "l4_24gb_gpu_profile.json",
+        url: `https://github.com/Scientia-finita/physics/blob/${sfPhysics}/results/l4_24gb_gpu_profile.json`,
+      },
+      writeup: {
+        label: "technical write-up (PDF)",
+        url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
+      },
       dataset: {
         label: "dataset, Hugging Face",
-        url: "https://huggingface.co/datasets/ZuhalSicim/spec-decode-under-load",
+        url: "https://huggingface.co/datasets/ZuhalSicim/scientia-finita",
+      },
+      zenodo: {
+        label: "archived snapshot (Zenodo)",
+        url: "https://doi.org/10.5281/zenodo.24733980",
       },
     },
-    proof: ["tables", "summary", "env", "ci", "dataset"],
-    project: "spec-decode-under-load",
-    chart: true,
+    proof: ["proofs", "automata", "l4", "writeup", "dataset", "zenodo"],
   },
   {
-    id: "int4-gemv",
+    id: "cooling",
     claim: {
-      en: "My fused CUDA 4-bit GEMV kernel streams cold-L2 weights at {1,030 to 1,289 GB/s|blackwell} across 7B and 70B layer shapes at batch {1|blackwell} on an NVIDIA RTX PRO 6000 Blackwell ({1,598 GB/s|blackwell} peak, {1,530 GB/s|blackwell} plain-read ceiling): {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS, matching PyTorch's bfloat16 tinygemm with {10 times|blackwell} lower relative error ({2.16e-04 vs 2.14e-03|blackwell}) and staying ahead through batch {8|blackwell}. On a Tesla T4 it reaches {182 to 199 GB/s|t4} ({2.78 to 2.99 times|t4} over fp16 cuBLAS).",
-      de: "Mein fusionierter CUDA-4-Bit-GEMV-Kernel liest Cold-L2-Gewichte bei Batch {1|blackwell} auf einer NVIDIA RTX PRO 6000 Blackwell ({1.598 GB/s|blackwell} Spitze, {1.530 GB/s|blackwell} Lese-Obergrenze) über 7B- und 70B-Schichtgrößen mit {1.030 bis 1.289 GB/s|blackwell}: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS, auf Augenhöhe mit PyTorchs bfloat16-tinygemm bei {10-mal|blackwell} kleinerem relativem Fehler ({2,16e-04 gegenüber 2,14e-03|blackwell}) und vorn bis Batch {8|blackwell}. Auf einer Tesla T4 erreicht er {182 bis 199 GB/s|t4} ({2,78- bis 2,99-mal|t4} über fp16-cuBLAS).",
+      en: "A neural surrogate for a cooling solver I verified against the exact solution: {0.055 %|evaluation} mean cooling-time error, {1,266 times|speed} faster per request. My promotion gate blocked its int8 copy, which failed a physics check in {749 of 1,000|evaluation} test cases.",
+      de: "Ein neuronales Surrogat für einen Abkühl-Solver, den ich gegen die exakte Lösung geprüft habe: {0,055 %|evaluation} mittlerer Fehler der Kühlzeit, {1.266-mal|speed} schneller pro Anfrage. Mein Promotion-Gate hat die int8-Kopie blockiert, die in {749 von 1.000|evaluation} Testfällen einen Physik-Check verletzte.",
     },
-    sources: PROJECTS["int4-gemv-cuda"].sources,
-    proof: ["blackwell", "t4", "ci"],
-    project: "int4-gemv-cuda",
-    chart: true,
+    sources: PROJECTS["cooling-surrogate"].sources,
+    proof: ["evaluation", "speed", "gate"],
+    project: "cooling-surrogate",
+  },
+  {
+    id: "scipy",
+    claim: {
+      en: "My fix to SciPy's odeint was reviewed and merged on {30 November 2026|pr}. With full_output=True and an empty list of times it stopped with an error instead of returning empty arrays; now it returns them.",
+      de: "Mein Fix für odeint in SciPy wurde geprüft und am {30. November 2026|pr} gemerged. Mit full_output=True und einer leeren Liste von Zeitpunkten brach die Funktion mit einem Fehler ab, statt leere Arrays zurückzugeben; jetzt gibt sie diese zurück.",
+    },
+    sources: {
+      pr: { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906" },
+    },
+    proof: ["pr"],
+  },
+  {
+    id: "tenant-guard",
+    claim: {
+      en: "Tenant isolation: with PostgreSQL row-level security on, {0 of 252|isolation} cross-tenant reads and writes got through; with the app's query filter alone, {108|isolation} did. Real Keycloak tokens: {13 of 13|tokens} bad ones rejected, key rotation included.",
+      de: "Mandantentrennung: Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Lese- und Schreibversuchen durch, mit dem Query-Filter der App allein {108|isolation}. Echte Keycloak-Tokens: {13 von 13|tokens} ungültigen abgelehnt, Schlüsselrotation eingeschlossen.",
+    },
+    sources: PROJECTS["tenant-guard"].sources,
+    proof: ["isolation", "tokens", "ci"],
+    project: "tenant-guard",
   },
   {
     id: "sql-accuracy",
@@ -92,6 +129,34 @@ export const RESULTS: readonly Result[] = [
     project: "release-gate",
   },
   {
+    id: "spec-decode",
+    claim: {
+      en: "Across {82|summary} vLLM 0.33.0 runs of Qwen3-8B on an NVIDIA A100 ({40 GB|env}), BF16 EAGLE-3 ({3|tables} draft tokens) reaches {2.03 times|tables} single-stream output speed on MT-Bench ({154 against 76 tokens/s|tables}) and pays up to {112|tables} requests in flight; {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}). A Qwen3-0.6B draft model slows every load ({0.39 to 0.94 times|tables}) despite the longest accepted drafts ({3.22 tokens/step|tables}), and VLLM_BATCH_INVARIANT=1 keeps EAGLE-3 token-identical on {1,034 of 1,034|tables} Spider SQL prompts ({1.56 times|tables} faster at load {8|tables}).",
+      de: "Über {82|summary} Läufe mit vLLM 0.33.0 und Qwen3-8B auf einer NVIDIA A100 ({40 GB|env}) erreicht BF16-EAGLE-3 ({3|tables} Entwurfs-Tokens) auf MT-Bench im Einzelstrom das {2,03-Fache|tables} ({154 gegenüber 76 Tokens/s|tables}) und lohnt sich bis {112|tables} parallele Anfragen; {1|tables} Entwurfs-Token gewinnt noch bei Last {128|tables} ({5.011 gegenüber 4.722 Tokens/s|tables}). Ein Qwen3-0.6B-Entwurfsmodell bremst jede Last ({0,39- bis 0,94-mal|tables}) trotz längster akzeptierter Entwürfe ({3,22 Tokens/Schritt|tables}), und mit VLLM_BATCH_INVARIANT=1 bleibt EAGLE-3 auf {1.034 von 1.034|tables} Spider-SQL-Fragen tokenidentisch ({1,56-mal|tables} schneller bei Last {8|tables}).",
+    },
+    sources: {
+      ...PROJECTS["spec-decode-under-load"].sources,
+      dataset: {
+        label: "dataset, Hugging Face",
+        url: "https://huggingface.co/datasets/ZuhalSicim/spec-decode-under-load",
+      },
+    },
+    proof: ["tables", "summary", "env", "ci", "dataset"],
+    project: "spec-decode-under-load",
+    chart: true,
+  },
+  {
+    id: "int4-gemv",
+    claim: {
+      en: "My fused CUDA 4-bit GEMV kernel streams cold-L2 weights at {1,030 to 1,289 GB/s|blackwell} across 7B and 70B layer shapes at batch {1|blackwell} on an NVIDIA RTX PRO 6000 Blackwell ({1,598 GB/s|blackwell} peak, {1,530 GB/s|blackwell} plain-read ceiling): {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS, matching PyTorch's bfloat16 tinygemm with {10 times|blackwell} lower relative error ({2.16e-04 vs 2.14e-03|blackwell}) and staying ahead through batch {8|blackwell}. On a Tesla T4 it reaches {182 to 199 GB/s|t4} ({2.78 to 2.99 times|t4} over fp16 cuBLAS).",
+      de: "Mein fusionierter CUDA-4-Bit-GEMV-Kernel liest Cold-L2-Gewichte bei Batch {1|blackwell} auf einer NVIDIA RTX PRO 6000 Blackwell ({1.598 GB/s|blackwell} Spitze, {1.530 GB/s|blackwell} Lese-Obergrenze) über 7B- und 70B-Schichtgrößen mit {1.030 bis 1.289 GB/s|blackwell}: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS, auf Augenhöhe mit PyTorchs bfloat16-tinygemm bei {10-mal|blackwell} kleinerem relativem Fehler ({2,16e-04 gegenüber 2,14e-03|blackwell}) und vorn bis Batch {8|blackwell}. Auf einer Tesla T4 erreicht er {182 bis 199 GB/s|t4} ({2,78- bis 2,99-mal|t4} über fp16-cuBLAS).",
+    },
+    sources: PROJECTS["int4-gemv-cuda"].sources,
+    proof: ["blackwell", "t4", "ci"],
+    project: "int4-gemv-cuda",
+    chart: true,
+  },
+  {
     id: "llama-cpp",
     claim: {
       en: "My change to the GGUF converter of llama.cpp was reviewed and merged on {29 November 2026|pr}. The converter could dequantize per-channel FP8 weights without a word, which makes the output file larger; now it warns.",
@@ -103,15 +168,15 @@ export const RESULTS: readonly Result[] = [
     proof: ["pr"],
   },
   {
-    id: "scipy",
+    id: "gpu-fleet",
     claim: {
-      en: "My fix to SciPy's odeint was reviewed and merged on {30 November 2026|pr}. With full_output=True and an empty list of times it stopped with an error instead of returning empty arrays; now it returns them.",
-      de: "Mein Fix für odeint in SciPy wurde geprüft und am {30. November 2026|pr} gemerged. Mit full_output=True und einer leeren Liste von Zeitpunkten brach die Funktion mit einem Fehler ab, statt leere Arrays zurückzugeben; jetzt gibt sie diese zurück.",
+      en: "Replaying the Alibaba PAI GPU trace ({6,742 GPUs|fleet}): a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} ({95 % CI 52 to 54 %|main}) against a type-blind one. The per-type speeds are assumed from published benchmarks; with every gap halved, the gain is {30.5 %|sensitivity}, and with gaps close to those the trace's own repeated jobs show, {6.7 %|sensitivity}.",
+      de: "Replay des GPU-Traces von Alibaba PAI ({6.742 GPUs|fleet}): Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit um {53 %|main} ({95-%-KI 52 bis 54 %|main}) gegenüber einem typblinden. Die Geschwindigkeiten je Typ sind aus veröffentlichten Benchmarks angenommen; halbiert man jeden Abstand, bleiben {30,5 %|sensitivity}, bei Abständen nahe an denen, die wiederholte Jobs im Trace selbst zeigen, noch {6,7 %|sensitivity}.",
     },
-    sources: {
-      pr: { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906" },
-    },
-    proof: ["pr"],
+    sources: PROJECTS["gpu-fleet-scheduling"].sources,
+    proof: ["main", "sensitivity", "calibration"],
+    project: "gpu-fleet-scheduling",
+    chart: true,
   },
   {
     id: "resumable-eval",
@@ -123,14 +188,15 @@ export const RESULTS: readonly Result[] = [
     proof: ["ci"],
   },
   {
-    id: "tenant-guard",
+    id: "chunking",
     claim: {
-      en: "Tenant isolation: with PostgreSQL row-level security on, {0 of 252|isolation} cross-tenant reads and writes got through; with the app's query filter alone, {108|isolation} did. Real Keycloak tokens: {13 of 13|tokens} bad ones rejected, key rotation included.",
-      de: "Mandantentrennung: Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Lese- und Schreibversuchen durch, mit dem Query-Filter der App allein {108|isolation}. Echte Keycloak-Tokens: {13 von 13|tokens} ungültigen abgelehnt, Schlüsselrotation eingeschlossen.",
+      en: "Keeping tables whole when chunking finds the evidence more often: {+9.3|cmp} recall@5 points at {256 tokens|cmp} and {+11.7|cmp} at {128 tokens|cmp} against fixed windows, on {1,147|cmp} FinQA test questions. Against a recursive splitter it only pays at {128 tokens|cmp} ({+3.3|cmp}).",
+      de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+9,3|cmp} Punkte recall@5 bei {256 Tokens|cmp} und {+11,7|cmp} bei {128 Tokens|cmp} gegenüber festen Fenstern, auf {1.147|cmp} FinQA-Testfragen. Gegenüber einem rekursiven Splitter lohnt es sich nur bei {128 Tokens|cmp} ({+3,3|cmp}).",
     },
-    sources: PROJECTS["tenant-guard"].sources,
-    proof: ["isolation", "tokens", "ci"],
-    project: "tenant-guard",
+    sources: PROJECTS["table-aware-chunking"].sources,
+    proof: ["cmp"],
+    project: "table-aware-chunking",
+    chart: true,
   },
   {
     id: "masking",
@@ -145,17 +211,6 @@ export const RESULTS: readonly Result[] = [
     proof: ["detection", "roundtrip"],
   },
   {
-    id: "chunking",
-    claim: {
-      en: "Keeping tables whole when chunking finds the evidence more often: {+9.3|cmp} recall@5 points at {256 tokens|cmp} and {+11.7|cmp} at {128 tokens|cmp} against fixed windows, on {1,147|cmp} FinQA test questions. Against a recursive splitter it only pays at {128 tokens|cmp} ({+3.3|cmp}).",
-      de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+9,3|cmp} Punkte recall@5 bei {256 Tokens|cmp} und {+11,7|cmp} bei {128 Tokens|cmp} gegenüber festen Fenstern, auf {1.147|cmp} FinQA-Testfragen. Gegenüber einem rekursiven Splitter lohnt es sich nur bei {128 Tokens|cmp} ({+3,3|cmp}).",
-    },
-    sources: PROJECTS["table-aware-chunking"].sources,
-    proof: ["cmp"],
-    project: "table-aware-chunking",
-    chart: true,
-  },
-  {
     id: "retrieval",
     claim: {
       en: "German retrieval on {1,025|cmp} GermanDPR questions: e5-small encodes the corpus {3.8 times as fast|encode} as e5-base, and the {1.4-point|cmp} nDCG@10 gap between them is not significant ({p = 0.059|cmp}). int8 passage vectors are {4 times smaller|quant} with no measurable loss.",
@@ -167,60 +222,5 @@ export const RESULTS: readonly Result[] = [
       quant: pinned("retrieval-model-choice", retrieval, "results/quantization/e5-small.json"),
     },
     proof: ["cmp", "encode", "quant"],
-  },
-  {
-    id: "cooling",
-    claim: {
-      en: "A neural surrogate for a cooling solver I verified against the exact solution: {0.055 %|evaluation} mean cooling-time error, {1,266 times|speed} faster per request. My promotion gate blocked its int8 copy, which failed a physics check in {749 of 1,000|evaluation} test cases.",
-      de: "Ein neuronales Surrogat für einen Abkühl-Solver, den ich gegen die exakte Lösung geprüft habe: {0,055 %|evaluation} mittlerer Fehler der Kühlzeit, {1.266-mal|speed} schneller pro Anfrage. Mein Promotion-Gate hat die int8-Kopie blockiert, die in {749 von 1.000|evaluation} Testfällen einen Physik-Check verletzte.",
-    },
-    sources: PROJECTS["cooling-surrogate"].sources,
-    proof: ["evaluation", "speed", "gate"],
-    project: "cooling-surrogate",
-  },
-  {
-    id: "gpu-fleet",
-    claim: {
-      en: "Replaying the Alibaba PAI GPU trace ({6,742 GPUs|fleet}): a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} ({95 % CI 52 to 54 %|main}) against a type-blind one. The per-type speeds are assumed from published benchmarks; with every gap halved, the gain is {30.5 %|sensitivity}, and with gaps close to those the trace's own repeated jobs show, {6.7 %|sensitivity}.",
-      de: "Replay des GPU-Traces von Alibaba PAI ({6.742 GPUs|fleet}): Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit um {53 %|main} ({95-%-KI 52 bis 54 %|main}) gegenüber einem typblinden. Die Geschwindigkeiten je Typ sind aus veröffentlichten Benchmarks angenommen; halbiert man jeden Abstand, bleiben {30,5 %|sensitivity}, bei Abständen nahe an denen, die wiederholte Jobs im Trace selbst zeigen, noch {6,7 %|sensitivity}.",
-    },
-    sources: PROJECTS["gpu-fleet-scheduling"].sources,
-    proof: ["main", "sensitivity", "calibration"],
-    project: "gpu-fleet-scheduling",
-    chart: true,
-  },
-  {
-    id: "scientia-finita",
-    claim: {
-      en: "Independent finite-state and low-level systems experiments (Scientia Finita): constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), a safe Rust SWAR reversible cellular automaton ({182.11 Gcells/s|automata}, {0.0 bits|automata} loss in 2D HppGas), and NVIDIA L4 ({24 GB|l4}) GPU kernels streaming the {28,672 by 8,192|l4} Llama-{70|l4}B gate in int4 at {251.14 GB/s|l4} ({3.69 times|l4} faster than f16) with mixed-precision CG at {2.37e-11|l4} error.",
-      de: "Eigenständige System- und Verifikationsexperimente zu endlichen Zuständen (Scientia Finita): konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), ein sicherer reversibler Rust-SWAR-Zellularautomat ({182,11 Gcells/s|automata}, {0,0 Bits|automata} Verlust in 2D-HppGas) sowie NVIDIA-L4-GPU-Kernels ({24 GB|l4}), die das {28.672 mal 8.192|l4} Llama-{70|l4}B-Gatter in int4 mit {251,14 GB/s|l4} ({3,69-mal|l4} schneller als f16) streamen und mit gemischtgenauem CG {2,37e-11|l4} Fehler erreichen.",
-    },
-    sources: {
-      proofs: {
-        label: "Scientia-finita/proofs",
-        url: `https://github.com/Scientia-finita/proofs/blob/${sfProofs}/results/lean_certificates.json`,
-      },
-      automata: {
-        label: "automata_thermodynamics.json",
-        url: `https://github.com/Scientia-finita/automata/blob/${sfAutomata}/results/automata_thermodynamics.json`,
-      },
-      l4: {
-        label: "l4_24gb_gpu_profile.json",
-        url: `https://github.com/Scientia-finita/physics/blob/${sfPhysics}/results/l4_24gb_gpu_profile.json`,
-      },
-      writeup: {
-        label: "technical write-up (PDF)",
-        url: `https://github.com/Scientia-finita/Scientia-finita.github.io/blob/${sfWeb}/paper/main.pdf`,
-      },
-      dataset: {
-        label: "dataset, Hugging Face",
-        url: "https://huggingface.co/datasets/ZuhalSicim/scientia-finita",
-      },
-      zenodo: {
-        label: "archived snapshot (Zenodo)",
-        url: "https://doi.org/10.5281/zenodo.24733980",
-      },
-    },
-    proof: ["proofs", "automata", "l4", "writeup", "dataset", "zenodo"],
   },
 ];

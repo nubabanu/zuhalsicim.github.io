@@ -9,7 +9,7 @@ const commit = "2b3bca904de643f692e8af05b73c1aa9c3322894";
 
 export const tunnelTaught: Project = {
   slug: repo,
-  area: "llm",
+  area: "science",
   commit,
   liveUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
   liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal" },

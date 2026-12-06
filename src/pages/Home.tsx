@@ -133,7 +133,7 @@ export function Home({ lang }: { lang: Lang }) {
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t.projects}</h2>
-        {(["llm", "science"] as const).map((area) => (
+        {(["science", "llm"] as const).map((area) => (
           <div key={area} className="area">
             <h3>{area === "llm" ? t.areaLlm : t.areaScience}</h3>
             <ul className="cards">

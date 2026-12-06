@@ -63,18 +63,18 @@ export type ChartSpec = ValueChart | DivergingChart;
 
 export const PROJECT_SLUGS = [
   "tunnel-taught",
-  "spec-decode-under-load",
+  "mixed-precision-stencils",
+  "cooling-surrogate",
+  "differentiable-optics",
+  "cancel-before-synthesis",
+  "tenant-guard",
   "sql-under-compression",
   "release-gate",
   "how-many-questions",
   "table-aware-chunking",
-  "tenant-guard",
-  "int4-gemv-cuda",
   "gpu-fleet-scheduling",
-  "cooling-surrogate",
-  "mixed-precision-stencils",
-  "differentiable-optics",
-  "cancel-before-synthesis",
+  "spec-decode-under-load",
+  "int4-gemv-cuda",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];

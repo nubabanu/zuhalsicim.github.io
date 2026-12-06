@@ -165,19 +165,19 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "AI and ML engineer in Marburg, Germany (Python, FastAPI, vLLM on Kubernetes, CUDA, PostgreSQL, MCP, RAG), working on LLM inference, evaluation and scientific computing, with fixes merged into llama.cpp, SciPy, PhiFlow (TUM) and ClickHouse mcp-clickhouse.";
+  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), solver-benchmark, ClickHouse mcp-clickhouse, and llama.cpp.";
 
 export const ABOUT_DE =
-  "KI- und ML-Ingenieurin in Marburg (Python, FastAPI, vLLM auf Kubernetes, CUDA, PostgreSQL, MCP, RAG), Schwerpunkt LLM-Inferenz, Evaluation und wissenschaftliches Rechnen, mit in llama.cpp, SciPy, PhiFlow (TUM) und ClickHouse mcp-clickhouse gemergten Fixes.";
+  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), solver-benchmark, ClickHouse mcp-clickhouse und llama.cpp gemergten Fixes.";
 
 export const ROLE: Localized<string> = {
-  en: "AI / ML Engineer: LLM inference, evaluation, CUDA, RAG, MCP, scientific computing",
-  de: "KI- / ML-Engineer: LLM-Inferenz, Evaluation, CUDA, RAG, MCP, wissenschaftliches Rechnen",
+  en: "Computer Scientist & Software Engineer: AI for Science, numerical solvers, formal verification",
+  de: "Informatikerin & Softwareentwicklerin: AI for Science, numerische Solver, formale Verifikation",
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany · Open to Senior AI / ML and AI / ML Engineering roles (Germany or EMEA remote)",
-  de: "Marburg, Deutschland · Offen für Rollen als Senior AI / ML und AI / ML Engineer (Deutschland oder EMEA-Remote)",
+  en: "Marburg, Germany · Research Engineering, Scientific Software & Applied AI",
+  de: "Marburg, Deutschland · Research Engineering, wissenschaftliche Software & angewandte KI",
 };
 
 export interface ProofBadge {
@@ -189,15 +189,17 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "Inference Lab · A100 vLLM & CUDA",
-      de: "Inference Lab · A100-vLLM & CUDA",
+      en: "Tunnel-Taught · WebGPU Fluid Solver",
+      de: "Tunnel-Taught · WebGPU-Strömungssolver",
     },
-    href: "https://huggingface.co/spaces/ZuhalSicim/gpu-inference-lab",
+    href: "https://zuhalsicimkaradavut.com/tunnel-taught/",
   },
   {
-    label: { en: "Merged: llama.cpp #33312", de: "Gemerged: llama.cpp #33312" },
-    href: "https://github.com/ggml-org/llama.cpp/pull/33312",
-    merged: true,
+    label: {
+      en: "Scientia Finita · Lean 4 & WebGPU",
+      de: "Scientia Finita · Lean 4 & WebGPU",
+    },
+    href: "https://scientia-finita.github.io/",
   },
   {
     label: { en: "Merged: SciPy #26906", de: "Gemerged: SciPy #26906" },
@@ -210,13 +212,13 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
     merged: true,
   },
   {
-    label: { en: "Merged: ClickHouse #275", de: "Gemerged: ClickHouse #275" },
-    href: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+    label: { en: "Merged: solver-benchmark #691", de: "Gemerged: solver-benchmark #691" },
+    href: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
     merged: true,
   },
   {
-    label: { en: "Merged: solver-benchmark #691", de: "Gemerged: solver-benchmark #691" },
-    href: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
+    label: { en: "Merged: ClickHouse #275", de: "Gemerged: ClickHouse #275" },
+    href: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
     merged: true,
   },
 ];
@@ -232,10 +234,10 @@ export interface BriefCard {
 export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
   {
     id: "stack",
-    heading: { en: "Production LLM stack", de: "Produktiv-Stack für LLMs" },
+    heading: { en: "Scientific & production stack", de: "Wissenschaftlicher & Produktiv-Stack" },
     body: {
-      en: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, CUDA, vLLM on Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal and CI LLM evaluation.",
-      de: "Python, async FastAPI, Pydantic, PostgreSQL (RLS), PyTorch, JAX, CUDA, vLLM auf Kubernetes (OpenShift), llama.cpp, LangChain, LangGraph, MCP, RAG, Temporal und LLM-Evaluation in der CI.",
+      en: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU, and CUDA.",
+      de: "Python, async FastAPI, PostgreSQL (Row-Level Security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU und CUDA.",
     },
     href: "#work",
     linkLabel: { en: "Production systems", de: "Produktivbetrieb" },
@@ -244,18 +246,18 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "oss",
     heading: { en: "Upstream open source", de: "Upstream-Open-Source" },
     body: {
-      en: "5 merged fixes in llama.cpp (#33312), SciPy (#26906), PhiFlow (#219, TUM), ClickHouse mcp-clickhouse (#275) and solver-benchmark (#691); shipped on GitHub Marketplace (release-gate@v1), PyPI (4 packages) and Official MCP Registry (sim-tools-mcp).",
-      de: "5 gemergte Fixes in llama.cpp (#33312), SciPy (#26906), PhiFlow (#219, TU München), ClickHouse mcp-clickhouse (#275) und solver-benchmark (#691); veröffentlicht auf GitHub Marketplace (release-gate@v1), PyPI (4 Pakete) und Official MCP Registry (sim-tools-mcp).",
+      en: "5 merged fixes in SciPy (#26906), PhiFlow (#219, TUM), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275), and llama.cpp (#33312), plus open solver PRs in NVIDIA/warp.",
+      de: "5 gemergte Fixes in SciPy (#26906), PhiFlow (#219, TU München), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) und llama.cpp (#33312) sowie offene Solver-PRs in NVIDIA/warp.",
     },
     href: "#open-source",
     linkLabel: { en: "All 19 pull requests", de: "Alle 19 Pull Requests" },
   },
   {
     id: "benchmarks",
-    heading: { en: "Measured engineering proof", de: "Gemessene Nachweise" },
+    heading: { en: "Selected independent work", de: "Ausgewählte eigene Arbeiten" },
     body: {
-      en: "Wrote a 4-bit CUDA decode kernel hitting 1,289 GB/s on Blackwell (3.57x over fp16 cuBLAS). Ran 82 A100 vLLM speculative-decoding benchmarks up to 128 requests in flight, proved 200-question evals miss real 4-bit SQL regressions, and verified 55 Lean 4 invariants.",
-      de: "Eigener 4-Bit-CUDA-Decode-Kernel mit 1.289 GB/s auf Blackwell (3,57x über fp16-cuBLAS). 82 A100-vLLM-Läufe zu spekulativem Dekodieren bis Last 128, Nachweis, dass 200-Fragen-Evals echte 4-Bit-SQL-Verluste übersehen, sowie 55 konstruktive Lean-4-Invarianten.",
+      en: "Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita). Isolated a float32 precision drop in climate stencils and added a physics conservation gate to a neural thermal surrogate.",
+      de: "Entwicklung eines 2D-Lattice-Boltzmann-Strömungssolvers auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktiver Lean-4-Beweise mit einer bitparallelen Rust-Engine (Scientia Finita). Isolierung eines float32-Genauigkeitsverlusts in Klimastencils sowie ein physikalisches Erhaltungsgate für ein neuronales thermisches Surrogat.",
     },
     href: "#results",
     linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },
@@ -273,8 +275,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
 ];
 
 export const INTRO: Localized<string> = {
-  en: "Each project below asks one question, answers it with a number, and links that number to the file, CI run or pull request it comes from.",
-  de: "Jedes Projekt hier stellt eine Frage, beantwortet sie mit einer Zahl und verlinkt diese Zahl mit der Datei, dem CI-Lauf oder dem Pull Request, aus dem sie stammt.",
+  en: "I am a computer scientist and software engineer in Germany. I like problems with elegant solutions, and I have always liked physics, science, and formal reasoning. I want my work to actually matter for people. When I am not working, I spend time with cinema, art, and good deduction puzzles. I care a lot about working with kind, thoughtful people who respect good ideas and take the work seriously.",
+  de: "Ich bin Informatikerin und Softwareentwicklerin in Deutschland. Ich mag Probleme mit eleganten Lösungen, und Physik, Wissenschaft und formale Logik haben mich schon immer interessiert. Mir ist wichtig, dass meine Arbeit für Menschen wirklich etwas bedeutet. Wenn ich nicht arbeite, verbringe ich Zeit mit Kino, Kunst und guten Logikrätseln. Mir liegt viel daran, mit freundlichen, reflektierten Menschen zusammenzuarbeiten, die gute Ideen respektieren und die Arbeit ernst nehmen.",
 };
 
 export const WORK_INTRO: Localized<string> = {

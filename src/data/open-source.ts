@@ -18,17 +18,6 @@ export const PR_STATES_CHECKED = "2026-12-05";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
-    repo: "llama.cpp",
-    number: 33312,
-    url: "https://github.com/ggml-org/llama.cpp/pull/33312",
-    state: "merged",
-    merged: "2026-11-29",
-    what: {
-      en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
-      de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
-    },
-  },
-  {
     repo: "scipy",
     number: 26906,
     url: "https://github.com/scipy/scipy/pull/26906",
@@ -37,28 +26,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: 'Lets integrate.odeint return empty diagnostic arrays when t is empty and full_output=True; it used to stop with "negative dimensions are not allowed".',
       de: 'Lässt integrate.odeint leere Diagnose-Arrays zurückgeben, wenn t leer ist und full_output=True gesetzt ist; vorher brach es mit "negative dimensions are not allowed" ab.',
-    },
-  },
-  {
-    repo: "mcp-clickhouse",
-    number: 275,
-    url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
-    state: "merged",
-    merged: "2026-11-30",
-    what: {
-      en: "Maps the REALM_URL, BASE_URL, REQUIRED_SCOPES and AUDIENCE variables for FastMCP's KeycloakAuthProvider and names a missing one in the error; with Keycloak set in FASTMCP_SERVER_AUTH, the server used to stop at startup.",
-      de: "Ordnet dem KeycloakAuthProvider von FastMCP die Variablen REALM_URL, BASE_URL, REQUIRED_SCOPES und AUDIENCE zu und nennt eine fehlende Variable in der Fehlermeldung; mit Keycloak in FASTMCP_SERVER_AUTH brach der Server vorher beim Start ab.",
-    },
-  },
-  {
-    repo: "solver-benchmark",
-    number: 691,
-    url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
-    state: "merged",
-    merged: "2026-11-30",
-    what: {
-      en: "Keeps reference-benchmark rows of old-format CSVs out of the results; they broke the runtime variability check.",
-      de: "Hält Referenz-Benchmark-Zeilen aus CSVs im alten Format aus den Ergebnissen heraus; sie brachen den Check der Laufzeitschwankung.",
     },
   },
   {
@@ -73,13 +40,36 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "llama.cpp",
-    number: 33624,
-    url: "https://github.com/ggml-org/llama.cpp/pull/33624",
-    state: "open",
+    repo: "solver-benchmark",
+    number: 691,
+    url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
+    state: "merged",
+    merged: "2026-11-30",
     what: {
-      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
-      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
+      en: "Keeps reference-benchmark rows of old-format CSVs out of the results; they broke the runtime variability check.",
+      de: "Hält Referenz-Benchmark-Zeilen aus CSVs im alten Format aus den Ergebnissen heraus; sie brachen den Check der Laufzeitschwankung.",
+    },
+  },
+  {
+    repo: "mcp-clickhouse",
+    number: 275,
+    url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+    state: "merged",
+    merged: "2026-11-30",
+    what: {
+      en: "Maps the REALM_URL, BASE_URL, REQUIRED_SCOPES and AUDIENCE variables for FastMCP's KeycloakAuthProvider and names a missing one in the error; with Keycloak set in FASTMCP_SERVER_AUTH, the server used to stop at startup.",
+      de: "Ordnet dem KeycloakAuthProvider von FastMCP die Variablen REALM_URL, BASE_URL, REQUIRED_SCOPES und AUDIENCE zu und nennt eine fehlende Variable in der Fehlermeldung; mit Keycloak in FASTMCP_SERVER_AUTH brach der Server vorher beim Start ab.",
+    },
+  },
+  {
+    repo: "llama.cpp",
+    number: 33312,
+    url: "https://github.com/ggml-org/llama.cpp/pull/33312",
+    state: "merged",
+    merged: "2026-11-29",
+    what: {
+      en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
+      de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
     },
   },
   {
@@ -100,6 +90,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Emits u-suffixed wp::uint32 literals directly in C++ codegen for constants in [0, 2**32) instead of narrowing via signed wp::int32, eliminating clang -Wconstant-conversion warnings.",
       de: "Gibt wp::uint32-Literale für Konstanten in [0, 2**32) im C++-Codegen direkt mit u-Suffix aus statt über vorzeichenbehaftetes wp::int32 zu verengen und beseitigt so clang-Warnungen (-Wconstant-conversion).",
+    },
+  },
+  {
+    repo: "llama.cpp",
+    number: 33624,
+    url: "https://github.com/ggml-org/llama.cpp/pull/33624",
+    state: "open",
+    what: {
+      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
+      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
     },
   },
   {
