@@ -77,8 +77,6 @@ export function SidebarDrawer({ lang, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const items = useMemo(() => itemsFor(lang), [lang]);
   const [activeId] = useState(() => detectActiveId(items));
-  const [firstName = PERSON.name, ...restNames] = PERSON.name.split(" ");
-  const lastName = restNames.join(" ");
 
   useEffect(() => {
     const el = dialog.current;
@@ -114,8 +112,7 @@ export function SidebarDrawer({ lang, onClose }: Props) {
             </svg>
           </button>
           <a className="drawer-brand" href={home} onClick={close}>
-            <span className="drawer-brand-box">{firstName}</span>
-            {lastName && <span className="drawer-brand-rest">{lastName}</span>}
+            {PERSON.name}
           </a>
         </header>
         <nav className="drawer-nav" aria-label={t.menuNav}>
