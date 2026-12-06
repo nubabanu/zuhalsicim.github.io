@@ -1,0 +1,90 @@
+# Checks open pull requests once every night and updates the site when any upstream PR is merged.
+# If nothing changed, exits without creating a commit or pull request.
+# Add an optional repo-scoped fine-grained PAT as secret PR_SYNC_TOKEN (contents:write and
+# pull-requests:write) to trigger CI checks and auto-merge hands-free.
+name: sync-pr-states
+
+on:
+  schedule:
+    # 02:23 UTC = 03:23 CET / 04:23 CEST
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Check open pull requests on GitHub
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_SYNC_SUMMARY_PATH: ${{ runner.temp }}/pr-sync-summary.md
+        run: |
+          node scripts/sync-pr-states.ts
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install dependencies and verify changes
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npx prettier --write src/data/open-source.ts src/components/Layout.tsx
+          npm run typecheck
+          npm run lint
+          npm run format:check
+          npm run knip
+          npm test
+          npm run build
+          npm run verify:dist
+      - name: Open or update pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PR_SYNC_TOKEN || github.token }}
+          HAS_SYNC_TOKEN: ${{ secrets.PR_SYNC_TOKEN != '' }}
+          SUMMARY_FILE: ${{ runner.temp }}/pr-sync-summary.md
+          BRANCH: chore/sync-pr-states
+        run: |
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH" || true
+          git checkout -B "$BRANCH"
+          git add src/data/open-source.ts src/components/Layout.tsx
+          git commit -m "chore: mark newly merged upstream PRs"
+          git push --force-with-lease origin "HEAD:refs/heads/$BRANCH"
+
+          EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --body-file "$SUMMARY_FILE"
+            PR_NUM="$EXISTING"
+          else
+            PR_URL="$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: update merged upstream PR states" \
+              --body-file "$SUMMARY_FILE")"
+            PR_NUM="$(basename "$PR_URL")"
+          fi
+
+          if [ "$HAS_SYNC_TOKEN" = "true" ]; then
+            gh pr merge "$PR_NUM" --auto --squash || true
+          fi
