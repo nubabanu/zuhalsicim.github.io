@@ -46,6 +46,7 @@ const IDENTIFIERS_WITH_DIGITS = [
   /\bSHA-256\b/g,
   /\b[Ll]evel [123]\b/g,
   /\barXiv:\d{4}\.\d{5}\b/g,
+  /\bGrok 4\.7\b/g,
 ];
 
 const PERMALINK = [

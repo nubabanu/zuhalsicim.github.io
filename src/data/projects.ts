@@ -13,9 +13,11 @@ import { specDecodeUnderLoad } from "./projects/spec-decode-under-load.ts";
 import { sqlUnderCompression } from "./projects/sql-under-compression.ts";
 import { tableAwareChunking } from "./projects/table-aware-chunking.ts";
 import { tenantGuard } from "./projects/tenant-guard.ts";
+import { tunnelTaught } from "./projects/tunnel-taught.ts";
 import { PROJECT_SLUGS, type Project, type ProjectSlug } from "./types.ts";
 
 export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
+  "tunnel-taught": tunnelTaught,
   "spec-decode-under-load": specDecodeUnderLoad,
   "sql-under-compression": sqlUnderCompression,
   "release-gate": releaseGate,

@@ -87,6 +87,12 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
             <ClaimText claim={project.reproduce.note} sources={sources} />
           </p>
           <p>
+            {project.liveUrl && (
+              <>
+                <a href={project.liveUrl}>{project.liveLabel?.en ?? "Live demo"}</a>
+                {" · "}
+              </>
+            )}
             <a href={repoUrl(slug)}>The repository on GitHub</a>
           </p>
         </section>

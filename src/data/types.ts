@@ -62,6 +62,7 @@ export interface DivergingChart extends ChartText {
 export type ChartSpec = ValueChart | DivergingChart;
 
 export const PROJECT_SLUGS = [
+  "tunnel-taught",
   "spec-decode-under-load",
   "sql-under-compression",
   "release-gate",
@@ -92,6 +93,8 @@ export interface Project {
   readonly sources: Sources;
   readonly chart: ChartSpec;
   readonly stack: readonly string[];
+  readonly liveUrl?: string;
+  readonly liveLabel?: Localized<string>;
   /**
    * The bare all-versions DOI of the repository's archive, such as "10.5281/zenodo.24711638".
    * It is listed with the proof, but no figure may cite it: it resolves to the newest release, not

@@ -72,6 +72,9 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
         <a href={`/projects/${project.slug}/`} hrefLang="en">
           {t.readProject}
         </a>
+        {project.liveUrl && (
+          <a href={project.liveUrl}>{project.liveLabel?.[lang] ?? project.slug}</a>
+        )}
         <a href={`https://github.com/zuhalsicim/${project.slug}`}>{t.code}</a>
       </p>
     </li>

@@ -6,6 +6,7 @@ import { expect, test } from "./api.ts";
 const PAGES = [
   "/",
   "/de/",
+  "/projects/tunnel-taught/",
   "/projects/spec-decode-under-load/",
   "/projects/sql-under-compression/",
   "/projects/release-gate/",
