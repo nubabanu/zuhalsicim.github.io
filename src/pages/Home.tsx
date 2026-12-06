@@ -2,8 +2,6 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { ClaimText } from "../components/ClaimText.tsx";
-import { Chart } from "../components/Chart.tsx";
-import { RESULTS_API } from "../config.ts";
 import { Layout } from "../components/Layout.tsx";
 import { Island } from "../components/Island.tsx";
 import { Portrait } from "../components/Portrait.tsx";
@@ -24,39 +22,9 @@ import {
   WORK_NOTE,
   cvFor,
 } from "../data/profile.ts";
-import { PROJECTS, projectList } from "../data/projects.ts";
-import { RESULTS, type Result } from "../data/results.ts";
+import { projectList } from "../data/projects.ts";
 import type { Lang, Project } from "../data/types.ts";
 import { STRINGS, formatDate } from "../i18n.ts";
-import { sourceOf } from "../lib/claim.ts";
-
-function ResultRow({ result, lang }: { result: Result; lang: Lang }) {
-  const t = STRINGS[lang];
-  const project = result.project && PROJECTS[result.project];
-  return (
-    <li className="result reveal">
-      <p className="claim">
-        <ClaimText claim={result.claim[lang]} sources={result.sources} />
-      </p>
-      <p className="proof">
-        <span className="proof-label">{t.proof}</span>
-        {result.proof.map((id) => {
-          const source = sourceOf(result.sources, id);
-          return (
-            <a key={id} href={source.url}>
-              {source.label}
-            </a>
-          );
-        })}
-        {project && <a href={`/projects/${project.slug}/`}>{t.projectPage}</a>}
-      </p>
-      {project && result.chart && (
-        <Chart spec={project.chart} lang={lang} sources={project.sources} />
-      )}
-      {result.id === "sql-accuracy" && RESULTS_API.enabled && <Island name="live" lang={lang} />}
-    </li>
-  );
-}
 
 function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   const t = STRINGS[lang];
@@ -120,16 +88,6 @@ export function Home({ lang }: { lang: Lang }) {
       <Island name="hero" lang={lang} />
 
       <ExecutiveBrief lang={lang} />
-
-      <section id="results" aria-labelledby="results-title">
-        <h2 id="results-title">{t.results}</h2>
-        <p className="section-lede">{t.resultsLede}</p>
-        <ol className="results">
-          {RESULTS.map((result) => (
-            <ResultRow key={result.id} result={result} lang={lang} />
-          ))}
-        </ol>
-      </section>
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t.projects}</h2>

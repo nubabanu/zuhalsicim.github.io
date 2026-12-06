@@ -8,7 +8,7 @@ test("the language switch goes to German and back", async ({ page }) => {
   await page.getByRole("link", { name: "Deutsch" }).click();
   await expect(page).toHaveURL(/\/de\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
-  await expect(page.getByRole("heading", { name: "Ergebnisse zum Nachprüfen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projekte" })).toBeVisible();
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

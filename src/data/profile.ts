@@ -259,8 +259,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       en: "Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita). Isolated a float32 precision drop in climate stencils and added a physics conservation gate to a neural thermal surrogate.",
       de: "Entwicklung eines 2D-Lattice-Boltzmann-Strömungssolvers auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktiver Lean-4-Beweise mit einer bitparallelen Rust-Engine (Scientia Finita). Isolierung eines float32-Genauigkeitsverlusts in Klimastencils sowie ein physikalisches Erhaltungsgate für ein neuronales thermisches Surrogat.",
     },
-    href: "#results",
-    linkLabel: { en: "Checkable numbers", de: "Zahlen mit Beleg" },
+    href: "#projects",
+    linkLabel: { en: "All projects", de: "Alle Projekte" },
   },
   {
     id: "background",

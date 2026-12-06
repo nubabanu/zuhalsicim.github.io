@@ -27,7 +27,6 @@ function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
   const home = lang === "de" ? "/de/" : "/";
   const sections = [
     ["summary", t.summary],
-    ["results", t.results],
     ["projects", t.projects],
     ["open-source", t.openSource],
     ["work", t.work],

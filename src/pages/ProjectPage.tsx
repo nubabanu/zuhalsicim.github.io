@@ -3,10 +3,13 @@
 
 import { ClaimText } from "../components/ClaimText.tsx";
 import { Chart } from "../components/Chart.tsx";
+import { Island } from "../components/Island.tsx";
 import { Layout } from "../components/Layout.tsx";
+import { RESULTS_API } from "../config.ts";
 import { repoUrl } from "../data/github.ts";
 import { PROJECTS, doiUrl } from "../data/projects.ts";
 import { PROJECT_SLUGS, type ProjectSlug } from "../data/types.ts";
+import { STRINGS } from "../i18n.ts";
 
 function neighbours(slug: ProjectSlug): readonly [ProjectSlug, ProjectSlug] {
   const at = PROJECT_SLUGS.indexOf(slug);
@@ -31,9 +34,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
       <article className="project">
         <header className="project-head">
           <p className="kicker">
-            {project.area === "llm"
-              ? "LLM inference, evaluation and retrieval"
-              : "Simulation, numerics and systems"}
+            {project.area === "llm" ? STRINGS.en.areaLlm : STRINGS.en.areaScience}
           </p>
           <h1>{slug}</h1>
           <p className="question">{project.question}</p>
@@ -45,6 +46,9 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
             <ClaimText claim={project.answer} sources={sources} />
           </p>
           <Chart spec={project.chart} lang="en" sources={sources} />
+          {slug === "sql-under-compression" && RESULTS_API.enabled && (
+            <Island name="live" lang="en" />
+          )}
         </section>
 
         <section aria-labelledby="measured" className="reveal">

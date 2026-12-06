@@ -72,7 +72,7 @@ test("every figure links to a pinned proof", async ({ page }) => {
   const hrefs = await page
     .locator("a.fig")
     .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
-  expect(hrefs.length).toBeGreaterThan(40);
+  expect(hrefs.length).toBeGreaterThan(20);
   for (const href of hrefs) {
     expect(href).toMatch(
       /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:(?:blob|tree|commit)\/[0-9a-f]{40}|actions\/runs\/\d+|pull\/\d+)/,

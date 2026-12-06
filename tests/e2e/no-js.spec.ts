@@ -5,11 +5,11 @@ import { expect, test } from "@playwright/test";
 
 test("without JavaScript the whole page is readable and nothing is hidden", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Results you can check" })).toBeVisible();
-  const results = page.locator(".result");
-  await expect(results).toHaveCount(15);
-  await results.last().scrollIntoViewIfNeeded();
-  await expect(results.last()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
+  const cards = page.locator(".card");
+  await expect(cards).toHaveCount(13);
+  await cards.last().scrollIntoViewIfNeeded();
+  await expect(cards.last()).toBeVisible();
   await expect(page.locator(".hero-poster")).toBeVisible();
   await expect(page.locator(".automaton-poster")).toBeVisible();
   await expect(page.locator(".automaton canvas")).toHaveCount(0);
@@ -26,7 +26,7 @@ test("without JavaScript the figures show their proven values", async ({ page })
 test("without JavaScript the live table shows its numbers and claims no check", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/projects/sql-under-compression/");
   await expect(page.locator(".live").getByRole("link", { name: "614 / 1,034" })).toBeAttached();
   await expect(page.locator(".live-status")).toBeHidden();
 });
