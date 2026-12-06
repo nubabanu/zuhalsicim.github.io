@@ -18,13 +18,34 @@ export const gpuFleetScheduling: Project = {
   question:
     "On a fleet that mixes old and new GPUs, how much sooner do jobs finish when the scheduler knows which job runs best on which GPU type?",
   answer:
-    "At benchmark GPU speeds, a lot; by the trace's own run times, little. Replaying the Alibaba PAI trace ({6,742 GPUs|fleet} of five types) with per-type speeds from published benchmarks, sending each job to its fastest free GPU type cuts the mean job completion time by {53 %|main} ({95 % CI 52 to 54 %|main}) against a type-blind scheduler, from {83.3 to 39.3 minutes|main}, lower in {10 of 10|main} paired seeds. With every speed gap halved the gain is still {30.5 %|sensitivity}. But the trace's repeated jobs barely show those gaps: where one ran on both an old K80-class GPU and a P100 ({9,241 jobs|calibration}), its median run took {1.01 times|calibration} as long on the old one, while the benchmarks predict {3.10|calibration}. Replayed with the gaps shrunk to the power {0.1|sensitivity} (one is the full benchmark gap, zero none), still a little more than such jobs show, the gain is {6.7 %|sensitivity}.",
-  measured: [
-    "A discrete-event simulator: an event queue, GPUs shared in percent as in the trace, best-fit packing, and the policies. Each job has a fixed amount of work; on a GPU type it runs at that type's speed for its job type.",
-    "Before any policy comparison, the simulator runs as a plain queue against exact results: M/M/1, M/M/c (Erlang C) and M/D/1 (Pollaczek-Khinchine). All {5 cases|validation} land within one standard error, and Little's law holds.",
-    "Ten seeds replay ten separate two-day windows of the trace, with every job and the whole fleet. Changes are paired per seed with a bootstrap interval.",
-    "Almost none of the gain comes from shorter queues: at the trace's own load the mean wait is under a second either way. The gain is placement on faster GPUs.",
-    "To test the speed table, every successful run whose GPU tasks all ran on one type is keyed by its PAI group tag (same entry script, parameters and data) and its GPU request. For each key and each pair of types it ran on, the ratio of its median run times is set against the ratio the table predicts, and one exponent sums up how much of the predicted gap shows.",
+    "Under benchmark GPU speedups, type-aware placement cuts mean job completion time roughly in half, driven by placing jobs on faster free GPUs rather than shorter queues. Checking the Alibaba trace's own repeated jobs tells a different story: jobs run on both older and newer GPUs barely sped up, shrinking the realistic scheduling gain to a few percent.",
+  analysis: [
+    {
+      label: "Cluster trace & fleet",
+      detail:
+        "Alibaba PAI production trace spanning {6,742 GPUs|fleet} across five GPU types, replayed across ten separate two-day windows using paired seeds and bootstrap intervals.",
+    },
+    {
+      label: "Simulator & queue checks",
+      detail:
+        "Discrete-event simulator modelling fractional GPU sharing and best-fit packing. Validated before policy runs against exact queueing theory: M/M/1, M/M/c (Erlang C), M/D/1 (Pollaczek-Khinchine), and Little's law.",
+    },
+    {
+      label: "Mechanism check",
+      detail:
+        "At the trace's own load, mean queue wait stays under a second for both schedulers, confirming that any completion-time saving comes from GPU speed differences rather than queueing.",
+    },
+    {
+      label: "Empirical calibration",
+      detail:
+        "Cross-checked the benchmark speed table against repeated jobs in the trace (matched by identical PAI group tag and GPU request) that ran across multiple GPU types, then swept a gap-scaling exponent from zero to squared benchmark gaps.",
+    },
+  ],
+  results: [
+    "Benchmark speed assumptions: mean job completion time drops by {53 %|main} ({95 % CI 52 to 54 %|main}), from {83.3 to 39.3 minutes|main}, winning in {10 of 10|main} paired seeds; halving every speed gap still yields {30.5 %|sensitivity}.",
+    "Empirical trace calibration: across {9,241 jobs|calibration} run on both K80-class and P100 GPUs, the median run took {1.01 times|calibration} as long on the older GPU versus {3.10|calibration} predicted by benchmarks.",
+    "Realistic scaled gain: shrinking speed gaps to exponent {0.1|sensitivity} (still slightly above what repeated jobs show) cuts the scheduling gain to {6.7 %|sensitivity}.",
+    "Queueing validation: all {5 cases|validation} against exact M/M/1, M/M/c and M/D/1 theory landed within one standard error.",
   ],
   limits: [
     "The trace does not say how fast a job would have run elsewhere, so the speed table comes from benchmarks. I checked it against the trace: fitted to the run times of {11,519 repeated jobs|calibration} that ran on two or more GPU types, the gaps come out at the power {-0.12|calibration}, and for long runs of one task and one instance at {+0.05|calibration} ({95 % CI +0.02 to +0.09|calibration}). Why these jobs barely sped up on faster GPUs is open, and the runs of one job on different types need not have had the same inputs.",

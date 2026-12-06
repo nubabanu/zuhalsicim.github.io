@@ -18,13 +18,34 @@ export const releaseGate: Project = {
   question:
     "May this candidate model replace the current release, and if not, why? And what should the answer be when the benchmark cannot tell?",
   answer:
-    "On the real results of sql-under-compression it holds q4_k_m: {59 questions lost and 26 gained|q4Data} against f16 ({p = 0.00045|statsTests}), more than the {1-point|policy} policy allows, although it is {2.6 times|speedData} as fast. q8_0 ships. q5_k_m gets cannot tell: no loss is shown, but with {34|statsTests} differing questions a loss of {1 point|policy} could hide in that run. {134 tests|ci} pass in CI.",
-  measured: [
-    "The app pairs a candidate with the current release question by question. Only the questions where they differ count: lost (current right, candidate wrong) and gained (the reverse). The exact two-sided sign test says how likely a split this uneven is if both are equally good.",
-    "Hold means a loss is shown and it is larger than the policy allows. Cannot tell means no loss is shown, but the run could not have shown a loss of the allowed size either. Ship is everything else.",
-    "For every number of differing questions the app computes the smallest net loss the test could call significant: {9, 14 and 21 questions|statsTests} for q8_0, q5_k_m and q4_k_m. That number decides between ship and cannot tell.",
-    "Speed and memory are single measurements, so they only give ship or hold. The default policy: at most {1 point|policy} of accuracy loss, at least {1.2 times|policy} the speed, at most {4 GB|policy} of peak memory, significance level {0.05|policy}.",
-    "Tests: {118 backend tests and 16 frontend tests|ci}. CI also starts the app with docker compose, as the quick start does, and asks it for the q4_k_m decision, which must be hold.",
+    "A release gate should never treat an inconclusive benchmark as a pass. On the real sql-under-compression data, the gate holds q4_k_m because its accuracy loss exceeds policy despite strong speedups, ships q8_0, and returns cannot tell for q5_k_m because too many questions disagreed to rule out a policy-breaking regression.",
+  analysis: [
+    {
+      label: "Three-way verdict",
+      detail:
+        "Hold means a statistically significant loss exceeds the policy limit; cannot tell means no loss was proven, yet the run lacked power to detect a loss of the allowed size; ship covers everything else.",
+    },
+    {
+      label: "Paired statistics",
+      detail:
+        "Pairs candidate and baseline question by question on disagreements only (lost vs gained) with an exact two-sided sign test, then computes the smallest detectable net loss at that disagreement count to separate ship from cannot tell.",
+    },
+    {
+      label: "Default policy",
+      detail:
+        "Allows at most {1 point|policy} of accuracy loss at significance level {0.05|policy}, requires at least {1.2 times|policy} speed, and caps peak memory at {4 GB|policy} (speed and memory yield ship or hold only).",
+    },
+    {
+      label: "Verification",
+      detail:
+        "Tested against the committed sql-under-compression outputs plus a live Docker Compose CI check that queries the running service for the q4_k_m hold decision.",
+    },
+  ],
+  results: [
+    "Verdict on q4_k_m (hold): {59 questions lost and 26 gained|q4Data} against f16 ({p = 0.00045|statsTests}), exceeding the {1-point|policy} limit even at {2.6 times|speedData} the speed.",
+    "Verdicts on q8_0 and q5_k_m: q8_0 ships; q5_k_m returns cannot tell because {34|statsTests} differing questions could still hide a {1 point|policy} regression.",
+    "Detectable-loss thresholds: the smallest net loss the sign test can flag is {9, 14 and 21 questions|statsTests} for q8_0, q5_k_m and q4_k_m respectively.",
+    "Test suite: {134 tests|ci} pass in CI ({118 backend tests and 16 frontend tests|ci}).",
   ],
   limits: [
     "The gate compares the observed loss with the allowance. It is not a formal non-inferiority test.",

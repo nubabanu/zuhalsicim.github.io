@@ -30,7 +30,14 @@ test("hreflang links point both ways", async ({ page }) => {
 
 test("a project page answers its question with proof and how to reproduce it", async ({ page }) => {
   await page.goto("/projects/cooling-surrogate/");
-  for (const name of ["Answer", "How it was measured", "Proof", "Reproduce it", "Limits"]) {
+  for (const name of [
+    "Answer",
+    "Case analysis",
+    "Numerical results",
+    "Proof",
+    "Reproduce it",
+    "Limits",
+  ]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
   await expect(page.getByRole("link", { name: "CI run 46297974432" })).toHaveAttribute(

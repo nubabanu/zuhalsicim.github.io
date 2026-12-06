@@ -14,18 +14,41 @@ export const tunnelTaught: Project = {
   liveUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
   liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal" },
   summary: {
-    en: "A 2D lattice-Boltzmann wind tunnel in Python/NVIDIA Warp and browser WebGPU that scores aerodynamic fairings across {23|board} AI designers ({66|board} attempts, {623|board} answers): one attempt ranked Grok 4.7 second ({1.115|board}), three attempts dropped it to ninth ({1.169|board}), and web/code tools did not beat plain text.",
-    de: "Ein 2D-Lattice-Boltzmann-Windkanal in Python/NVIDIA Warp und WebGPU im Browser bewertet Verkleidungen von {23|board} KI-Designern ({66|board} Versuche, {623|board} Antworten): Ein Versuch setzte Grok 4.7 auf Platz zwei ({1,115|board}), drei Versuche auf Platz neun ({1,169|board}), und Web-/Code-Tools schlugen reinen Text nicht.",
+    en: "A 2D lattice-Boltzmann wind tunnel in Python/NVIDIA Warp and browser WebGPU scoring aerodynamic fairings from {23|board} AI designers: single attempts ranked shapes rather than models, web and code tools did not beat plain text, and sub-cell grid averaging kept a {2,048|curse}-run optimiser from cheating the coarse grid.",
+    de: "Ein 2D-Lattice-Boltzmann-Windkanal in Python/NVIDIA Warp und WebGPU im Browser bewertet Verkleidungen von {23|board} KI-Designern: Einzelversuche ordneten eher Formen als Modelle ein, Web- und Code-Tools schlugen reinen Text nicht, und Subzell-Mittelung verhinderte, dass ein Optimierer mit {2.048|curse} Läufen das grobe Gitter ausnutzte.",
   },
   question:
     "When a real fluid-dynamics solver replaces an LLM judge, how well do language models design low-drag fairings in eight tunnel runs, can a long optimiser cheat the coarse practice grid, and how stable is a single-attempt leaderboard?",
   answer:
-    "Across {23|board} scored designers, {66|board} attempts and {623|board} recorded answers (bare cargo official drag {1.519|trial}), only Claude Fable stayed tightly clustered across all {3|board} attempts ({1.1035|board}, {1.1038|board} and {1.1057|board}, removing {27 %|board} of drag with {8|board} practice runs per attempt). Single attempts ranked shapes rather than designers: Grok 4.7 scored {1.115|board} first (second overall) and {1.320|board} and {1.169|board} next (ninth overall), while web search and code execution in Grok 4.7 Heavy scored a {1.173|board} median versus {1.169|board} with no tools. Shifting the bare cargo by a fraction of one coarse grid cell moved drag from {1.446 to 1.593|study} ({10 %|study} spread), so the official judge averages {4|curse} sub-cell offsets on a finer curved-wall grid; {2,048|curse} CMA-ES practice runs did not reward-hack it (rank correlation {0.988|curse}, reaching {1.093|curse} official drag and passing the top eight-run LLM designs between {512 and 1,024|curse} runs).",
-  measured: [
-    "Solver validated against the Schaefer and Turek cylinder-in-a-channel benchmark: drag {5.594|channel} and lift {0.0104|channel} at low Reynolds number, plus peak drag {3.251|channel}, peak lift {0.992|channel} and Strouhal number {0.302|channel} in the shedding regime.",
-    "Throughput reaches {746 million|referee} cell updates per second on a laptop RTX 3050 ({27 times|referee} CPU) and {2,455 million|refereeT4} cell updates per second on a Tesla T4 in batches of {16|refereeT4}; browser WebGPU matches Python Warp on bare cargo ({1.5583 against 1.558|trial}).",
-    "All {36|refereeT4} recorded official trial numbers (drag, spread and four grid positions across six shapes) reproduced identically to four decimal places across GPUs; Hypothesis fuzzing ran {10,000|commit} generated inputs per rule over every parser before the sitting.",
-    "Blind random search placed sixteenth of {23|board} ({10|board} attempts, median {1.236|board}), while CMA-ES needed between {512 and 1,024|curse} practice runs to pass the best eight-run language-model attempts.",
+    "Strong language models cut drag substantially within eight practice runs, yet single-attempt leaderboards are noisy because most models swing widely across repeats while only Claude Fable stayed tightly clustered. Giving a model web search and code execution did not beat plain text. On the solver side, sub-cell placement on a coarse grid shifts bare-cargo drag enough to distort rankings, so averaging four sub-cell offsets on a finer curved-wall judge kept a long CMA-ES sweep aligned with true drag instead of reward-hacking the practice grid.",
+  analysis: [
+    {
+      label: "Task & cohort",
+      detail:
+        "Design a low-drag aerodynamic fairing around a fixed cargo box within {8|board} coarse practice runs per attempt. The board scores {23|board} designers across {66|board} attempts and {623|board} recorded answers via five routes (API endpoints, Kaggle, desktop agents, chat apps, plus random search and CMA-ES baselines).",
+    },
+    {
+      label: "Grid & official judge",
+      detail:
+        "Because shifting the bare cargo by a fraction of one coarse cell moved drag from {1.446 to 1.593|study} ({10 %|study} spread), practice runs use a fast coarse grid while official scores average {4|curse} sub-cell offsets on a finer curved-wall grid.",
+    },
+    {
+      label: "Solver validation",
+      detail:
+        "Validated against the Schaefer and Turek cylinder-in-a-channel benchmark in both steady low-Reynolds and vortex-shedding regimes, cross-checked between Python/NVIDIA Warp and browser WebGPU, and fuzzed with Hypothesis ({10,000|commit} generated inputs per rule).",
+    },
+    {
+      label: "Repeat & optimiser checks",
+      detail:
+        "Multi-attempt repeats separate repeatable design skill from lucky single shapes, and a {2,048|curse}-run CMA-ES sweep tests whether long search can exploit coarse-grid artefacts.",
+    },
+  ],
+  results: [
+    "Top LLM consistency: against bare cargo official drag of {1.519|trial}, Claude Fable clustered tightly across all {3|board} attempts ({1.1035|board}, {1.1038|board} and {1.1057|board}, removing {27 %|board} of drag).",
+    "Single-attempt noise and tool use: Grok 4.7 scored {1.115|board} on its first try (second overall) but {1.320|board} and {1.169|board} on repeats (ninth overall). Grok 4.7 Heavy with web search and code execution reached a {1.173|board} median versus {1.169|board} with plain text.",
+    "Baselines and anti-cheat check: blind random search placed sixteenth of {23|board} ({10|board} attempts, median {1.236|board}). CMA-ES reached {1.093|curse} official drag after {2,048|curse} practice runs with {0.988|curse} rank correlation to the official judge, passing the best eight-run LLM attempts between {512 and 1,024|curse} runs.",
+    "Physics benchmark and cross-GPU parity: cylinder drag {5.594|channel} and lift {0.0104|channel} at low Reynolds number, plus shedding peak drag {3.251|channel}, peak lift {0.992|channel} and Strouhal number {0.302|channel}. All {36|refereeT4} official trial values reproduced identically to four decimal places across GPUs, and browser WebGPU matched Python Warp on bare cargo ({1.5583 against 1.558|trial}).",
+    "Throughput: {746 million|referee} cell updates per second on a laptop RTX 3050 ({27 times|referee} CPU) and {2,455 million|refereeT4} cell updates per second on a Tesla T4 in batches of {16|refereeT4}.",
   ],
   limits: [
     "One aerodynamic task and at most five attempts per model route; tall outlines spanning nearly the full build box destabilised the coarse practice run in {94 of 623|board} answers.",

@@ -79,6 +79,11 @@ export const PROJECT_SLUGS = [
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
+interface AnalysisPoint {
+  readonly label: string;
+  readonly detail: Claim;
+}
+
 export interface Project {
   readonly slug: ProjectSlug;
   readonly area: "llm" | "science";
@@ -87,7 +92,8 @@ export interface Project {
   readonly summary: Localized<Claim>;
   readonly question: Claim;
   readonly answer: Claim;
-  readonly measured: readonly Claim[];
+  readonly analysis: readonly AnalysisPoint[];
+  readonly results: readonly Claim[];
   readonly limits: readonly Claim[];
   readonly reproduce: { readonly commands: readonly string[]; readonly note: Claim };
   readonly sources: Sources;

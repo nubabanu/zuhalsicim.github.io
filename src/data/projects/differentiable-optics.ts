@@ -18,12 +18,33 @@ export const differentiableOptics: Project = {
   question:
     "Can I write a wave-optics simulator in JAX that is right to round-off, and is its gradient worth having?",
   answer:
-    "Yes to both, while the sampling conditions hold. Against the exact Gaussian beam the propagator is off by at most {8.43e-16|verification} in float64 (relative L2 error). Designing a top-hat phase mask with jax.grad brings the RMS error inside the target to {0.0735, against 0.196|design} for Gerchberg-Saxton (medians over {10 starts|design}, lower in {10 of 10|design}). Gerchberg-Saxton still puts slightly more light into the target, {95.2 % against 93.1 %|design}.",
-  measured: [
-    "The angular spectrum method propagates a scalar field through free space; a split-step method handles a graded-index medium. Each part is checked against an exact answer.",
-    "The Gaussian-beam formula is itself only paraxial, so for the exact propagator I derived the first correction and checked it by quadrature in two different variables.",
-    "Where the sampling window is too small, the error equals what the periodic FFT predicts, so the failures are understood, not just observed.",
-    "The design runs both methods from the same random starts on the same targets, and pairs them per start.",
+    "Yes to both while the sampling conditions hold: the JAX propagator matches the exact analytical Gaussian beam to float64 round-off, and optimising phase masks through jax.grad cuts target RMS error sharply compared with Gerchberg-Saxton from every random start. Gerchberg-Saxton still puts slightly more total energy inside the target region, making the trade-off explicit.",
+  analysis: [
+    {
+      label: "Propagators",
+      detail:
+        "Scalar monochromatic wave propagation in JAX: angular spectrum method for free space and split-step propagation for a graded-index medium, each verified against an exact analytical solution.",
+    },
+    {
+      label: "Non-paraxial reference",
+      detail:
+        "Because the standard Gaussian-beam formula is itself paraxial, the exact propagator is verified using a derived first-order correction cross-checked by numerical quadrature in two coordinate variables.",
+    },
+    {
+      label: "Aliasing diagnosis",
+      detail:
+        "When the sampling window is narrowed too far, measured error matches periodic FFT wrap-around predictions so failure boundaries are analytically understood.",
+    },
+    {
+      label: "Inverse-design setup",
+      detail:
+        "Top-hat phase-mask design compares jax.grad (Adam) against classic Gerchberg-Saxton paired from the same {10|design} random initialisations on identical targets.",
+    },
+  ],
+  results: [
+    "Forward-model accuracy: relative L2 error against the exact Gaussian beam is at most {8.43e-16|verification} in float64.",
+    "Phase-mask uniformity: jax.grad reaches a median target RMS error of {0.0735, against 0.196|design} for Gerchberg-Saxton across {10 starts|design}, winning in {10 of 10|design} paired runs.",
+    "Energy efficiency trade-off: Gerchberg-Saxton places slightly more total intensity inside the target window ({95.2 % against 93.1 %|design}).",
   ],
   limits: [
     "Scalar, monochromatic waves only, with an ideal phase-only mask. No polarisation.",

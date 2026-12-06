@@ -18,12 +18,34 @@ export const mixedPrecisionStencils: Project = {
   question:
     "In a climate-model-style stencil, where is float32 safe, where does it break, and which mixed-precision fix restores the float64 answer, measured rather than assumed?",
   answer:
-    "It breaks where a small increment is added to a large stored value. Diffusing {0.01 K|diffusion} on {288 K|diffusion}, {84.5 %|diffusion} of the float32 updates were rounded away entirely, and after {1,000 steps|diffusion} the error was {386 %|diffusion} of the perturbation. Storing the deviation from {288 K|diffusion} in float32 brings the error down to {0.325 %|diffusion} of the scheme's own discretisation error. Doing the step in float64 and storing the result in float32 does not help: it still lost {84.7 %|diffusion} of the updates.",
-  measured: [
-    "Three cases with an exact answer: tracer advection, diffusion of a small perturbation on a large background, and linear shallow-water gravity waves. Errors are measured against the exact solution of the discrete scheme, computed per Fourier mode, so rounding error is never measured against another run.",
-    "Six precision variants share one time loop written in increment form, q + dq, so the one place where a small change meets a large stored value is a single addition.",
-    "Each variant runs on {200|diffusion} random initial conditions for diffusion. Medians come with bootstrap intervals, and variants are compared with paired tests.",
-    "The schemes converge at the orders theory predicts: {2.99, 2.01 and 2.00|verification} for advection, diffusion and shallow water. One kernel is also written in gt4py and checked against NumPy after every step.",
+    "Single-precision float32 fails whenever a small tendency update is added to a large stored background state, because most small increments round straight to zero. Computing the step in float64 while keeping the stored state in float32 does not fix it; storing only the perturbation around the reference background in float32 restores float64 accuracy well below the scheme's own discretisation error.",
+  analysis: [
+    {
+      label: "Test cases",
+      detail:
+        "Three linear PDE stencils on a doubly periodic grid with exact analytical Fourier solutions: tracer advection, diffusion of a small {0.01 K|diffusion} perturbation on a {288 K|diffusion} background, and linear shallow-water gravity waves.",
+    },
+    {
+      label: "Precision variants",
+      detail:
+        "Six variants share one increment time loop (q + dq) so the rounding bottleneck sits at a single addition: pure float32, float64 step with float32 state, float32 Kahan summation, float64 state with float32 tendency, float32 perturbation storage, and float64 baseline.",
+    },
+    {
+      label: "Exact reference & sampling",
+      detail:
+        "Errors are computed per Fourier mode against the exact discrete solution rather than another numerical run. Diffusion runs across {200|diffusion} random initial conditions with paired bootstrap tests.",
+    },
+    {
+      label: "Portability check",
+      detail:
+        "One stencil kernel is also implemented in gt4py and checked step by step against NumPy in CI.",
+    },
+  ],
+  results: [
+    "Silent update loss: diffusing {0.01 K|diffusion} on {288 K|diffusion}, pure float32 rounded away {84.5 %|diffusion} of updates and reached {386 %|diffusion} perturbation error after {1,000 steps|diffusion} ({6,248 times|diffusion} the scheme's discretisation error).",
+    "Failed partial fix: computing the step in float64 while storing the state in float32 still lost {84.7 %|diffusion} of updates and stayed at {6,248 times|diffusion} the discretisation error.",
+    "Working fix: storing the deviation from {288 K|diffusion} in float32 cut rounding error to {0.325 %|diffusion} of the discretisation error (compared with {35.6 times|diffusion} for Kahan summation and {18.6 times|diffusion} for float64 state with float32 tendencies).",
+    "Scheme verification: observed convergence orders matched theory at {2.99, 2.01 and 2.00|verification} for advection, diffusion and shallow water.",
   ],
   limits: [
     "Linear cases with constant coefficients on a doubly periodic grid, not a full dynamical core. A nonlinear flux needs the reference state handled inside the flux; that is not tested.",

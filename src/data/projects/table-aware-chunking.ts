@@ -18,12 +18,32 @@ export const tableAwareChunking: Project = {
   question:
     "Does a chunker that keeps tables whole find the evidence for a question more often than one that cuts by length, at the same size budget and with the same embedding model?",
   answer:
-    "Against fixed token windows, yes: {+9.3|cmp} recall@5 points at {256 tokens|cmp} ({95 % interval +5.7 to +13.0|cmp}) and {+11.7|cmp} at {128 tokens|cmp} ({+8.1 to +15.3|cmp}), on all {1,147|cmp} FinQA test questions. Against a recursive splitter it depends on the size: no measurable gain at {256 tokens|cmp} ({+1.2, interval -0.6 to +3.1|cmp}), {+3.3|cmp} at {128 tokens|cmp}.",
-  measured: [
-    "Three chunkers at the same budgets: fixed token windows, a recursive splitter that prefers paragraph and line breaks, and a structure-aware chunker that keeps each table whole or splits it into groups of whole rows with the header repeated.",
-    "Same embedding model for all (multilingual-e5-small), searched against all {2,789|manifest} pages. Evidence recall@5: the share of a question's annotated evidence found in the top five chunks.",
-    "Comparisons are paired per question. The intervals are bootstrap intervals clustered by page, because questions on the same page are not independent.",
-    "The comparisons were planned before the run. One more comparison, the variant with a context sentence before each table piece against the recursive splitter, is marked in the results as added after the run.",
+    "Yes against fixed token windows at both tested chunk budgets, because naive length cuts sever table rows from their headers and surrounding context. Against a recursive paragraph-and-line splitter, table-aware chunking only pulls clearly ahead at the tighter chunk budget where tables are forced to split.",
+  analysis: [
+    {
+      label: "Dataset & splits",
+      detail:
+        "FinQA financial report corpus spanning {2,789|manifest} pages and {8,281|manifest} total questions ({6,251|manifest} train, {883|manifest} dev, {1,147|manifest} test across {380|manifest} test pages).",
+    },
+    {
+      label: "Evidence breakdown",
+      detail:
+        "On the {1,147|manifest} evaluated test questions, {706|manifest} require table evidence only, {283|manifest} text evidence only, and {158|manifest} mixed table-and-text evidence.",
+    },
+    {
+      label: "Chunkers & budgets",
+      detail:
+        "Compares fixed token windows, a recursive paragraph/line splitter, and a structure-aware chunker that keeps tables whole or repeats headers across whole-row groups, matched at {128|cmp} and {256|cmp} token budgets.",
+    },
+    {
+      label: "Retrieval & statistics",
+      detail:
+        "All variants use multilingual-e5-small across all {2,789|manifest} pages, scored on evidence recall@5 with paired comparisons and page-clustered bootstrap intervals. Pre-registered comparisons are separated from a post-hoc context-prefix variant.",
+    },
+  ],
+  results: [
+    "Versus fixed token windows (all {1,147|cmp} FinQA test questions): {+9.3|cmp} recall@5 points at {256 tokens|cmp} ({95 % interval +5.7 to +13.0|cmp}) and {+11.7|cmp} points at {128 tokens|cmp} ({+8.1 to +15.3|cmp}).",
+    "Versus recursive splitter: no measurable difference at {256 tokens|cmp} ({+1.2, interval -0.6 to +3.1|cmp}), rising to a clear {+3.3|cmp} point gain at {128 tokens|cmp}.",
   ],
   limits: [
     "One domain (financial reports), one small embedding model, English only.",

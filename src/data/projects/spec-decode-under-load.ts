@@ -12,18 +12,35 @@ export const specDecodeUnderLoad: Project = {
   area: "llm",
   commit,
   summary: {
-    en: "When speculative decoding stops paying under vLLM load on an A100: EAGLE-3 doubles single-stream speed ({2.03 times|tables}) and pays up to {112|tables} requests in flight on MT-Bench, while a Qwen3-0.6B draft model slows every run ({0.39 to 0.94 times|tables}) despite the longest accepted drafts.",
-    de: "Wann sich spekulatives Dekodieren unter vLLM-Last auf einer A100 nicht mehr lohnt: EAGLE-3 verdoppelt den Einzelstrom ({2,03-mal|tables}) und zahlt sich auf MT-Bench bis {112|tables} parallele Anfragen aus, während ein Qwen3-0.6B-Entwurfsmodell jeden Lauf bremst ({0,39- bis 0,94-mal|tables}), obwohl es die längsten Entwürfe trifft.",
+    en: "When speculative decoding stops paying under vLLM load on an A100: EAGLE-3 doubles single-stream speed ({2.03 times|tables}) and stays ahead to {112|tables} requests in flight, while a standalone Qwen3-0.6B draft model slows every run.",
+    de: "Wann sich spekulatives Dekodieren unter vLLM-Last auf einer A100 nicht mehr lohnt: EAGLE-3 verdoppelt den Einzelstrom ({2,03-mal|tables}) und bleibt bis {112|tables} parallele Anfragen schneller, während ein eigenständiges Qwen3-0.6B-Draft-Modell jeden Lauf bremst.",
   },
   question:
     "Speculative decoding speeds up one request on an idle GPU, where checking draft tokens is nearly free. Under concurrent vLLM load, rejected guesses take compute from other requests: at what concurrency does each drafter stop paying, and does speculation change greedy answers?",
   answer:
-    "Across {82 runs|summary} on one NVIDIA A100-SXM4-40GB with Qwen3-8B in vLLM 0.33.0 ({0|tables} failed requests), BF16 EAGLE-3 with {3|tables} draft tokens reaches {154 tokens/s|tables} ({2.03 times|tables}) at {1|tables} request in flight on MT-Bench, stays ahead through {32|tables} ({3,007 tokens/s|tables}, {1.59 times|tables}), and crosses below baseline around {112|tables} in flight ({0.94 times|tables} at {128|tables}); trimming to {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}, {1.06 times|tables}). Stacking FP8 weights with EAGLE-3 reaches {221 tokens/s|tables} ({4 ms|tables} median TPOT, {1.88 times|tables} over FP8 alone and {221 against 76 tokens/s|tables} over BF16) at {1|tables} in flight and stops paying around {50|tables} in flight ({28|tables} on Spider). Prompt n-gram lookup stops paying at {6 to 18|tables} in flight and drops to {0.46 times|tables} at {128|tables}, while the standalone Qwen3-0.6B draft model achieves the highest acceptance length ({3.22 tokens/step|tables} on Spider) yet runs at {0.39 to 0.94 times|tables} everywhere because three full draft-model passes raise median TTFT from {30 to 130 ms|tables}. With VLLM_BATCH_INVARIANT=1, EAGLE-3 matches baseline token for token on {1,034 of 1,034|tables} Spider questions at both {8 and 128|tables} in flight while keeping a {1.56 times|tables} speedup at {8|tables}.",
-  measured: [
-    "Target model Qwen3-8B in BF16 and official W8A16 FP8, compared across three drafters (prompt n-gram lookup, standalone Qwen3-0.6B, and RedHatAI's one-layer EAGLE-3 head), two workloads (all {1,034|tables} Spider dev SQL prompts and {80|tables} MT-Bench first turns) and four closed-loop concurrency levels ({1, 8, 32 and 128|tables} requests in flight), all greedy with prefix caching disabled.",
-    "Per-run vLLM /metrics counters record drafted and accepted tokens by position; at load {1|tables}, client-side tokens per streamed piece independently confirm the engine step yield ({2.30 vs 2.29|tables} for BF16 EAGLE-3 and {1.16 vs 1.16|tables} for n-gram on MT-Bench).",
-    "Token-for-token losslessness and SQL execution accuracy across {45|tables} scored Spider runs ({67.8 to 68.9 %|tables}, every paired sign test {p >= 0.180|tables}). Re-querying all {1,192|tables} non-batch-invariant splits found both competing tokens in the top {20|tables} every time ({499|tables} with logprob gap below {0.01|tables}, median gap {0.1250|tables}).",
-    "Draft-length sweeps at {1, 3 and 5|tables} speculative tokens plus serving cost per million output tokens at {0.816 USD|tables} per A100 hour ({0.045 USD|tables} minimum for BF16 EAGLE-3 at {1|tables} draft token and {128|tables} in flight).",
+    "Lightweight single-layer EAGLE-3 drafts double single-stream throughput and remain faster than baseline deep into concurrent load, whereas shortening the draft length extends the break-even point further. Prompt n-gram lookup loses its advantage at low concurrency, and a standalone Qwen3-0.6B draft model slows every load level despite high acceptance because extra draft passes inflate latency. With batch-invariant scheduling enabled, EAGLE-3 reproduces greedy baseline answers token for token.",
+  analysis: [
+    {
+      label: "Models & drafters",
+      detail:
+        "Qwen3-8B in BF16 and official W8A16 FP8 on one NVIDIA A100-SXM4-40GB in vLLM 0.33.0 ({82 runs|summary}, {0|tables} failed requests), comparing prompt n-gram lookup, standalone Qwen3-0.6B, and RedHatAI's one-layer EAGLE-3 head across draft lengths {1, 3 and 5|tables}.",
+    },
+    {
+      label: "Workloads & load sweep",
+      detail:
+        "Two contrasting workloads (all {1,034|tables} Spider dev SQL prompts and {80|tables} MT-Bench first turns) tested at four closed-loop concurrency levels ({1, 8, 32 and 128|tables} requests in flight), greedy with prefix caching off.",
+    },
+    {
+      label: "Telemetry & losslessness",
+      detail:
+        "Per-position draft acceptance logged from vLLM /metrics and cross-checked against client streamed chunks. Greedy token-for-token losslessness and SQL execution accuracy are audited both with and without VLLM_BATCH_INVARIANT=1, plus serving cost at {0.816 USD|tables} per A100 hour.",
+    },
+  ],
+  results: [
+    "BF16 EAGLE-3 on MT-Bench: {154 tokens/s|tables} ({2.03 times|tables}) at {1|tables} in flight and {3,007 tokens/s|tables} ({1.59 times|tables}) at {32|tables}, crossing below baseline around {112|tables} ({0.94 times|tables} at {128|tables}). Trimming to {1|tables} draft token still wins at {128|tables} ({5,011 against 4,722 tokens/s|tables}, {1.06 times|tables}, {0.045 USD|tables} per million output tokens).",
+    "FP8 + EAGLE-3: hits {221 tokens/s|tables} ({4 ms|tables} median TPOT, {1.88 times|tables} over FP8 alone and {221 against 76 tokens/s|tables} over BF16) at {1|tables} in flight, stopping around {50|tables} in flight ({28|tables} on Spider).",
+    "Other drafters: prompt n-gram lookup crosses below baseline at {6 to 18|tables} in flight ({0.46 times|tables} at {128|tables}); standalone Qwen3-0.6B reaches the highest acceptance ({3.22 tokens/step|tables} on Spider) yet runs at {0.39 to 0.94 times|tables} everywhere as three draft passes lift median TTFT from {30 to 130 ms|tables}.",
+    "Losslessness & telemetry check: with VLLM_BATCH_INVARIANT=1, EAGLE-3 matches baseline on {1,034 of 1,034|tables} Spider questions at both {8 and 128|tables} in flight ({1.56 times|tables} speedup at {8|tables}). Across {45|tables} scored Spider runs, SQL accuracy stayed {67.8 to 68.9 %|tables} (all paired sign tests {p >= 0.180|tables}); every one of {1,192|tables} non-batch-invariant splits kept both competing tokens in the top {20|tables} ({499|tables} with logprob gap under {0.01|tables}, median {0.1250|tables}), and client chunk yields matched engine metrics ({2.30 vs 2.29|tables} for EAGLE-3, {1.16 vs 1.16|tables} for n-gram at load {1|tables}).",
   ],
   limits: [
     "One GPU (NVIDIA A100-SXM4-40GB, sm_80), one model family (Qwen3-8B) and vLLM 0.33.0. On Hopper or Blackwell GPUs with native FP8 Tensor Cores, high-concurrency FP8 prefill scales further than Ampere's weight-only W8A16 Marlin path.",

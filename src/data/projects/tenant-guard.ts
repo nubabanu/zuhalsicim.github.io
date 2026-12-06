@@ -18,13 +18,33 @@ export const tenantGuard: Project = {
   question:
     "Can one tenant of a multi-tenant API read or change another tenant's data, even through an endpoint that forgets the tenant filter?",
   answer:
-    "Not with row-level security underneath. I attacked my own API {252 times|isolation}, through the real endpoints and through deliberately buggy ones. With only the app's SQLAlchemy filter, {108|isolation} attempts got through, all of them through the buggy endpoints. With PostgreSQL row-level security, {none|isolation} did. Against a real Keycloak, {13 of 13|tokens} bad tokens were rejected, and the whole guard adds {0.61 ms|overhead} per request at p50.",
-  measured: [
-    "{3 tenants|isolation} with {3 roles|isolation} each. Every tenant attacks every other tenant's records: list, get, change, delete, and a chat request with a spoofed tenant header. The buggy endpoints run raw SQL or an ORM query that opts out of the filter.",
-    "Four configurations: filter plus row-level security (shipped), row-level security only, filter only, and neither. Neither is the harness check: there, {72 of 72|isolation} reads must get through, and they do.",
-    "The application connects as a PostgreSQL role that is not a superuser and cannot bypass row-level security. Each transaction sets the tenant with SET LOCAL.",
-    "Bad tokens sent to a real Keycloak in CI: expired, wrong issuer, wrong audience, alg=none, a user without a tenant, a payload with the tenant switched, signed with an old key after rotation, and more.",
-    "Overhead: the same endpoint with and without the guard, {3,000|overhead} requests each.",
+    "Not when PostgreSQL row-level security enforces isolation underneath the application. Application-level ORM filters leak data as soon as a route runs raw SQL or forgets the tenant scope, whereas database-enforced row-level security blocked every cross-tenant attempt across both clean and deliberately buggy endpoints while adding sub-millisecond median overhead.",
+  analysis: [
+    {
+      label: "Attack matrix",
+      detail:
+        "{3 tenants|isolation} with {3 roles|isolation} each attack every other tenant's records across list, get, update, delete, and spoofed-header chat routes, including deliberately buggy endpoints that opt out of the ORM filter or run raw SQL.",
+    },
+    {
+      label: "Defense configurations",
+      detail:
+        "Four setups tested against the same {252|isolation}-attempt matrix: ORM filter plus row-level security (shipped), row-level security alone, ORM filter alone, and neither (control check ensuring {72 of 72|isolation} unprotected reads pass).",
+    },
+    {
+      label: "Database enforcement",
+      detail:
+        "The application connects as a non-superuser PostgreSQL role that cannot bypass row-level security, binding the active tenant per transaction with SET LOCAL.",
+    },
+    {
+      label: "Auth & latency setup",
+      detail:
+        "Invalid tokens are tested against a live Keycloak container in CI (expired, wrong issuer, wrong audience, alg=none, missing tenant, tampered payload, rotated signing key). Overhead compares the same endpoint with and without the guard over {3,000|overhead} requests each.",
+    },
+  ],
+  results: [
+    "Cross-tenant isolation ({252|isolation} attempts): {0|isolation} succeeded with filter plus row-level security or row-level security alone, {108|isolation} leaked with the ORM filter only (all through the buggy endpoints), and {198|isolation} leaked with neither.",
+    "Token rejection (live Keycloak): {13 of 13|tokens} invalid or tampered tokens rejected.",
+    "Request latency overhead: {0.61 ms|overhead} median (p50) added per request.",
   ],
   limits: [
     "One tenant per token. Users in several Keycloak organisations would need an explicit tenant selection step.",

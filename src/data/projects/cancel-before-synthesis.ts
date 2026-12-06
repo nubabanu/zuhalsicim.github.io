@@ -12,20 +12,40 @@ export const cancelBeforeSynthesis: Project = {
   area: "science",
   commit,
   summary: {
-    en: "An exact gate-cancellation pass for Qiskit that runs before multi-controlled gates are split. On {209|mqt} MQT Bench circuits it changes almost nothing ({0.07 %|mqt} fewer two-qubit gates). In {10 of 12|lowered} programs that test one condition three times, redundant by construction, it needs {59.8 to 62.7 %|lowered} fewer two-qubit gates than the best stock Qiskit pipeline.",
-    de: "Ein exakter Pass für Qiskit, der sich aufhebende Gatter entfernt, bevor mehrfach gesteuerte Gatter zerlegt werden. Auf {209|mqt} MQT-Bench-Schaltungen ändert er fast nichts ({0,07 %|mqt} weniger Zwei-Qubit-Gatter). In {10 von 12|lowered} Programmen, die eine Bedingung dreimal prüfen und damit von vornherein redundant sind, braucht er {59,8 bis 62,7 %|lowered} weniger Zwei-Qubit-Gatter als die beste unveränderte Qiskit-Pipeline.",
+    en: "An exact Qiskit cancellation pass before multi-controlled gates are split: on {209|mqt} MQT Bench circuits it changes almost nothing ({0.07 %|mqt}), while on lowered compute-use-uncompute conditionals it cuts two-qubit gates by up to {62.7 %|lowered}.",
+    de: "Ein exakter Qiskit-Pass vor dem Zerlegen mehrfach gesteuerter Gatter: Auf {209|mqt} MQT-Bench-Schaltungen ändert er fast nichts ({0,07 %|mqt}), bei einzeln gelowerten Compute-Use-Uncompute-Bedingungen spart er bis zu {62,7 %|lowered} Zwei-Qubit-Gatter.",
   },
   question:
     "Does an exact cancellation pass save two-qubit gates when it runs before Qiskit splits multi-controlled gates?",
   answer:
-    "On standard benchmark circuits, almost never. Of {209|mqt} MQT Bench circuits with {3 to 10 qubits|mqt}, the pass removed gates from {28|mqt}, but only {3|mqt} came out of Qiskit's level 3 with fewer two-qubit gates: {20 fewer of 29,523, or 0.07 %|mqt}. None came out with more. On compute-use-uncompute programs that test the same condition in three statements, each lowered on its own the way a compiler lowers a conditional, it used {59.8 to 62.7 %|lowered} fewer two-qubit gates than the best of four stock Qiskit pipelines in {10 of 12|lowered} programs. Those programs are redundant by construction: each holds six copies of its oracle, and four of them only undo each other. So the saving shows what the stock pipelines leave in; it is not a discovery of the pass.",
-  measured: [
-    "In Qiskit's level 2 and level 3, every gate on three or more qubits is split into one- and two-qubit gates first, and inverse pairs are cancelled only after that. Level 1 without a coupling map cancels first, but only neighbouring gates from a fixed list that stops at three controls. Tests in the repository pin each of these facts, so a Qiskit release that changes them fails CI.",
-    "The pass sits at the end of Qiskit's pre_init stage, so it runs before anything else touches the gates, and everything after it is stock level 3. Each gate looks back along its own qubits, past every gate it is shown to commute with, for its inverse or for a phase on the same pattern to merge with.",
-    "The rules are exact for X gates and phase gates with any number of controls in any control state. They read the controls bit by bit, so a check costs as much as the gate has controls, not as much as its matrix, whose side doubles with each control. A gate the rules cannot place is not moved, so a missing rule can only miss a saving, never change the result.",
-    "Five pipelines compile the same circuits to IBM Heron's basis (cz, rz, sx, x) with all-to-all connectivity and one seed: level 1, level 2, level 3, level 3 with Qiskit's own CommutativeInverseCancellation, and level 3 with this pass.",
-    "The programs follow how Varga, Aragonés-Soria and Oriol (arXiv:2401.15073) describe a conditional on a quantum value in the Rhyme language: compute the condition into an ancilla, run the body controlled by it, uncompute. The oracles are Qiskit's BitFlipOracleGate, the predicates come from the Rhyme tutorials. In the {2|lowered} same-condition programs without a saving, no gate acts on more than {4 qubits|lowered}, and CommutativeInverseCancellation finds the same. Where the statements test two conditions in turn ({3|lowered} programs), the pass removed nothing.",
-    "The output of the pass equals its input on two random states, global phase included, for {224 of 224|results} circuits. {1,120 of 1,120|results} compiled circuits give the same state as their input from the all-zero state, the input Qiskit compiles for. The tests compare full operators on thousands of random small circuits.",
+    "On standard benchmark circuits, almost never, because they rarely contain back-to-back multi-controlled inverses. On lowered conditional programs that compute, use, and uncompute the same predicate across repeated statements, the pass removes large redundant oracle pairs before synthesis breaks them into dozens of two-qubit gates. Because those programs are redundant by construction, the result measures what stock Qiskit pipelines leave behind rather than a universal compiler gain.",
+  analysis: [
+    {
+      label: "Why stock Qiskit misses it",
+      detail:
+        "Qiskit's level 2 and level 3 split every gate on three or more qubits before cancelling inverses. Level 1 cancels earlier only for adjacent gates up to three controls. Automated tests pin each stock behaviour in CI.",
+    },
+    {
+      label: "Pass rules",
+      detail:
+        "Runs at the end of Qiskit's pre_init stage using exact bit-level commutation rules for multi-controlled X and phase gates, scaling with control count rather than exponential matrix size. Unknown gates stop traversal safely without moving.",
+    },
+    {
+      label: "Benchmark breakdown",
+      detail:
+        "Two contrasting suites compiled to IBM Heron's basis (cz, rz, sx, x) across five pipelines: {209|mqt} standard MQT Bench circuits ({3 to 10 qubits|mqt}), plus {12|lowered} repeated-condition compute-use-uncompute programs modelled on Rhyme (arXiv:2401.15073) and {3|lowered} alternating-condition controls.",
+    },
+    {
+      label: "Equivalence verification",
+      detail:
+        "Checks state-vector equality (including global phase) before synthesis on random inputs, post-compilation equivalence from the all-zero state, and full operator equality on random small circuits.",
+    },
+  ],
+  results: [
+    "Standard MQT Bench ({209|mqt} circuits): the pass removed pre-synthesis gates in {28|mqt} circuits, but only {3|mqt} exited level 3 with fewer two-qubit gates ({20 fewer of 29,523, or 0.07 %|mqt}), with zero regressions.",
+    "Lowered repeated conditionals: saved {59.8 to 62.7 %|lowered} two-qubit gates over the best of four stock Qiskit pipelines in {10 of 12|lowered} programs (the remaining {2|lowered} used gates on at most {4 qubits|lowered}, which CommutativeInverseCancellation already catches).",
+    "Alternating-condition control ({3|lowered} programs): removed nothing, confirming no false cancellations.",
+    "Exactness checks: {224 of 224|results} circuits preserved exact state and global phase through the pass, and {1,120 of 1,120|results} compiled circuits matched their input from the all-zero state.",
   ],
   limits: [
     "The programs are a model of the paper's description, not output of Rhyme's compiler, which is not public. A compiler that joins statements on the same condition before lowering them would not need this pass for it.",

@@ -18,15 +18,34 @@ export const howManyQuestions: Project = {
   question:
     "How many questions does an eval need before it can see that a new version of a model, a 4-bit copy for example, answers worse than the old one?",
   answer:
-    "It depends on two numbers: the loss to be found and the share of questions the two versions answer differently. In sql-under-compression, q4_k_m answered {85 of 1,034|readme} Spider questions differently from f16 and lost {3.2 points|readme}: {59 questions lost, 26 gained|readme}. Taking those counts as the truth, a run needs {668 questions|readme} to see the loss with a chance of {80 %|readme}. My first run there had {200 questions|readme} and could not see it. Its chance was {26.9 %|readme}, so that was the likely outcome, not bad luck.",
-  measured: [
-    "Both versions answer the same questions, so only the questions they answer differently tell them apart. Lost went from right to wrong, gained from wrong to right. The exact two-sided sign test asks how likely a split at least this uneven would be if each differing question were a fair coin toss. It is the test release-gate and sql-under-compression use.",
-    "For a plan, the number of differing questions in a run is binomial, and each differing question is lost with chance (differ rate + loss) divided by twice the differ rate. The power is the chance that the test lands below the level, {0.05|readme} by default, with more lost than gained questions. The code sums it over every number of differing questions and leaves out only terms that add up to less than {1e-18|readme}. The fewest lost questions that reach the level are counted with exact integers.",
-    "The normal approximation gives {626 questions|decisions} for the same plan, the exact sum {668|decisions}, {7 %|decisions} more. With few differing questions, as in a plan for a small eval, the approximation is too hopeful.",
-    "With the counts from sql-under-compression, the power goes from {11 %|powerTests} at {100 questions|powerTests} to {94 %|powerTests} at all {1,034|powerTests}. It is the same table as in my article on that run, and a test pins every row.",
-    "Typed with one decimal, as {8.2 %|readme} and {3.2 points|readme}, the same run gives {663 questions|readme}, and {27.1 %|readme} at {200|readme}. That is why --from takes the counts of a finished run, questions lost, gained and asked, so nothing is rounded.",
-    "At {8.2 %|readme} of questions differing, the smallest loss seen with a chance of {80 %|readme} is {5.8 points|readme} at {200 questions|readme} and {2.6 points|readme} at {1,034|readme}.",
-    "The tests check the power against a sum over every possible outcome for runs of up to {47 questions|readme}, within {1e-12|readme}, the counts against a direct scan with the sign test, and the thresholds and p-values against the ones sql-under-compression publishes. Every example in the README is a test. {132 tests|ci} pass in CI.",
+    "The required sample size depends on two quantities: the regression you want to catch and the fraction of questions where the two model versions disagree. Using the exact paired sign test shows why a small pilot run missed the 4-bit SQL regression in sql-under-compression: it was severely underpowered, not unlucky, and normal approximations underestimate the needed question count on small evals.",
+  analysis: [
+    {
+      label: "Statistical model",
+      detail:
+        "Both models answer the same questions, so only disagreements (lost vs gained) carry signal. The number of disagreements is binomial, and conditional on disagreeing a question is lost with probability (differ rate + loss) divided by twice the differ rate.",
+    },
+    {
+      label: "Exact computation",
+      detail:
+        "Sums exact binomial disagreement probabilities against exact-integer two-sided sign-test thresholds (default level {0.05|readme}), dropping only tail terms summing below {1e-18|readme}.",
+    },
+    {
+      label: "Rounding sensitivity",
+      detail:
+        "Provides --from to read raw integer counts (lost, gained, total) directly from a finished run so rounding rates to one decimal does not shift sample-size plans.",
+    },
+    {
+      label: "Verification",
+      detail:
+        "Checked against exhaustive outcome enumeration up to {47 questions|readme} (within {1e-12|readme}), direct sign-test scans, and every published threshold in sql-under-compression.",
+    },
+  ],
+  results: [
+    "Power on sql-under-compression ({85 of 1,034|readme} differing, {59 questions lost, 26 gained|readme}, {3.2 points|readme} loss): catching the loss with {80 %|readme} power requires {668 questions|readme}; a {200 questions|readme} run has only a {26.9 %|readme} chance.",
+    "Power curve across run sizes: rises from {11 %|powerTests} at {100 questions|powerTests} to {94 %|powerTests} at all {1,034|powerTests} questions.",
+    "Exact vs normal approximation: the normal approximation underestimates the plan at {626 questions|decisions} instead of {668|decisions} ({7 %|decisions} too small). Rounded inputs ({8.2 %|readme}, {3.2 points|readme}) shift the plan to {663 questions|readme} and {27.1 %|readme} at {200|readme}.",
+    "Minimum detectable loss (at {8.2 %|readme} differ rate, {80 %|readme} power): {5.8 points|readme} at {200 questions|readme} and {2.6 points|readme} at {1,034|readme}. {132 tests|ci} pass in CI.",
   ],
   limits: [
     "The two inputs are assumptions. Using the loss a run has just measured to explain that same run's p-value is circular. A plan should use the smallest loss that would matter, for example the largest one a release may lose.",

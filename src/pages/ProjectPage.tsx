@@ -45,21 +45,35 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
           <p className="answer">
             <ClaimText claim={project.answer} sources={sources} />
           </p>
-          <Chart spec={project.chart} lang="en" sources={sources} />
-          {slug === "sql-under-compression" && RESULTS_API.enabled && (
-            <Island name="live" lang="en" />
-          )}
         </section>
 
-        <section aria-labelledby="measured" className="reveal">
-          <h2 id="measured">How it was measured</h2>
-          <ul className="plain">
-            {project.measured.map((claim) => (
+        <section aria-labelledby="analysis" className="reveal">
+          <h2 id="analysis">Case analysis</h2>
+          <dl className="analysis">
+            {project.analysis.map((item) => (
+              <div key={item.label} className="analysis-row">
+                <dt>{item.label}</dt>
+                <dd>
+                  <ClaimText claim={item.detail} sources={sources} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="results" className="reveal">
+          <h2 id="results">Numerical results</h2>
+          <Chart spec={project.chart} lang="en" sources={sources} />
+          <ul className="plain results-list">
+            {project.results.map((claim) => (
               <li key={claim}>
                 <ClaimText claim={claim} sources={sources} />
               </li>
             ))}
           </ul>
+          {slug === "sql-under-compression" && RESULTS_API.enabled && (
+            <Island name="live" lang="en" />
+          )}
         </section>
 
         <section aria-labelledby="proof" className="reveal">

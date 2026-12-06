@@ -33,13 +33,33 @@ export const sqlUnderCompression: Project = {
   question:
     "When a small open code model is quantized for llama.cpp, how many correct SQL answers does it lose, and what does it save in file size, memory and speed?",
   answer:
-    "4-bit costs answers, 8-bit does not. On all {1,034|full} questions of the Spider development set, Qwen2.5-Coder-1.5B-Instruct at q4_k_m answers {614|q4Full} correctly against {647|f16Full} at f16: {3.2 points|accuracyRun} lower, with {59 questions lost and 26 gained|q4Full} (exact sign test, {p < 0.001|q4Full}). The q4_k_m file is {a third of the f16 size|speedFiles} and generates {2.6 times the tokens per second|speedRun}.",
-  measured: [
-    "Every precision gets the same questions, decoded greedily (temperature {0|f16Full}, at most {256|f16Full} new tokens). The prompt holds the CREATE TABLE statements of the database and the question, nothing else.",
-    "An answer is right if its first SQL statement returns the same rows as the reference query on the SQLite database. This is execution accuracy.",
-    "Each precision is paired with f16 question by question. Only the questions where the two differ enter the exact two-sided sign test.",
-    "Size, peak memory (VmHWM) and tokens per second come from a run with all four precisions one after the other on one GitHub machine with {2|speedFiles} virtual CPUs, so different CPUs do not mix with the effect of compression.",
-    "q4_k_m needs more RAM than q5_k_m ({2.03 against 1.56 GB|speedFiles}), because llama.cpp keeps a repacked copy of its weights ({596.53 MiB|q4Load}).",
+    "4-bit quantization costs real SQL execution accuracy, while 8-bit and 5-bit show no detectable loss on the full Spider development set. In exchange, 4-bit shrinks the model file to a third of f16 and generates tokens more than twice as fast, though llama.cpp's runtime weight repacking makes q4_k_m use more RAM than q5_k_m.",
+  analysis: [
+    {
+      label: "Dataset & prompt",
+      detail:
+        "All {1,034|full} questions of the Spider development set across real SQLite schemas. Every prompt contains only the CREATE TABLE statements and the question, decoded greedily (temperature {0|f16Full}, cap {256|f16Full} new tokens).",
+    },
+    {
+      label: "Precisions compared",
+      detail:
+        "Four llama.cpp formats of Qwen2.5-Coder-1.5B-Instruct: f16 baseline, q8_0, q5_k_m, and q4_k_m.",
+    },
+    {
+      label: "Scoring & pairing",
+      detail:
+        "Execution accuracy checks whether the first generated SQL statement returns the exact reference rows on SQLite. Each precision is paired question by question against f16 using an exact two-sided sign test on disagreements only.",
+    },
+    {
+      label: "Hardware isolation",
+      detail:
+        "File size, peak memory (VmHWM), and tokens per second come from running all four precisions back-to-back on one {2|speedFiles}-vCPU GitHub runner so machine differences never mix with compression.",
+    },
+  ],
+  results: [
+    "Accuracy loss at 4-bit: q4_k_m answered {614|q4Full} of {1,034|full} correctly against {647|f16Full} at f16, a drop of {3.2 points|accuracyRun} ({59 questions lost and 26 gained|q4Full}, exact sign test {p < 0.001|q4Full}).",
+    "Higher precisions: q8_0 ({6|q8Full} lost, {5|q8Full} gained) and q5_k_m ({14|q5Full} lost, {20|q5Full} gained) showed no statistically significant loss against f16.",
+    "Size, speed and memory: q4_k_m is {a third of the f16 size|speedFiles} and runs at {2.6 times the tokens per second|speedRun}, yet uses more peak RAM than q5_k_m ({2.03 against 1.56 GB|speedFiles}) because llama.cpp keeps a repacked weight copy ({596.53 MiB|q4Load}).",
   ],
   limits: [
     "One small model on a public dataset it has very probably seen in training. The point is the comparison between precisions, not the absolute accuracy.",

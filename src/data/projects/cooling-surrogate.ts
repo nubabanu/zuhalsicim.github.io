@@ -18,12 +18,33 @@ export const coolingSurrogate: Project = {
   question:
     "Can a neural surrogate stand in for a verified physics solver, and will the release gate stop a copy that should not ship?",
   answer:
-    "Inside its training box the surrogate gets the cooling time of a moulded part within {0.055 %|evaluation} on average ({95 % interval 0.052 to 0.058 %|evaluation}), and one request takes {0.271 ms against 0.342 s|speed} for the solver: {1,266 times|speed} faster on one CPU thread. Its int8 copy passed both error thresholds and still failed a physics check in {749 of 1,000|evaluation} test cases, so the gate blocked it and production stayed on float32.",
-  measured: [
-    "The solver: finite volumes across half the wall, Crank-Nicolson in time, latent heat of crystallisation as an enthalpy. Without latent heat the problem has an exact series solution, and the solver converges to it at order {2.02|solver}.",
-    "The dataset: {6,500|dataset} solver runs, every array hashed with SHA-256, so each model version knows exactly which data it saw.",
-    "The gate judges the upper end of each {95 %|gate} interval, not the point estimate: cooling-time error, profile error, and five physics checks (bounds, monotone cooling, coolest at the face, energy balance, ejection at the predicted time).",
-    "A FastAPI service sends inputs outside the training box, or answers that fail a physics check, to the solver instead. A monitor reads the request log and re-runs a sample with the solver.",
+    "Yes inside its training box: the float32 surrogate matches the verified heat solver closely while running orders of magnitude faster on a single CPU thread. Just as important, the physics release gate caught what standard accuracy metrics missed: an int8 quantized copy passed both error thresholds yet violated physical conservation laws on most test cases, so the gate blocked it and kept production on float32.",
+  analysis: [
+    {
+      label: "Physics & solver",
+      detail:
+        "1D finite-volume heat solver across half the mould wall with Crank-Nicolson time stepping and enthalpy-based latent heat of crystallisation, verified against the exact analytical series solution without latent heat.",
+    },
+    {
+      label: "Dataset & lineage",
+      detail:
+        "{6,500|dataset} solver runs with every array hashed using SHA-256, tying each trained model version back to its exact dataset.",
+    },
+    {
+      label: "Physics release gate",
+      detail:
+        "Judges upper {95 %|gate} interval bounds rather than point estimates across cooling-time error, profile error, and five physical laws: temperature bounds, monotone cooling, coolest at the wall face, energy balance, and ejection at the predicted time.",
+    },
+    {
+      label: "Safe serving fallback",
+      detail:
+        "A FastAPI service routes inputs outside the training box, or any prediction failing a physics check, back to the exact solver while a background monitor re-runs logged samples.",
+    },
+  ],
+  results: [
+    "Accuracy and speed (float32, promoted): {0.055 %|evaluation} mean cooling-time error ({95 % interval 0.052 to 0.058 %|evaluation}) at {0.271 ms against 0.342 s|speed} for the solver, a {1,266 times|speed} single-thread speedup with only {1 of 1,000|evaluation} physics-check failures.",
+    "Quantization failure caught by gate: the int8 copy passed both accuracy thresholds yet failed a physics check in {749 of 1,000|evaluation} test cases and was blocked; an under-trained quick variant failed in {1,000 of 1,000|evaluation} cases.",
+    "Solver verification: converges to the exact analytical series solution at order {2.02|solver}.",
   ],
   limits: [
     "One-dimensional physics with constant material properties. The point is the machinery around the model; an exact answer lets every number be checked.",
