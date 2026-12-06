@@ -6,19 +6,13 @@ import type { Lang } from "./data/types.ts";
 const en = {
   skip: "Skip to content",
   home: "Home",
-  summary: "At a glance (30-second overview)",
-  summaryLede:
-    "For engineering leaders, founders and recruiters: production stack, merged upstream fixes and verified benchmarks in one view.",
+  summary: "At a glance",
   demosShort: "6 live HF demos",
   portraitAlt: "Portrait of Zuhal Karadavut",
   proofStripLabel: "Verified highlights",
   handlesLabel: "Handles",
   fullPortfolio: "Read full portfolio (English)",
   germanPortfolio: "Vollständiges Portfolio (Deutsch)",
-  results: "Results you can check",
-  resultsLede:
-    "Every number in these results is a link to the result file, CI run or pull request it comes from.",
-  proof: "Proof",
   projectPage: "Project page",
   projects: "Projects",
   areaLlm: "Database security, grounded AI and inference systems",
@@ -78,19 +72,13 @@ export type Strings = Readonly<Record<keyof typeof en, string>>;
 const de: Strings = {
   skip: "Zum Inhalt springen",
   home: "Startseite",
-  summary: "Auf einen Blick (30-Sekunden-Überblick)",
-  summaryLede:
-    "Für CTOs, Gründerinnen und Gründer sowie Recruiting: Produktiv-Stack, gemergte Upstream-Fixes und geprüfte Benchmarks auf einen Blick.",
+  summary: "Auf einen Blick",
   demosShort: "6 Live-Demos (HF)",
   portraitAlt: "Porträt von Zuhal Karadavut",
   proofStripLabel: "Geprüfte Nachweise",
   handlesLabel: "Handles",
   fullPortfolio: "Read full portfolio (English)",
   germanPortfolio: "Vollständiges Portfolio (Deutsch)",
-  results: "Ergebnisse zum Nachprüfen",
-  resultsLede:
-    "Jede Zahl in diesen Ergebnissen ist ein Link auf die Ergebnisdatei, den CI-Lauf oder den Pull Request, aus dem sie stammt.",
-  proof: "Beleg",
   projectPage: "Projektseite (englisch)",
   projects: "Projekte",
   areaLlm: "Datenbanksicherheit, fundierte KI und Inferenzsysteme",

@@ -37,7 +37,6 @@ export function ExecutiveBrief({ lang, baseHref = "" }: { lang: Lang; baseHref?:
   return (
     <section id="summary" aria-labelledby="summary-title">
       <h2 id="summary-title">{t.summary}</h2>
-      <p className="section-lede">{t.summaryLede}</p>
       <ul className="brief-grid">
         {EXECUTIVE_BRIEF.map((card) => (
           <li key={card.id} className="brief-card">
