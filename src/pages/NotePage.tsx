@@ -86,9 +86,8 @@ export function NotePage() {
   return (
     <Layout lang="en" otherLanguage={{ href: "/de/", lang: "de" }}>
       <nav className="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">/</span>{" "}
-        <a href="/#article">Writing</a> <span aria-hidden="true">/</span>{" "}
-        <span aria-current="page">silent-numerical-bugs</span>
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#article">Writing</a>{" "}
+        <span aria-hidden="true">/</span> <span aria-current="page">silent-numerical-bugs</span>
       </nav>
       <article className="project">
         <header className="project-head">
