@@ -14,7 +14,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-05";
+export const PR_STATES_CHECKED = "2026-12-07";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -70,6 +70,76 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     what: {
       en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
       de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
+    },
+  },
+  {
+    repo: "NVIDIA/warp",
+    number: 2527,
+    url: "https://github.com/NVIDIA/warp/pull/2527",
+    state: "open",
+    what: {
+      en: "Records CUDA Mesh.refit(), Mesh.points and Mesh.velocities updates in the active APIC capture stream so wp.capture_save() rejects process-local mesh handles instead of silently dropping them.",
+      de: "Zeichnet CUDA-Updates von Mesh.refit(), Mesh.points und Mesh.velocities im aktiven APIC-Capture-Stream auf, sodass wp.capture_save() prozesslokale Mesh-Handles ablehnt statt sie stillschweigend wegzulassen.",
+    },
+  },
+  {
+    repo: "diffrax",
+    number: 811,
+    url: "https://github.com/patrick-kidger/diffrax/pull/811",
+    state: "open",
+    what: {
+      en: "Snaps ClipStepSizeController steps that end within a few ULP of step_ts or prevbefore(jump_ts) onto the target so adaptive solvers avoid sliver steps and step-size collapse.",
+      de: "Rastet Schritte von ClipStepSizeController, die wenige ULP vor step_ts oder prevbefore(jump_ts) enden, auf das Ziel ein, damit adaptive Löser keine Kleinstschritte und Schrittweiten-Einbrüche erzeugen.",
+    },
+  },
+  {
+    repo: "PhiFlow",
+    number: 222,
+    url: "https://github.com/tum-pbs/PhiFlow/pull/222",
+    state: "open",
+    what: {
+      en: "Passes field.dx to math.fftfreq in diffuse.fourier so frequency-space diffusion uses physical wavenumbers on uniform and anisotropic grids.",
+      de: "Übergibt field.dx in diffuse.fourier an math.fftfreq, sodass die Diffusion im Frequenzraum auf gleichmäßigen und anisotropen Gittern physikalische Wellenzahlen nutzt.",
+    },
+  },
+  {
+    repo: "PhiFlow",
+    number: 223,
+    url: "https://github.com/tum-pbs/PhiFlow/pull/223",
+    state: "open",
+    what: {
+      en: "Replaces the stale type=CenteredGrid keyword argument with at='center' in implicit finite differences so order-6 implicit laplace and spatial_gradient solve cleanly.",
+      de: "Ersetzt das veraltete Keyword-Argument type=CenteredGrid in impliziten finiten Differenzen durch at='center', sodass implizite Laplace- und Gradienten-Operatoren sechster Ordnung sauber lösen.",
+    },
+  },
+  {
+    repo: "raytrax",
+    number: 110,
+    url: "https://github.com/proximafusion/raytrax/pull/110",
+    state: "open",
+    what: {
+      en: "Avoids power-series blowup in jv_jax and jv_series_q at large arguments for plasma ray-tracing Bessel evaluations.",
+      de: "Vermeidet das Aufschaukeln der Potenzreihe in jv_jax und jv_series_q bei großen Argumenten für Bessel-Auswertungen im Plasma-Raytracing.",
+    },
+  },
+  {
+    repo: "sonar-scanner-cargo",
+    number: 83,
+    url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
+    state: "open",
+    what: {
+      en: "Hardens archive extraction against leaf-symlink overwrites and entry-order symlink escape chains (approved).",
+      de: "Härtet die Archiv-Entpackung gegen Überschreiben über Blatt-Symlinks und reihenfolgeunabhängige Symlink-Ausbruchsketten (approved).",
+    },
+  },
+  {
+    repo: "docc",
+    number: 1314,
+    url: "https://github.com/daisytuner/docc/pull/1314",
+    state: "open",
+    what: {
+      en: "Passes DOCC compiler plugin options with --pass-plugin-arg on LLVM 24+.",
+      de: "Übergibt DOCC-Compiler-Plugin-Optionen ab LLVM 24 mit --pass-plugin-arg.",
     },
   },
   {
