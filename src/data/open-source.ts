@@ -143,6 +143,26 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "mistral-common",
+    number: 529,
+    url: "https://github.com/mistralai/mistral-common/pull/529",
+    state: "open",
+    what: {
+      en: "Preserves the source soundfile encoding subtype on Audio and forwards it through OpenAI transcription and speech converters so 24-bit PCM WAV files are not silently truncated to 16-bit PCM.",
+      de: "Behält den soundfile-Kodierungs-Subtyp in Audio bei und reicht ihn durch die OpenAI-Transkriptions- und Sprach-Konverter durch, damit 24-Bit-PCM-WAV-Dateien nicht stillschweigend auf 16-Bit-PCM gekürzt werden.",
+    },
+  },
+  {
+    repo: "oxmsg",
+    number: 11,
+    url: "https://github.com/tutao/oxmsg/pull/11",
+    state: "open",
+    what: {
+      en: "Adds .createdOn() and .modifiedOn() timestamp setters on Email and omits PR_CLIENT_SUBMIT_TIME on unsent drafts to match MSGFLAG_UNSENT.",
+      de: "Ergänzt .createdOn()- und .modifiedOn()-Setter für Zeitstempel auf Email und lässt PR_CLIENT_SUBMIT_TIME bei ungesendeten Entwürfen passend zu MSGFLAG_UNSENT weg.",
+    },
+  },
+  {
     repo: "sonar-scanner-cargo",
     number: 83,
     url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
