@@ -6,7 +6,11 @@ import { PROJECT_SLUGS, type Lang, type ProjectSlug } from "./data/types.ts";
 export const ALIAS_SLUGS = ["zuhalsicim", "zuhalkaradavut", "zuhalsicimkaradavut"] as const;
 export type AliasSlug = (typeof ALIAS_SLUGS)[number];
 
-const NOTE_SLUGS = ["silent-numerical-bugs", "reward-hacking-negative-result"] as const;
+const NOTE_SLUGS = [
+  "silent-numerical-bugs",
+  "reward-hacking-negative-result",
+  "ghg-precision-audit",
+] as const;
 export type NoteSlug = (typeof NOTE_SLUGS)[number];
 
 export type Route =

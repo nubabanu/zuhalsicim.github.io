@@ -126,7 +126,31 @@ function metaFor(route: Route): PageMeta {
         },
       };
     }
-    case "note":
+    case "note": {
+      if (route.slug === "ghg-precision-audit") {
+        return {
+          title:
+            "Atmospheric greenhouse gas and pressure precision audit: float32 and int16 drift | Zuhal Karadavut",
+          description:
+            "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing how float32 drops 38 to 54 percent of updates and daily CF int16 packing erases background trends.",
+          lang: "en",
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            headline:
+              "Atmospheric greenhouse gas and pressure precision audit: where float32 and CF int16 packing erase background drift",
+            datePublished: "2026-12-07",
+            url: `${SITE_URL}${pathOf(route)}`,
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
+            },
+          },
+        };
+      }
       return route.slug === "silent-numerical-bugs"
         ? {
             title: "Six bugs where the code returned a plausible number | Zuhal Karadavut",
@@ -169,6 +193,7 @@ function metaFor(route: Route): PageMeta {
               },
             },
           };
+    }
     case "alias":
       return {
         title: `Zuhal Karadavut (@${route.slug}): AI for Science and scientific software portfolio`,

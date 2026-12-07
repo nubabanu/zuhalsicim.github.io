@@ -17,12 +17,21 @@ export interface Demo {
 
 export const DEMOS: readonly Demo[] = [
   {
-    space: "ZuhalSicim/gpu-inference-lab",
-    project: "spec-decode-under-load",
+    space: "ZuhalSicim/scientia-finita",
+    project: "mixed-precision-stencils",
     live: true,
     what: {
-      en: "Interactive GPU Inference Lab: explore all 82 A100 vLLM speculative-decoding runs (crossover load, TPOT, cost) and Blackwell / T4 / RTX 3050 CUDA 4-bit GEMV rooflines.",
-      de: "Interaktives GPU Inference Lab: alle 82 A100-vLLM-Läufe zu spekulativem Dekodieren (Umschlags-Last, TPOT, Kosten) sowie Blackwell-/T4-/RTX-3050-CUDA-4-Bit-GEMV-Rooflines.",
+      en: "Interactive WebGPU labs for finite-state computation (reversible HppGas, shifted float32, rational Buckingham-Pi, coronagraph & power) alongside 55 Lean 4 theorems and technical write-up.",
+      de: "Interaktive WebGPU-Experimente zu endlichen Zuständen (reversibles HppGas, verschobenes float32, rationales Buckingham-Pi, Koronograf & Teststärke) samt 55 Lean-4-Sätzen und technischer Ausarbeitung.",
+    },
+  },
+  {
+    space: "ZuhalSicim/cooling-surrogate",
+    project: "cooling-surrogate",
+    live: true,
+    what: {
+      en: "Ask the surrogate and the solver the same question and see where the gate sends it.",
+      de: "Surrogat und Solver dieselbe Frage stellen und sehen, wohin das Gate sie schickt.",
     },
   },
   {
@@ -44,15 +53,6 @@ export const DEMOS: readonly Demo[] = [
     },
   },
   {
-    space: "ZuhalSicim/cooling-surrogate",
-    project: "cooling-surrogate",
-    live: true,
-    what: {
-      en: "Ask the surrogate and the solver the same question and see where the gate sends it.",
-      de: "Surrogat und Solver dieselbe Frage stellen und sehen, wohin das Gate sie schickt.",
-    },
-  },
-  {
     space: "ZuhalSicim/gpu-fleet-scheduling",
     project: "gpu-fleet-scheduling",
     live: true,
@@ -62,12 +62,12 @@ export const DEMOS: readonly Demo[] = [
     },
   },
   {
-    space: "ZuhalSicim/scientia-finita",
-    project: "mixed-precision-stencils",
+    space: "ZuhalSicim/gpu-inference-lab",
+    project: "spec-decode-under-load",
     live: true,
     what: {
-      en: "Interactive WebGPU labs for finite-state computation (reversible HppGas, shifted float32, rational Buckingham-Pi, coronagraph & power) alongside 55 Lean 4 theorems and technical write-up.",
-      de: "Interaktive WebGPU-Experimente zu endlichen Zuständen (reversibles HppGas, verschobenes float32, rationales Buckingham-Pi, Koronograf & Teststärke) samt 55 Lean-4-Sätzen und technischer Ausarbeitung.",
+      en: "Interactive GPU Inference Lab: explore all 82 A100 vLLM speculative-decoding runs (crossover load, TPOT, cost) and Blackwell / T4 / RTX 3050 CUDA 4-bit GEMV rooflines.",
+      de: "Interaktives GPU Inference Lab: alle 82 A100-vLLM-Läufe zu spekulativem Dekodieren (Umschlags-Last, TPOT, Kosten) sowie Blackwell-/T4-/RTX-3050-CUDA-4-Bit-GEMV-Rooflines.",
     },
   },
 ];
@@ -80,6 +80,14 @@ export interface Article {
 
 /** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
 export const ARTICLES: readonly Article[] = [
+  {
+    url: "https://zuhalsicimkaradavut.com/notes/ghg-precision-audit/",
+    title: {
+      en: "Atmospheric greenhouse gas and pressure precision audit: float32 and CF int16 drift",
+      de: "Atmospheric greenhouse gas and pressure precision audit: float32 and CF int16 drift (auf Englisch)",
+    },
+    published: "2026-12-07",
+  },
   {
     url: "https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/",
     title: {

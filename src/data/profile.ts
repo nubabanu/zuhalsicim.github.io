@@ -323,6 +323,20 @@ export interface MoreRepo {
 
 export const MORE_REPOS: readonly MoreRepo[] = [
   {
+    name: "sparse-tomography-lab",
+    what: {
+      en: "Sparse-angle 2D Radon tomography benchmark (DOI 10.5281/zenodo.24948707) comparing filtered back-projection, SIRT, and Chambolle-Pock total-variation reconstruction under noise with a measurement-consistency gate.",
+      de: "Benchmark für spärliche 2D-Radon-Tomographie (DOI 10.5281/zenodo.24948707): Vergleich von gefilterter Rückprojektion, SIRT und Chambolle-Pock-TV-Rekonstruktion unter Rauschen samt Messkonsistenz-Gate.",
+    },
+  },
+  {
+    name: "lean4-sql-rewrite-guard",
+    what: {
+      en: "Machine-checked Lean 4 proofs for SQL three-valued logic rewrites paired with a schema-grounded rewrite validator (DOI 10.5281/zenodo.24948711).",
+      de: "Maschinengeprüfte Lean-4-Beweise für SQL-Rewrites in dreiwertiger Logik kombiniert mit einem schemageprüften Rewrite-Validator (DOI 10.5281/zenodo.24948711).",
+    },
+  },
+  {
     name: "resumable-eval",
     what: {
       en: "An LLM benchmark as a Temporal workflow with retries, a fallback model and a budget; it survives a killed worker and a killed server.",
