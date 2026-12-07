@@ -23,7 +23,8 @@ export function ProjectVisual({ slug, badge, eager = false }: Props) {
         width={720}
         height={405}
         loading={eager ? "eager" : "lazy"}
-        decoding="async"
+        decoding={eager ? "sync" : "async"}
+        fetchPriority={eager ? "high" : undefined}
       />
       <span className="pv-badge">{badge}</span>
     </span>

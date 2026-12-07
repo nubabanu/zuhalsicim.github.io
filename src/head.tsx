@@ -232,6 +232,9 @@ export function Head({ route }: { route: Route }) {
           crossOrigin="anonymous"
         />
       )}
+      {route.page === "project" && (
+        <link rel="preload" href={`/thumbs/${route.slug}.webp`} as="image" fetchPriority="high" />
+      )}
       <meta property="og:type" content={isHome || route.page === "alias" ? "profile" : "website"} />
       <meta property="og:site_name" content={PERSON.name} />
       <meta property="og:title" content={meta.title} />
