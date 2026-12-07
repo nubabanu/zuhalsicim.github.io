@@ -113,6 +113,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "AeroTransformer",
+    number: 1,
+    url: "https://github.com/tum-pbs/AeroTransformer/pull/1",
+    state: "open",
+    what: {
+      en: "Fixes min_totalRes reading the drag column instead of totalRes in ADflow log parsing, corrects channel-axis slicing in cal_loss, and restores the missing folder prefix when surface_output=False.",
+      de: "Behebt, dass min_totalRes beim Parsen von ADflow-Logs die Widerstandsspalte statt totalRes liest, korrigiert das Kanalachsen-Slicing in cal_loss und ergänzt den fehlenden Ordner-Präfix bei surface_output=False.",
+    },
+  },
+  {
     repo: "raytrax",
     number: 110,
     url: "https://github.com/proximafusion/raytrax/pull/110",
