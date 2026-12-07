@@ -162,4 +162,5 @@ export const tunnelTaught: Project = {
     ],
   },
   stack: ["Python", "NVIDIA Warp", "TypeScript", "WebGPU", "WGSL", "Lattice Boltzmann"],
+  doi: "10.5281/zenodo.24893080",
 };

@@ -95,4 +95,5 @@ export const mixedPrecisionStencils: Project = {
     ],
   },
   stack: ["Python", "NumPy", "SciPy", "gt4py", "numerical analysis"],
+  doi: "10.5281/zenodo.24948705",
 };

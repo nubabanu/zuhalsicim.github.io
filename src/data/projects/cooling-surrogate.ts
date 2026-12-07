@@ -88,4 +88,5 @@ export const coolingSurrogate: Project = {
     ],
   },
   stack: ["Python", "PyTorch", "MLflow", "FastAPI", "NumPy", "SciPy", "Docker"],
+  doi: "10.5281/zenodo.24948715",
 };

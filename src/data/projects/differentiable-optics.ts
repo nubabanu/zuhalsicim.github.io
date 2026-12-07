@@ -85,4 +85,5 @@ export const differentiableOptics: Project = {
     ],
   },
   stack: ["Python", "JAX", "NumPy", "SciPy", "Fourier optics"],
+  doi: "10.5281/zenodo.24948713",
 };
