@@ -9,6 +9,7 @@ export type AliasSlug = (typeof ALIAS_SLUGS)[number];
 export type Route =
   | { readonly page: "home"; readonly lang: Lang }
   | { readonly page: "project"; readonly slug: ProjectSlug }
+  | { readonly page: "note"; readonly slug: "silent-numerical-bugs" }
   | { readonly page: "alias"; readonly slug: AliasSlug }
   | { readonly page: "notFound" };
 
@@ -16,6 +17,7 @@ export const ROUTES: readonly Route[] = [
   { page: "home", lang: "en" },
   { page: "home", lang: "de" },
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug })),
+  { page: "note", slug: "silent-numerical-bugs" },
   ...ALIAS_SLUGS.map((slug) => ({ page: "alias" as const, slug })),
   { page: "notFound" },
 ];
@@ -26,6 +28,8 @@ export function pathOf(route: Route): string {
       return route.lang === "en" ? "/" : "/de/";
     case "project":
       return `/projects/${route.slug}/`;
+    case "note":
+      return `/notes/${route.slug}/`;
     case "alias":
       return `/${route.slug}/`;
     case "notFound":

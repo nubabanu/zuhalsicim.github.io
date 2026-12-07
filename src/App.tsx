@@ -3,6 +3,7 @@
 
 import { AliasPage } from "./pages/AliasPage.tsx";
 import { Home } from "./pages/Home.tsx";
+import { NotePage } from "./pages/NotePage.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { ProjectPage } from "./pages/ProjectPage.tsx";
 import type { Route } from "./routes.ts";
@@ -13,6 +14,8 @@ export function App({ route }: { route: Route }) {
       return <Home lang={route.lang} />;
     case "project":
       return <ProjectPage slug={route.slug} />;
+    case "note":
+      return <NotePage />;
     case "alias":
       return <AliasPage slug={route.slug} />;
     case "notFound":

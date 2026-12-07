@@ -81,6 +81,14 @@ export interface Article {
 /** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
 export const ARTICLES: readonly Article[] = [
   {
+    url: "https://zuhalsicimkaradavut.com/notes/silent-numerical-bugs/",
+    title: {
+      en: "Six bugs where the code returned a plausible number",
+      de: "Six bugs where the code returned a plausible number (auf Englisch)",
+    },
+    published: "2026-12-07",
+  },
+  {
     url: "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100",
     title: {
       en: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel",

@@ -126,6 +126,22 @@ function metaFor(route: Route): PageMeta {
         },
       };
     }
+    case "note":
+      return {
+        title: "Six bugs where the code returned a plausible number | Zuhal Karadavut",
+        description:
+          "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a climate stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+        lang: "en",
+        index: true,
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: "Six bugs where the code returned a plausible number",
+          datePublished: "2026-12-07",
+          url: `${SITE_URL}${pathOf(route)}`,
+          author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
+        },
+      };
     case "alias":
       return {
         title: `Zuhal Karadavut (@${route.slug}): AI for Science and scientific software portfolio`,
