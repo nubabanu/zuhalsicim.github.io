@@ -15,7 +15,7 @@ export function App({ route }: { route: Route }) {
     case "project":
       return <ProjectPage slug={route.slug} />;
     case "note":
-      return <NotePage />;
+      return <NotePage slug={route.slug} />;
     case "alias":
       return <AliasPage slug={route.slug} />;
     case "notFound":

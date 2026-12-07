@@ -127,21 +127,48 @@ function metaFor(route: Route): PageMeta {
       };
     }
     case "note":
-      return {
-        title: "Six bugs where the code returned a plausible number | Zuhal Karadavut",
-        description:
-          "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a climate stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
-        lang: "en",
-        index: true,
-        jsonLd: {
-          "@context": "https://schema.org",
-          "@type": "TechArticle",
-          headline: "Six bugs where the code returned a plausible number",
-          datePublished: "2026-12-07",
-          url: `${SITE_URL}${pathOf(route)}`,
-          author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
-        },
-      };
+      return route.slug === "silent-numerical-bugs"
+        ? {
+            title: "Six bugs where the code returned a plausible number | Zuhal Karadavut",
+            description:
+              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a climate stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+            lang: "en",
+            index: true,
+            jsonLd: {
+              "@context": "https://schema.org",
+              "@type": "TechArticle",
+              headline: "Six bugs where the code returned a plausible number",
+              datePublished: "2026-12-07",
+              url: `${SITE_URL}${pathOf(route)}`,
+              author: {
+                "@type": "Person",
+                "@id": PERSON_ID,
+                name: PERSON.name,
+                url: `${SITE_URL}/`,
+              },
+            },
+          }
+        : {
+            title:
+              "Testing for reward hacking on a coarse fluid grid (and finding none) | Zuhal Karadavut",
+            description:
+              "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts when rescored on a 48-cell reference grid.",
+            lang: "en",
+            index: true,
+            jsonLd: {
+              "@context": "https://schema.org",
+              "@type": "TechArticle",
+              headline: "Testing for reward hacking on a coarse fluid grid (and finding none)",
+              datePublished: "2026-12-07",
+              url: `${SITE_URL}${pathOf(route)}`,
+              author: {
+                "@type": "Person",
+                "@id": PERSON_ID,
+                name: PERSON.name,
+                url: `${SITE_URL}/`,
+              },
+            },
+          };
     case "alias":
       return {
         title: `Zuhal Karadavut (@${route.slug}): AI for Science and scientific software portfolio`,

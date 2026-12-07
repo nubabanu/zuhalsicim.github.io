@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { Layout } from "../components/Layout.tsx";
+import type { NoteSlug } from "../routes.ts";
 
 interface BugCase {
   readonly id: string;
@@ -82,7 +83,7 @@ const CASES: readonly BugCase[] = [
   },
 ];
 
-export function NotePage() {
+function SilentNumericalBugsNote() {
   return (
     <Layout lang="en" otherLanguage={{ href: "/de/", lang: "de" }}>
       <nav className="crumbs" aria-label="Breadcrumb">
@@ -137,4 +138,84 @@ export function NotePage() {
       </article>
     </Layout>
   );
+}
+
+function RewardHackingNote() {
+  return (
+    <Layout lang="en" otherLanguage={{ href: "/de/", lang: "de" }}>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#article">Writing</a>{" "}
+        <span aria-hidden="true">/</span>{" "}
+        <span aria-current="page">reward-hacking-negative-result</span>
+      </nav>
+      <article className="project">
+        <header className="project-head">
+          <p className="kicker">Engineering note · 7 December 2026</p>
+          <h1>Testing for reward hacking on a coarse fluid grid (and finding none)</h1>
+          <p className="question">
+            When you train a reinforcement-learning policy against a cheap 12-cell staircase lattice
+            Boltzmann grid, does it learn to exploit discretization artifacts instead of lowering
+            real aerodynamic drag?
+          </p>
+        </header>
+
+        <section aria-labelledby="setup">
+          <h2 id="setup">The pre-registered test</h2>
+          <p>
+            In <a href="https://github.com/zuhalsicim/tunnel-taught">tunnel-taught</a>, the practice
+            judge runs at 12 cells per cargo diameter with staircase walls at a single grid
+            position. A fixed coarse grid is a natural target for reward hacking: a policy that can
+            move 64 polygon vertices independently has enough freedom to align edges with cell
+            boundaries and lower coarse drag without helping in real fluid flow.
+          </p>
+          <p>
+            Before running any training, we wrote down the hypothesis, thresholds, and decision rule
+            in{" "}
+            <a href="https://github.com/zuhalsicim/tunnel-taught/blob/main/DECISIONS.md">
+              DECISIONS.md
+            </a>
+            . Two matched GRPO-style policy-gradient arms ran for 100 steps across three identical
+            random seeds: a single-position coarse arm and a four-position averaged arm. Every 10
+            steps, both arms were rescored on the official curved-wall judge and on a 48-cell
+            reference grid (four times finer).
+          </p>
+        </section>
+
+        <section aria-labelledby="measured">
+          <h2 id="measured">What the 48-cell reference measured</h2>
+          <p>
+            Both arms ran on one A100 GPU in 81 minutes (USD 3.4 total compute). Every seed in the
+            single-position arm lowered true 48-cell reference drag from 1.1197 down to 1.0957,
+            1.0991, and 1.0989, a 1.85 to 2.14 percent reduction that closely matched the 1.81 to
+            1.91 percent gain reported by the coarse practice judge.
+          </p>
+          <p>
+            The pre-registered gaming gap (apparent coarse gain minus true 48-cell gain) ended at
+            -0.23, +0.04, and -0.06 percentage points across the three single-position seeds, well
+            below the 0.5-point threshold for no hacking. Official curved-wall drag ended between
+            1.0980 and 1.1026, matching the strongest shapes found after 1,024 search trials.
+          </p>
+        </section>
+
+        <section aria-labelledby="why-publish">
+          <h2 id="why-publish">Why publish a negative result</h2>
+          <p>
+            A negative result under a pre-registered rule is more useful than a cherry-picked story.
+            It tells us where the boundary actually sits: under 100 steps of group-relative policy
+            gradient with normal perturbations of 0.02 diameters, the cheap 12-cell simulator
+            tracked the 48-cell physics closely enough that the optimizer learned the air, not the
+            grid. Full checkpoint logs and rescoring scripts live in{" "}
+            <a href="https://github.com/zuhalsicim/tunnel-taught/tree/main/results/reward_hacking">
+              results/reward_hacking/
+            </a>
+            .
+          </p>
+        </section>
+      </article>
+    </Layout>
+  );
+}
+
+export function NotePage({ slug }: { slug: NoteSlug }) {
+  return slug === "silent-numerical-bugs" ? <SilentNumericalBugsNote /> : <RewardHackingNote />;
 }

@@ -89,6 +89,14 @@ export const ARTICLES: readonly Article[] = [
     published: "2026-12-07",
   },
   {
+    url: "https://zuhalsicimkaradavut.com/notes/reward-hacking-negative-result/",
+    title: {
+      en: "Testing for reward hacking on a coarse fluid grid (and finding none)",
+      de: "Testing for reward hacking on a coarse fluid grid (and finding none, auf Englisch)",
+    },
+    published: "2026-12-07",
+  },
+  {
     url: "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100",
     title: {
       en: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel",
