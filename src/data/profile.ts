@@ -256,8 +256,8 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
     id: "benchmarks",
     heading: { en: "Selected independent work", de: "Ausgewählte eigene Arbeiten" },
     body: {
-      en: "Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita). Isolated a float32 precision drop in climate stencils and added a physics conservation gate to a neural thermal surrogate.",
-      de: "Entwicklung eines 2D-Lattice-Boltzmann-Strömungssolvers auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktiver Lean-4-Beweise mit einer bitparallelen Rust-Engine (Scientia Finita). Isolierung eines float32-Genauigkeitsverlusts in Klimastencils sowie ein physikalisches Erhaltungsgate für ein neuronales thermisches Surrogat.",
+      en: "Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita). Isolated a float32 precision drop in a diffusion stencil on a 288 K background and added a physics-check gate to a neural thermal surrogate.",
+      de: "Entwicklung eines 2D-Lattice-Boltzmann-Strömungssolvers auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktiver Lean-4-Beweise mit einer bitparallelen Rust-Engine (Scientia Finita). Isolierung eines float32-Genauigkeitsverlusts in einer Diffusionsschablone auf einem 288-K-Hintergrund sowie ein Physik-Check-Gate für ein neuronales thermisches Surrogat.",
     },
     href: "#projects",
     linkLabel: { en: "All projects", de: "Alle Projekte" },
@@ -409,8 +409,36 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   {
     name: "Text-2-SQL",
     what: {
-      en: "My bachelor thesis: open 7B to 15B models on 1,163 clinical database questions (MIMIC-IV). As reported in the thesis: best Execution F1 33.14 %, and the 14B model scored below its 7B version.",
-      de: "Meine Bachelorarbeit: offene Modelle mit 7B bis 15B Parametern auf 1.163 Fragen an eine klinische Datenbank (MIMIC-IV). Laut Arbeit: beste Execution F1 33,14 %, und das 14B-Modell schnitt schlechter ab als seine 7B-Version.",
+      en: "My bachelor thesis: open 7B to 15B models on 1,163 clinical database questions (MIMIC-IV). As reported: best Execution F1 33.14 % for Arctic 7B at f16. OmniSQL 14B at Q8_0 scored below OmniSQL 7B at f16, and one 4-bit setting rerun three times moved by more than the reported 1.33-point 4-bit gap.",
+      de: "Meine Bachelorarbeit: offene Modelle mit 7B bis 15B Parametern auf 1.163 Fragen an eine klinische Datenbank (MIMIC-IV). Laut Arbeit: beste Execution F1 33,14 % für Arctic 7B bei f16. OmniSQL 14B bei Q8_0 schnitt schlechter ab als OmniSQL 7B bei f16, und eine dreimal wiederholte 4-Bit-Einstellung schwankte stärker als die berichtete Lücke von 1,33 Punkten.",
+    },
+  },
+  {
+    name: "battery-fade-explorer",
+    what: {
+      en: "With half a cell's life known, a recent-trend line misses end of life by 13.5 discharges on average, a whole-history line by 47. Four NASA cells; FastAPI, Angular, ECharts.",
+      de: "Wenn die halbe Lebensdauer einer Zelle bekannt ist, verfehlt eine Trendlinie der letzten Entladungen das Lebensende im Mittel um 13,5 Entladungen, eine Linie über die ganze Historie um 47. Vier NASA-Zellen; FastAPI, Angular, ECharts.",
+    },
+  },
+  {
+    name: "ChessMania",
+    what: {
+      en: "Chess in Godot with four modes (Standard, Fischer, Tamerlane, Total War). A game jam, team of three.",
+      de: "Schach in Godot mit vier Modi (Standard, Fischer, Tamerlane, Total War). Ein Game Jam, Team zu dritt.",
+    },
+  },
+  {
+    name: "Spinfood",
+    what: {
+      en: "Plans a running dinner: from 237 sample registrations it forms 152 pairs and 144 groups. Matching algorithm and Java Swing app, a university team project.",
+      de: "Plant ein Running Dinner: aus 237 Beispielanmeldungen entstehen 152 Paare und 144 Gruppen. Matching-Algorithmus und Java-Swing-App, ein Universitätsprojekt im Team.",
+    },
+  },
+  {
+    name: "results-api",
+    what: {
+      en: "Read-only API over the public result files. Each number the site prints is traced back to a file.",
+      de: "Nur-Lese-API über die öffentlichen Ergebnisdateien. Jede Zahl, die die Seite zeigt, verweist auf eine Datei.",
     },
   },
 ];

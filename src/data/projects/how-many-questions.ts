@@ -12,10 +12,10 @@ export const howManyQuestions: Project = {
   area: "llm",
   commit,
   hook: {
-    en: "A 200-question LLM eval has only a 27 % chance of catching a real drop. You need 668.",
-    de: "Eine 200-Fragen-Eval erkennt den Fehler nur zu 27 %. Für 80 % braucht man 668 Fragen.",
+    en: "A 200-question LLM eval has only a 26.9 % chance of catching this 4-bit drop. You need 668.",
+    de: "Eine 200-Fragen-Eval erkennt diesen 4-Bit-Abfall nur zu 26,9 %. Für 80 % braucht man 668 Fragen.",
   },
-  badge: { en: "200 Q = 27 % chance", de: "200 Fragen = 27 %" },
+  badge: { en: "200 Q = 26.9 % chance", de: "200 Fragen = 26,9 %" },
   summary: {
     en: "How many questions an eval needs to see a loss, by the exact sign test. A {200-question|readme} run sees the 4-bit loss of sql-under-compression with a chance of {26.9 %|readme}; {668 questions|readme} give {80 %|readme}.",
     de: "Wie viele Fragen eine Evaluation braucht, um mit dem exakten Vorzeichentest einen Verlust zu sehen. Ein Lauf mit {200 Fragen|readme} sieht den 4-Bit-Verlust aus sql-under-compression mit einer Wahrscheinlichkeit von {26,9 %|readme}, einer mit {668 Fragen|readme} mit {80 %|readme}.",
@@ -96,8 +96,8 @@ export const howManyQuestions: Project = {
       },
       {
         name: { en: "200 questions, my first run", de: "200 Fragen, mein erster Lauf" },
-        value: 27,
-        label: "27 %",
+        value: 26.9,
+        label: "26.9 %",
         source: "powerTests",
       },
       {

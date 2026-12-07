@@ -12,8 +12,8 @@ export const coolingSurrogate: Project = {
   area: "science",
   commit,
   hook: {
-    en: "The compressed AI passed every accuracy test, then broke the laws of physics 749 times.",
-    de: "Die komprimierte KI bestand jeden Genauigkeitstest und brach 749-mal die Physik.",
+    en: "The int8 copy passed its accuracy gates, then failed a physics check on 749 of 1,000 cases.",
+    de: "Die int8-Kopie bestand ihre Genauigkeits-Gates und verfehlte dann einen Physik-Check in 749 von 1.000 Fällen.",
   },
   badge: { en: "749 / 1,000 blocked", de: "749 / 1.000 gestoppt" },
   summary: {
@@ -23,7 +23,7 @@ export const coolingSurrogate: Project = {
   question:
     "Can a neural surrogate stand in for a verified physics solver, and will the release gate stop a copy that should not ship?",
   answer:
-    "Yes inside its training box: the float32 surrogate matches the verified heat solver closely while running orders of magnitude faster on a single CPU thread. Just as important, the physics release gate caught what standard accuracy metrics missed: an int8 quantized copy passed both error thresholds yet violated physical conservation laws on most test cases, so the gate blocked it and kept production on float32.",
+    "Yes inside its training box: the float32 surrogate matches the verified heat solver closely while running orders of magnitude faster on a single CPU thread. Just as important, the physics release gate caught what the accuracy thresholds missed: an int8 quantized copy passed both error thresholds yet failed a physics check on most test cases, so the gate blocked it and kept production on float32. Most of those failures are the coolest point leaving the wall face, not energy balance.",
   analysis: [
     {
       label: "Physics & solver",
@@ -48,10 +48,11 @@ export const coolingSurrogate: Project = {
   ],
   results: [
     "Accuracy and speed (float32, promoted): {0.055 %|evaluation} mean cooling-time error ({95 % interval 0.052 to 0.058 %|evaluation}) at {0.271 ms against 0.342 s|speed} for the solver, a {1,266 times|speed} single-thread speedup with only {1 of 1,000|evaluation} physics-check failures.",
-    "Quantization failure caught by gate: the int8 copy passed both accuracy thresholds yet failed a physics check in {749 of 1,000|evaluation} test cases and was blocked; an under-trained quick variant failed in {1,000 of 1,000|evaluation} cases.",
+    "Quantization failure caught by gate: the int8 copy passed both accuracy thresholds yet failed a physics check in {749 of 1,000|evaluation} test cases and was blocked; an under-trained quick variant failed in {1,000 of 1,000|evaluation} cases. Of the int8 failures, {677|evaluation} are a coolest point away from the wall face, {272|evaluation} are temperature bounds, and energy balance fails {6|evaluation} times.",
     "Solver verification: converges to the exact analytical series solution at order {2.02|solver}.",
   ],
   limits: [
+    "The accuracy thresholds the int8 copy passed are loose beside the float32 model: the cooling-time percentile the gate checks must stay under {2 %|gate}, and the mean field RMSE under {1.5 K|gate}.",
     "One-dimensional physics with constant material properties. The point is the machinery around the model; an exact answer lets every number be checked.",
     "The speed-up is against this repository's Python solver on one CPU thread, not against a production solver.",
   ],

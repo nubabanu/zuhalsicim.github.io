@@ -12,8 +12,8 @@ export const mixedPrecisionStencils: Project = {
   area: "science",
   commit,
   hook: {
-    en: "A huge baseline hides tiny steps: float32 quietly erased 84.5 % of climate updates.",
-    de: "Ein großer Hintergrund verschluckt kleine Schritte: float32 löschte 84,5 % der Klima-Updates.",
+    en: "On a 288 K background, float32 erased 84.5 % of the updates of a 0.01 K bump. This is a diffusion stencil, not a climate model.",
+    de: "Auf einem 288-K-Hintergrund löschte float32 84,5 % der Updates eines 0,01-K-Stoßes. Das ist eine Diffusionsschablone, kein Klimamodell.",
   },
   badge: { en: "84.5 % erased → fixed", de: "84,5 % gelöscht → behoben" },
   summary: {

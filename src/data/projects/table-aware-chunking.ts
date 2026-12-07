@@ -12,13 +12,13 @@ export const tableAwareChunking: Project = {
   area: "llm",
   commit,
   hook: {
-    en: "Slicing financial tables in half blinds RAG search. Keeping headers intact adds 11.7 points.",
-    de: "Zerschnittene Finanztabellen machen RAG blind. Ganze Köpfe bringen plus 11,7 Punkte.",
+    en: "Keeping table headers intact adds 11.7 recall@5 points at 128 tokens, against fixed windows.",
+    de: "Ganze Tabellenköpfe bringen plus 11,7 recall@5-Punkte bei 128 Tokens, gegenüber festen Fenstern.",
   },
-  badge: { en: "+11.7 recall@5", de: "+11,7 recall@5" },
+  badge: { en: "+11.7 at 128 tokens", de: "+11,7 bei 128 Tokens" },
   summary: {
-    en: "Keeping tables whole when chunking finds the evidence more often: {+11.7|cmp} recall@5 points at the smaller chunk size, on {1,147|cmp} FinQA questions.",
-    de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+11,7|cmp} Punkte recall@5 bei der kleineren Chunk-Größe, auf {1.147|cmp} FinQA-Fragen.",
+    en: "Keeping tables whole when chunking finds the evidence more often: {+11.7|cmp} recall@5 points at {128 tokens|cmp} against fixed windows, on {1,147|cmp} FinQA questions. Against a recursive splitter the gain at that size is {+3.3|cmp}.",
+    de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+11,7|cmp} Punkte recall@5 bei {128 Tokens|cmp} gegenüber festen Fenstern, auf {1.147|cmp} FinQA-Fragen. Gegenüber einem rekursiven Splitter beträgt der Gewinn bei dieser Größe {+3,3|cmp}.",
   },
   question:
     "Does a chunker that keeps tables whole find the evidence for a question more often than one that cuts by length, at the same size budget and with the same embedding model?",
