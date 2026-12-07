@@ -323,6 +323,27 @@ export interface MoreRepo {
 
 export const MORE_REPOS: readonly MoreRepo[] = [
   {
+    name: "sciml-precision-audit",
+    what: {
+      en: "PyTorch numerical invariant auditing, layer-group quantization attribution, and selective fp32 guards (DOI 10.5281/zenodo.24952426; companion 5-domain preprint DOI 10.5281/zenodo.24952062).",
+      de: "PyTorch-Paket für numerische Invarianten-Audits, Layer-Group-Quantisierungs-Attribution und selektive fp32-Guards (DOI 10.5281/zenodo.24952426; begleitendes 5-Domain-Preprint DOI 10.5281/zenodo.24952062).",
+    },
+  },
+  {
+    name: "esm2-precision-audit",
+    what: {
+      en: "Controlled precision audit of Meta ESM-2 8M and 35M protein language models (DOI 10.5281/zenodo.24952003) isolating a 241-parameter contact_head bottleneck and a sub-1% fp32 guard.",
+      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 8M und 35M (DOI 10.5281/zenodo.24952003), das einen 241-Parameter-contact_head-Engpass und einen Sub-1-%-fp32-Guard isoliert.",
+    },
+  },
+  {
+    name: "sql-rewrite-scorecard",
+    what: {
+      en: "Constructive Lean 4.36.0 verification of 10 SQL three-valued logic rewrites paired with SQLite3, DuckDB, and sqlglot empirical audits (DOI 10.5281/zenodo.24952532; upstream issue tobymao/sqlglot#9542).",
+      de: "Konstruktive Lean-4.36.0-Verifikation von 10 SQL-Rewrites in dreiwertiger Logik kombiniert mit empirischen Audits gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532; Upstream-Issue tobymao/sqlglot#9542).",
+    },
+  },
+  {
     name: "sparse-tomography-lab",
     what: {
       en: "Sparse-angle 2D Radon tomography benchmark (DOI 10.5281/zenodo.24948707) comparing filtered back-projection, SIRT, and Chambolle-Pock total-variation reconstruction under noise with a measurement-consistency gate.",

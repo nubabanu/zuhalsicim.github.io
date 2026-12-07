@@ -81,6 +81,14 @@ export interface Article {
 /** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
 export const ARTICLES: readonly Article[] = [
   {
+    url: "https://doi.org/10.5281/zenodo.24952062",
+    title: {
+      en: "Preprint (DOI 10.5281/zenodo.24952062): When Aggregate Metrics Pass and Physics Breaks: Silent Numerical and Invariant Failures Across Five Scientific ML Domains",
+      de: "Preprint (DOI 10.5281/zenodo.24952062): When Aggregate Metrics Pass and Physics Breaks: Silent Numerical and Invariant Failures Across Five Scientific ML Domains (auf Englisch)",
+    },
+    published: "2026-12-07",
+  },
+  {
     url: "https://zuhalsicimkaradavut.com/notes/ghg-precision-audit/",
     title: {
       en: "Atmospheric greenhouse gas and pressure precision audit: float32 and CF int16 drift",
