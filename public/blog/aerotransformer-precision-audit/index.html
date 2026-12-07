@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-+7qKC1tqJCGcBT/IqdfWP7mlh56rQ02tTmIzasdBHk8=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Why 6 Linear Layers Break Quantized Aerodynamic Surrogates</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Auditing AeroTransformer across fp32, fp16, bf16, and int8 on 79 CRMpert transonic wing flow fields reveals 30.4% drag-slope distortion in bf16 and 63.4 drag counts of W8A8 drift isolated to 6 condition-embedder layers." />
+    <!-- prettier-ignore -->
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Why 6 Linear Layers Break Quantized Aerodynamic Surrogates"
+    />
+    <!-- prettier-ignore -->
+    <meta property="og:description" content="Auditing AeroTransformer across fp32, fp16, bf16, and int8 on 79 CRMpert transonic wing flow fields reveals 30.4% drag-slope distortion in bf16 and 63.4 drag counts of W8A8 drift isolated to 6 condition-embedder layers." />
+    <meta
+      property="og:url"
+      content="https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/"
+    />
+    <meta
+      property="og:image"
+      content="https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/hero.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Two-panel chart showing AeroTransformer transonic drag-rise curves across fp32, fp16, bf16, and int8 dynamic quantization alongside per-submodule drag drift attribution isolating 63.4 drag counts to the 6 c_embedder linear layers."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Why 6 Linear Layers Break Quantized Aerodynamic Surrogates"
+    />
+    <!-- prettier-ignore -->
+    <meta name="twitter:description" content="Auditing AeroTransformer across fp32, fp16, bf16, and int8 on 79 CRMpert transonic wing flow fields reveals 30.4% drag-slope distortion in bf16 and 63.4 drag counts of W8A8 drift isolated to 6 condition-embedder layers." />
+    <meta
+      name="twitter:image"
+      content="https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/hero.png"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script>
+      // SPDX-License-Identifier: MIT
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="top-nav" aria-label="Breadcrumb">
+        <a href="/">Zuhal Karadavut</a>
+        <span>/</span>
+        <span>Precision Audits</span>
+        <span>/</span>
+        <a href="/blog/esm2-precision-audit/">Companion ESM-2 audit</a>
+      </nav>
+
+      <div class="eyebrow">Precision Audit · Scientific Machine Learning</div>
+      <h1>Why 6 Linear Layers Break Quantized Aerodynamic Surrogates</h1>
+      <p class="lede">
+        When teams deploy a neural physics surrogate in reduced precision, they usually inspect one
+        bulk field metric, such as mean surface pressure error, and approve <code>bf16</code> or
+        <code>int8</code> when the average stays close to <code>fp32</code>. Aerodynamic design
+        needs tighter checks: integrated drag (<code>C_D</code>, in drag counts where 1 count equals
+        <code>1e-4</code>), the transonic drag-rise slope (<code>dC_D/dM</code>), and whether the
+        surrogate ranks candidate wings in the right order at cruise.
+      </p>
+
+      <div class="link-strip">
+        <a
+          class="link-pill primary"
+          href="https://huggingface.co/spaces/ZuhalSicim/aerotransformer-precision-explorer"
+          >Interactive Explorer (HF Space)</a
+        >
+        <a
+          class="link-pill"
+          href="https://huggingface.co/collections/ZuhalSicim/silent-failures-in-scientific-ml-6b17000a07f893ece435e6a7"
+          >Silent Failures Collection</a
+        >
+        <a class="link-pill" href="https://github.com/zuhalsicim/sciml-precision-audit"
+          >Code &amp; Audit Harness (GitHub)</a
+        >
+        <a class="link-pill" href="https://github.com/tum-pbs/AeroTransformer/issues/2"
+          >Upstream Report (AeroTransformer #2)</a
+        >
+      </div>
+
+      <div class="summary-box">
+        <strong>Audit summary:</strong> Across 10 transonic wings (79 flow fields) from
+        <a href="https://huggingface.co/datasets/thuerey-group/CRMpert">CRMpert</a> on
+        <a href="https://huggingface.co/thuerey-group/AeroTransformer">AeroTransformer</a>
+        (<code>ATsurf_L</code>, 14.5M parameters, CPU <code>torch 2.8.0+cpu</code>),
+        <code>fp16</code> stays within <strong>0.31 drag counts</strong> of <code>fp32</code>.
+        <code>bf16</code> introduces <strong>30.42%</strong> relative MAE on the transonic drag-rise
+        derivative <code>dC_D/dM</code>, and activation-quantized <code>int8</code> (W8A8) collapses
+        into a three-level staircase with <strong>48 flat steps out of 54</strong>. Layer-group
+        attribution isolates <strong>63.42 drag counts</strong> of that drift to the 6 linear layers
+        inside <code>c_embedder</code> out of 139 total linear layers.
+      </div>
+
+      <figure class="hero-figure">
+        <img
+          src="/blog/aerotransformer-precision-audit/hero.png"
+          width="2520"
+          height="1152"
+          alt="Two-panel audit plot of AeroTransformer ATsurf_L on CRMpert. Panel A shows the transonic drag-rise curve on Wing 0 from Mach 0.78 to 0.90 where int8 dynamic collapses into 3 flat steps and drops backward at Mach 0.86. Panel B shows mean C_D drift per submodule group, isolating 63.4 drag counts to the 6 c_embedder linear layers out of 139."
+        />
+        <figcaption>
+          Left: transonic drag-rise curve for CRMpert Wing 0 at AoA 7.5 deg across
+          <code>fp32</code>, <code>fp16</code>, <code>bf16</code>, and <code>int8_dynamic</code>.
+          Right: mean <code>C_D</code> drift when quantizing one submodule group at a time while
+          holding the remaining linear layers in <code>fp32</code>.
+        </figcaption>
+      </figure>
+
+      <p>
+        Before measuring precision drift, I verified the surface force integrator against the
+        dataset's ground-truth CFD coefficients across all 79 flow fields: maximum absolute lift
+        error was <code>1.28e-4</code> in <code>C_L</code>, and maximum drag error was
+        <code>2.19e-5</code> (<code>0.219</code> drag counts).
+      </p>
+
+      <h2>1. Surface Pressure vs Integrated Drag Drift</h2>
+      <p>
+        On the primary model <code>ATsurf_L</code> (14,517,280 parameters, 79 samples across 10
+        wings), <code>fp16</code> tracks <code>fp32</code> closely across every metric.
+        <code>bf16</code> and <code>int8</code> diverge sharply once you look past average surface
+        pressure (<code>C_p</code>):
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Precision</th>
+              <th scope="col" class="num">C_p rel L2 vs CFD</th>
+              <th scope="col" class="num">C_D rel vs CFD (counts)</th>
+              <th scope="col" class="num">C_p drift vs fp32</th>
+              <th scope="col" class="num">C_D drift vs fp32 (counts)</th>
+              <th scope="col" class="num">p95 C_D drift (counts)</th>
+              <th scope="col" class="num">Max C_D drift (counts)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fp32</code></td>
+              <td class="num">9.53%</td>
+              <td class="num">4.18% (6.91)</td>
+              <td class="num">0.000%</td>
+              <td class="num">0.000% (0.00)</td>
+              <td class="num">0.00</td>
+              <td class="num">0.00</td>
+            </tr>
+            <tr>
+              <td><code>fp16</code></td>
+              <td class="num">9.54%</td>
+              <td class="num">4.13% (6.82)</td>
+              <td class="num">0.502%</td>
+              <td class="num">0.179% (0.31)</td>
+              <td class="num">0.67</td>
+              <td class="num">1.42</td>
+            </tr>
+            <tr>
+              <td><code>bf16</code></td>
+              <td class="num">10.37%</td>
+              <td class="num">3.74% (6.27)</td>
+              <td class="num">4.287%</td>
+              <td class="num">1.549% (2.85)</td>
+              <td class="num">8.29</td>
+              <td class="num">10.22</td>
+            </tr>
+            <tr>
+              <td><code>int8_weight_only</code></td>
+              <td class="num">10.37%</td>
+              <td class="num">4.72% (8.00)</td>
+              <td class="num">3.464%</td>
+              <td class="num">1.878% (4.13)</td>
+              <td class="num">12.28</td>
+              <td class="num">16.46</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>int8_dynamic</code></td>
+              <td class="num">39.14%</td>
+              <td class="num">43.09% (88.72)</td>
+              <td class="num">38.638%</td>
+              <td class="num">40.661% (84.60)</td>
+              <td class="num">274.06</td>
+              <td class="num">404.28</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two details stand out in this table:</p>
+      <ol class="prose-list">
+        <li>
+          Looking only at error against ground-truth CFD makes <code>bf16</code> appear slightly
+          better on mean drag (<code>6.27</code> counts vs <code>6.91</code> for <code>fp32</code>).
+          Comparing directly against <code>fp32</code> exposes a <code>2.85</code>-count mean drift
+          and a <code>10.22</code>-count worst-case swing, caused by accidental error cancellation
+          on a small subset rather than higher fidelity.
+        </li>
+        <li>
+          <code>int8_dynamic</code> (W8A8) breaks completely, introducing <code>84.60</code> drag
+          counts of mean drift and <code>404.28</code> counts at the worst sample.
+        </li>
+      </ol>
+
+      <h2>2. Transonic Drag-Rise Slopes and 48 Zero-Slope Plateaus</h2>
+      <p>
+        To test physical monotonicity and finite-difference smoothness, I swept three CRMpert wings
+        across 19 Mach points from <code>0.78</code> to <code>0.90</code> at fixed AoA
+        <code>7.5 deg</code> (54 total steps, 45 steps at <code>M &gt;= 0.80</code> in the drag-rise
+        regime) and across 11 AoA points from <code>5.0 deg</code> to <code>10.0 deg</code> at fixed
+        Mach <code>0.85</code> (30 total steps):
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Precision</th>
+              <th scope="col" class="num">Mach violations (0.78 to 0.90)</th>
+              <th scope="col" class="num">Violations (M &gt;= 0.80)</th>
+              <th scope="col" class="num">Zero-step plateaus</th>
+              <th scope="col" class="num">dC_D/dM rel MAE vs fp32</th>
+              <th scope="col" class="num">AoA C_L violations</th>
+              <th scope="col" class="num">dC_L/dAoA rel MAE vs fp32</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fp32</code></td>
+              <td class="num">2 / 54 (3.7%)</td>
+              <td class="num">0 / 45</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="num">0 / 30</td>
+              <td class="num">0.00%</td>
+            </tr>
+            <tr>
+              <td><code>fp16</code></td>
+              <td class="num">1 / 54 (1.9%)</td>
+              <td class="num">0 / 45</td>
+              <td class="num">0</td>
+              <td class="num">4.14%</td>
+              <td class="num">0 / 30</td>
+              <td class="num">0.69%</td>
+            </tr>
+            <tr>
+              <td><code>bf16</code></td>
+              <td class="num">4 / 54 (7.4%)</td>
+              <td class="num">0 / 45</td>
+              <td class="num">0</td>
+              <td class="num">30.42%</td>
+              <td class="num">0 / 30</td>
+              <td class="num">3.30%</td>
+            </tr>
+            <tr>
+              <td><code>int8_weight_only</code></td>
+              <td class="num">1 / 54 (1.9%)</td>
+              <td class="num">0 / 45</td>
+              <td class="num">0</td>
+              <td class="num">8.00%</td>
+              <td class="num">0 / 30</td>
+              <td class="num">2.34%</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>int8_dynamic</code></td>
+              <td class="num">3 / 54 (5.6%)</td>
+              <td class="num">3 / 45</td>
+              <td class="num">48</td>
+              <td class="num">115.40%</td>
+              <td class="num">3 / 30</td>
+              <td class="num">43.35%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        In <code>bf16</code>, the 7-bit mantissa gives a ULP spacing of <code>0.0039</code> in
+        <code>[0.5, 1.0)</code>. That coarse input grid creates a <code>30.42%</code> relative MAE
+        in the transonic drag-rise derivative <code>dC_D/dM</code>, more than seven times higher
+        than <code>fp16</code> (<code>4.14%</code>).
+      </p>
+      <p>
+        In <code>int8_dynamic</code>, the Mach sweep collapses into a flat staircase. Across all 19
+        Mach points on Wing 0 (where <code>fp32</code> rises smoothly from <code>0.012145</code> to
+        <code>0.023248</code>), <code>int8_dynamic</code> outputs only three distinct drag values:
+      </p>
+      <ul class="prose-list">
+        <li>
+          <code>M = 0.780</code> to <code>0.793</code>: <code>0.010040</code> (constant across 3
+          points)
+        </li>
+        <li>
+          <code>M = 0.800</code> to <code>0.853</code>: <code>0.010861</code> (constant across 9
+          points)
+        </li>
+        <li>
+          <code>M = 0.860</code> to <code>0.900</code>: <code>0.008242</code> (constant across 7
+          points, dropping instead of rising)
+        </li>
+      </ul>
+      <p>
+        Across the three wings, 48 of 54 Mach steps have zero change at all (<code>dC_D/dM = 0</code
+        >), leaving finite-difference or gradient-based optimization blind.
+      </p>
+
+      <h2>3. Cruise Design Ranking Fidelity</h2>
+      <p>
+        Next, I ranked all 10 perturbed CRMpert wings at cruise (<code>AoA = 7.5 deg</code>,
+        <code>M = 0.85</code>, 45 pairwise comparisons) by both drag <code>C_D</code> and
+        lift-to-drag ratio <code>L/D</code>:
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Precision</th>
+              <th scope="col" class="num">C_D Kendall tau</th>
+              <th scope="col" class="num">C_D inversions</th>
+              <th scope="col">C_D top-1 preserved</th>
+              <th scope="col" class="num">L/D Kendall tau</th>
+              <th scope="col" class="num">L/D inversions</th>
+              <th scope="col">L/D top-1 preserved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fp32</code></td>
+              <td class="num">1.000</td>
+              <td class="num">0 / 45 (0.0%)</td>
+              <td>Yes (wing 1)</td>
+              <td class="num">1.000</td>
+              <td class="num">0 / 45 (0.0%)</td>
+              <td>Yes (wing 0)</td>
+            </tr>
+            <tr>
+              <td><code>fp16</code></td>
+              <td class="num">1.000</td>
+              <td class="num">0 / 45 (0.0%)</td>
+              <td>Yes (wing 1)</td>
+              <td class="num">0.956</td>
+              <td class="num">1 / 45 (2.2%)</td>
+              <td>Yes (wing 0)</td>
+            </tr>
+            <tr>
+              <td><code>bf16</code></td>
+              <td class="num">1.000</td>
+              <td class="num">0 / 45 (0.0%)</td>
+              <td>Yes (wing 1)</td>
+              <td class="num">0.867</td>
+              <td class="num">3 / 45 (6.7%)</td>
+              <td>Yes (wing 0)</td>
+            </tr>
+            <tr>
+              <td><code>int8_weight_only</code></td>
+              <td class="num">1.000</td>
+              <td class="num">0 / 45 (0.0%)</td>
+              <td>Yes (wing 1)</td>
+              <td class="num">0.689</td>
+              <td class="num">7 / 45 (15.6%)</td>
+              <td>Yes (wing 0)</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>int8_dynamic</code></td>
+              <td class="num">0.689</td>
+              <td class="num">7 / 45 (15.6%)</td>
+              <td>Yes (wing 1)</td>
+              <td class="num">0.378</td>
+              <td class="num">14 / 45 (31.1%)</td>
+              <td>No (picks wing 4; regret 4.80)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Drag ranking alone masks the degradation in <code>bf16</code> and
+        <code>int8_weight_only</code>. Once you score <code>L/D</code> (a ratio sensitive to both
+        lift and drag drift), <code>bf16</code> flips 3 of 45 wing pairs (<code>tau = 0.867</code>),
+        <code>int8_weight_only</code> flips 7 of 45 (<code>tau = 0.689</code>), and
+        <code>int8_dynamic</code> flips 14 of 45 (<code>tau = 0.378</code>) and selects the wrong
+        best wing, losing <code>4.80</code> points of true <code>L/D</code>.
+      </p>
+
+      <h2>4. Larger Checkpoints Do Not Fix Activation Quantization</h2>
+      <p>
+        Auditing all three model scales on 2 wings (16 samples) shows opposite scaling trends for
+        weight quantization versus activation quantization:
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">Parameters</th>
+              <th scope="col" class="num">bf16 C_p drift</th>
+              <th scope="col" class="num">bf16 C_D drift (counts)</th>
+              <th scope="col" class="num">fp16 C_D drift (counts)</th>
+              <th scope="col" class="num">int8_weight_only C_D drift (counts)</th>
+              <th scope="col" class="num">int8_dynamic C_D drift (counts)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ATsurf_S</code></td>
+              <td class="num">1,045,552</td>
+              <td class="num">9.88%</td>
+              <td class="num">4.43</td>
+              <td class="num">0.57</td>
+              <td class="num">15.85</td>
+              <td class="num">31.41</td>
+            </tr>
+            <tr>
+              <td><code>ATsurf_M</code></td>
+              <td class="num">3,751,552</td>
+              <td class="num">4.92%</td>
+              <td class="num">2.69</td>
+              <td class="num">0.27</td>
+              <td class="num">7.09</td>
+              <td class="num">35.70</td>
+            </tr>
+            <tr>
+              <td><code>ATsurf_L</code></td>
+              <td class="num">14,517,280</td>
+              <td class="num">3.96%</td>
+              <td class="num">2.33</td>
+              <td class="num">0.32</td>
+              <td class="num">3.16</td>
+              <td class="num">64.46</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        As parameter count grows by 14x from <code>ATsurf_S</code> to <code>ATsurf_L</code>,
+        <code>bf16</code> and <code>int8_weight_only</code> drag drift fall steadily. Meanwhile
+        <code>int8_dynamic</code> drag drift doubles from <code>31.41</code> counts to
+        <code>64.46</code> counts. Scaling up the backbone cannot repair an input bottleneck.
+      </p>
+
+      <h2>5. Layer-Group Attribution: 6 Layers Out of 139</h2>
+      <p>
+        To find the exact failure point in <code>ATsurf_L</code>, I quantized one architectural
+        submodule group at a time across 8 samples while keeping the rest of the network in
+        <code>fp32</code>:
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Submodule group</th>
+              <th scope="col" class="num">Linear layers</th>
+              <th scope="col" class="num">int8_dynamic (W8A8) C_p drift</th>
+              <th scope="col" class="num">int8_dynamic C_D drift (counts)</th>
+              <th scope="col" class="num">int8_weight_only (W8A32) C_p drift</th>
+              <th scope="col" class="num">int8_weight_only C_D drift (counts)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-warn">
+              <td><code>c_embedder</code> (AoA/Mach MLP)</td>
+              <td class="num">6</td>
+              <td class="num">34.73%</td>
+              <td class="num">63.42</td>
+              <td class="num">3.22%</td>
+              <td class="num">3.92</td>
+            </tr>
+            <tr>
+              <td><code>adain_2</code> (AdaLN-Zero mod)</td>
+              <td class="num">23</td>
+              <td class="num">5.58%</td>
+              <td class="num">10.86</td>
+              <td class="num">0.23%</td>
+              <td class="num">0.23</td>
+            </tr>
+            <tr>
+              <td><code>attn</code> (QKV and out proj)</td>
+              <td class="num">22</td>
+              <td class="num">5.16%</td>
+              <td class="num">8.87</td>
+              <td class="num">1.58%</td>
+              <td class="num">0.41</td>
+            </tr>
+            <tr>
+              <td><code>mlp</code> (FFN fc1/fc2)</td>
+              <td class="num">44</td>
+              <td class="num">1.68%</td>
+              <td class="num">1.94</td>
+              <td class="num">0.28%</td>
+              <td class="num">0.14</td>
+            </tr>
+            <tr>
+              <td><code>cpb_mlp</code> (SwinV2 pos-emb)</td>
+              <td class="num">44</td>
+              <td class="num">0.34%</td>
+              <td class="num">0.43</td>
+              <td class="num">0.05%</td>
+              <td class="num">0.09</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Out of 139 linear layers, the 44 feed-forward layers and 44 SwinV2 positional-embedding
+        layers barely move under quantization. Almost the entire collapse lives inside the 6 linear
+        layers of <code>c_embedder</code>.
+      </p>
+      <p>
+        The mechanism is straightforward once you inspect what enters <code>c_embedder</code>. It
+        ingests the raw 2D physical condition vector <code>[AoA, Mach]</code>. Angle of attack sits
+        around <code>5.0</code> to <code>10.0</code> degrees, roughly an order of magnitude larger
+        than transonic Mach (<code>0.78</code> to <code>0.90</code>). Under per-tensor symmetric
+        activation quantization, the largest entry (<code>AoA</code>) sets the quantization step
+        size (around <code>0.079</code> per integer bin at <code>AoA = 10</code>). The entire
+        transonic Mach range from <code>0.78</code> to <code>0.90</code> spans only
+        <code>0.12</code>, so it collapses into roughly two or three discrete integer levels before
+        the first transformer block ever sees it.
+      </p>
+      <p>
+        Keeping only those 6 <code>c_embedder</code> layers in <code>fp32</code> lowers
+        <code>int8_weight_only</code> drag drift from <code>3.16</code> counts to
+        <code>1.02</code> counts (3x lower) and reduces <code>int8_dynamic</code> surface-pressure
+        drift from <code>33.2%</code> to <code>8.6%</code>. That same decoupling between passing
+        bulk metrics and broken physical invariants also shows up in smaller surrogates such as
+        <a href="https://github.com/zuhalsicim/cooling-surrogate">cooling-surrogate</a> (where an
+        <code>int8</code> copy passed both bulk error gates while failing physical bounds or
+        monotonicity on 749 of 1,000 test cases) and in protein language models in the
+        <a href="/blog/esm2-precision-audit/">companion ESM-2 audit</a>.
+      </p>
+
+      <h2>Limits and Practical Takeaway</h2>
+      <p>
+        This audit evaluates post-training precision changes on CPU over a 10-wing subset of
+        <code>CRMpert</code> without quantization-aware training. On GPU, <code>bf16</code> and
+        <code>fp16</code> throughput differences depend on tensor-core support, while the numerical
+        mantissa and quantization-binning behavior remain the same.
+      </p>
+      <p>For teams deploying reduced-precision physics foundation models:</p>
+      <ol class="prose-list">
+        <li>
+          Check integrated physical quantities (<code>C_D</code>, <code>L/D</code>),
+          finite-difference sweep slopes (<code>dC_D/dM</code>), and pairwise design rankings
+          alongside surface field error.
+        </li>
+        <li>
+          Inspect every small condition embedder that ingests unnormalized physical scalars (<code
+            >[AoA, Mach]</code
+          >, <code>[Re, Ma]</code>, or <code>[T_0, dT]</code>).
+        </li>
+        <li>
+          Pin condition embedders and output heads to <code>fp32</code> (or normalize each physical
+          channel independently before quantization) instead of applying a uniform quantization pass
+          across all linear layers.
+        </li>
+      </ol>
+
+      <footer>
+        Written by <a href="/">Zuhal Karadavut</a> · Interactive explorer at
+        <a href="https://huggingface.co/spaces/ZuhalSicim/aerotransformer-precision-explorer"
+          >ZuhalSicim/aerotransformer-precision-explorer</a
+        >
+        · Audit harness at
+        <a href="https://github.com/zuhalsicim/sciml-precision-audit"
+          >github.com/zuhalsicim/sciml-precision-audit</a
+        >
+        · Upstream discussion at
+        <a href="https://github.com/tum-pbs/AeroTransformer/issues/2">tum-pbs/AeroTransformer#2</a>
+        · Part of the
+        <a
+          href="https://huggingface.co/collections/ZuhalSicim/silent-failures-in-scientific-ml-6b17000a07f893ece435e6a7"
+          >Silent Failures in Scientific ML</a
+        >
+        collection.
+      </footer>
+    </main>
+  </body>
+</html>
