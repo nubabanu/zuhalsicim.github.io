@@ -123,6 +123,16 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "winnow",
+    number: 318,
+    url: "https://github.com/instadeepai/winnow/pull/318",
+    state: "open",
+    what: {
+      en: "Verifies precursor m/z agreement between mzTab PSMs and spectrum rows after joining so regenerated or reordered MGF files fail at load time instead of silently scoring every row against the wrong spectrum.",
+      de: "Prüft nach dem Join die Precursor-m/z-Übereinstimmung zwischen mzTab-PSMs und Spektrenzeilen, sodass neu erzeugte oder umsortierte MGF-Dateien beim Laden fehlschlagen statt stillschweigend falsche Spektren zu bewerten.",
+    },
+  },
+  {
     repo: "sonar-scanner-cargo",
     number: 83,
     url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
