@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { useState } from "react";
-import type { Lang } from "../data/types.ts";
 
 interface CodeLine {
   readonly text: string;
@@ -90,11 +89,11 @@ const PUZZLES: readonly Puzzle[] = [
   },
 ];
 
-export function BugPuzzle({ lang: _lang }: { lang: Lang }) {
+export function BugPuzzle() {
   const [selected, setSelected] = useState<Record<string, number>>({});
 
   return (
-    <div className="bug-puzzle" aria-label="Interactive spot the silent bug puzzles">
+    <div className="bug-puzzle">
       {PUZZLES.map((puzzle) => {
         const picked = selected[puzzle.id];
         const chosenLine = picked === undefined ? undefined : puzzle.lines[picked];
@@ -113,7 +112,9 @@ export function BugPuzzle({ lang: _lang }: { lang: Lang }) {
                       type="button"
                       className={`bug-puzzle-line${stateClass}`}
                       aria-pressed={isPicked}
-                      onClick={() => setSelected((prev) => ({ ...prev, [puzzle.id]: index }))}
+                      onClick={() => {
+                        setSelected((prev) => ({ ...prev, [puzzle.id]: index }));
+                      }}
                     >
                       <span className="bug-puzzle-num" aria-hidden="true">
                         {index + 1}

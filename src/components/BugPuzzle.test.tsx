@@ -9,7 +9,7 @@ afterEach(cleanup);
 
 describe("BugPuzzle", () => {
   it("gives a hint on a valid line and reveals the failure mode on the buggy line", () => {
-    render(<BugPuzzle lang="en" />);
+    render(<BugPuzzle />);
 
     fireEvent.click(screen.getByRole("button", { name: /rhs1 = rhs\(v\)/ }));
     expect(screen.getByText(/standard RK4/i)).toBeTruthy();
