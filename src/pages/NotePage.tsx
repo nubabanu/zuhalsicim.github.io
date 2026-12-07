@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Zuhal Karadavut
 
+import { Island } from "../components/Island.tsx";
 import { Layout } from "../components/Layout.tsx";
 import type { NoteSlug } from "../routes.ts";
 
@@ -100,6 +101,15 @@ function SilentNumericalBugsNote() {
             reasonable until you test a physical or numerical invariant.
           </p>
         </header>
+
+        <section aria-labelledby="try-it">
+          <h2 id="try-it">Spot the silent bug</h2>
+          <p className="section-lede">
+            Both snippets exit cleanly and pass shape checks. Click the line that breaks the
+            invariant.
+          </p>
+          <Island name="bugPuzzle" lang="en" />
+        </section>
 
         <section aria-labelledby="pattern">
           <h2 id="pattern">The shared failure mode</h2>

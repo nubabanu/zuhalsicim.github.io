@@ -3,6 +3,7 @@
 
 import type { ComponentType } from "react";
 import { Automaton } from "./components/Automaton.tsx";
+import { BugPuzzle } from "./components/BugPuzzle.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { LiveResults } from "./components/LiveResults.tsx";
 import { PaletteLauncher } from "./components/PaletteLauncher.tsx";
@@ -16,6 +17,7 @@ import type { Lang } from "./data/types.ts";
  */
 export const ISLANDS = {
   automaton: Automaton,
+  bugPuzzle: BugPuzzle,
   hero: Hero,
   live: LiveResults,
   palette: PaletteLauncher,
