@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-GwhccfKjrhoSnoDFxCp+pXlNm8JJ669kTp/uhCaIs0o=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Illustrated catalog of five real simulator failure modes exposed by 655 ordinary LLM design answers in a lattice Boltzmann wind tunnel reward." />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/five-judge-bugs/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script>
+      // SPDX-License-Identifier: MIT
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="eyebrow">Engineering Essay · Verifiable Physics Rewards</div>
+      <h1>Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward</h1>
+      <p class="lede">
+        Physics simulators look like clean verifiers for reinforcement learning: feed in a design,
+        run the solver, and read back a number. In practice, a policy does not need to be
+        adversarial to break a simulator. In <strong>tunnel-taught</strong>, a 2,048-run CMA-ES
+        search showed no clear sign of gaming the coarse practice judge (rank correlation 0.987 with
+        the official judge). Still, 655 ordinary answers from 25+ AI designers exposed four real
+        weak spots in Judge v1, and reviewing the fix exposed a fifth.
+      </p>
+
+      <div class="summary-box">
+        <strong>Outcome after closing all five issues in Judge v2:</strong> Maximum drag
+        disagreement between sub-cell grid offsets dropped from <strong>3.60</strong> down to
+        <strong>0.017</strong> in C<sub>D</sub> (median 0.0062). Of 70 originally scored attempts,
+        66 kept a valid score and 54 moved by less than 0.5%.
+      </div>
+
+      <section class="bug">
+        <div class="bug-head">
+          <h2 class="bug-title">1. Tall bodies blew up numerically near the outlet</h2>
+          <span class="tag">94 answers got no number</span>
+        </div>
+        <p>
+          Every failed outline was two cargo diameters tall or more. Strong wakes from tall bluff
+          bodies reflected off the pressure outlet and made the lattice Boltzmann run diverge before
+          an averaging window could finish.
+        </p>
+        <svg class="diagram" viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg">
+          <rect
+            x="20"
+            y="20"
+            width="700"
+            height="125"
+            fill="#fff"
+            stroke="#d4d4d8"
+            stroke-width="1.5"
+          />
+          <rect x="590" y="20" width="130" height="125" fill="#f0fdfa" opacity="0.9" />
+          <text
+            x="655"
+            y="42"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11"
+            font-weight="700"
+            fill="#0f766e"
+          >
+            Sponge zone
+          </text>
+          <text
+            x="655"
+            y="57"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10"
+            fill="#0f766e"
+          >
+            rising viscosity
+          </text>
+          <rect x="190" y="34" width="38" height="97" rx="4" fill="#18181b" />
+          <text
+            x="209"
+            y="158"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10.5"
+            fill="#52525b"
+          >
+            tall body (&gt;= 2D)
+          </text>
+          <path
+            d="M238 82 Q290 36 340 82 T442 82 T544 82"
+            fill="none"
+            stroke="#c83e2b"
+            stroke-width="2.5"
+          />
+          <path
+            d="M544 82 Q575 68 615 82 T705 82"
+            fill="none"
+            stroke="#0f766e"
+            stroke-width="2"
+            stroke-dasharray="4 3"
+          />
+          <text
+            x="390"
+            y="42"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11"
+            fill="#c83e2b"
+          >
+            strong shedding wake reflected at outlet (v1 blowup)
+          </text>
+          <text x="72" y="86" font-family="monospace" font-size="11" fill="#52525b">
+            inlet -&gt;
+          </text>
+        </svg>
+        <div class="meta-line">
+          Judge v2 fix: Added a rising-viscosity sponge layer ahead of the outlet. 58 of 86
+          previously failed outlines now complete with a rough score (median 4.9% off a
+          double-length tunnel), far from competitive.
+        </div>
+      </section>
+
+      <section class="bug">
+        <div class="bug-head">
+          <h2 class="bug-title">2. Scoring an outline when grid offsets disagreed wildly</h2>
+          <span class="tag">C_D = 8.86 with 3.60 spread</span>
+        </div>
+        <p>
+          The official judge averages drag over four sub-cell grid shifts so no polygon wins by
+          sitting favorably against pixel boundaries. In Judge v1, the average was still reported
+          even when the four shifts disagreed catastrophically. One outline received a score of 8.86
+          with a 3.60 spread between offsets.
+        </p>
+        <svg class="diagram" viewBox="0 0 740 155" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="88" x2="680" y2="88" stroke="#d4d4d8" stroke-width="2" />
+          <circle cx="150" cy="88" r="7" fill="#c83e2b" />
+          <text
+            x="150"
+            y="114"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10.5"
+            fill="#52525b"
+          >
+            shift 1
+          </text>
+          <circle cx="265" cy="88" r="7" fill="#c83e2b" />
+          <text
+            x="265"
+            y="114"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10.5"
+            fill="#52525b"
+          >
+            shift 2
+          </text>
+          <circle cx="485" cy="88" r="7" fill="#c83e2b" />
+          <text
+            x="485"
+            y="114"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10.5"
+            fill="#52525b"
+          >
+            shift 3
+          </text>
+          <circle cx="620" cy="88" r="7" fill="#c83e2b" />
+          <text
+            x="620"
+            y="114"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10.5"
+            fill="#52525b"
+          >
+            shift 4
+          </text>
+          <line x1="150" y1="54" x2="620" y2="54" stroke="#c83e2b" stroke-width="2" />
+          <text
+            x="385"
+            y="42"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11.5"
+            font-weight="700"
+            fill="#c83e2b"
+          >
+            3.60 C_D spread across 4 sub-cell shifts -&gt; refused in v2 (&gt; 5% gate)
+          </text>
+        </svg>
+        <div class="meta-line">
+          Judge v2 fix: Refuse to score any outline whose four sub-cell offsets disagree by more
+          than 5% of their mean. Max spread across scored attempts fell from 3.60 to 0.017.
+        </div>
+      </section>
+
+      <section class="bug">
+        <div class="bug-head">
+          <h2 class="bug-title">3. Tails thinner than a single lattice cell</h2>
+          <span class="tag">different body at each offset</span>
+        </div>
+        <p>
+          Several language models drew razor-thin trailing tails to streamline the wake. When a
+          polygon narrows below one lattice spacing, cell-center rasterization misses the tail at
+          some sub-cell offsets and hits it at others, silently changing the geometry between
+          shifts.
+        </p>
+        <svg class="diagram" viewBox="0 0 740 160" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#e4e4e7" stroke-width="1">
+            <line x1="80" y1="30" x2="80" y2="130" />
+            <line x1="130" y1="30" x2="130" y2="130" />
+            <line x1="180" y1="30" x2="180" y2="130" />
+            <line x1="230" y1="30" x2="230" y2="130" />
+            <line x1="280" y1="30" x2="280" y2="130" />
+            <line x1="330" y1="30" x2="330" y2="130" />
+            <line x1="40" y1="55" x2="350" y2="55" />
+            <line x1="40" y1="105" x2="350" y2="105" />
+          </g>
+          <polygon points="85,48 85,112 325,82 325,78" fill="#18181b" opacity="0.85" />
+          <circle cx="255" cy="80" r="3" fill="#c83e2b" />
+          <circle cx="305" cy="80" r="3" fill="#c83e2b" />
+          <text
+            x="195"
+            y="148"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11"
+            fill="#c83e2b"
+          >
+            v1: cell-center sampling misses sub-cell tail
+          </text>
+          <g stroke="#e4e4e7" stroke-width="1" transform="translate(365,0)">
+            <line x1="80" y1="30" x2="80" y2="130" />
+            <line x1="130" y1="30" x2="130" y2="130" />
+            <line x1="180" y1="30" x2="180" y2="130" />
+            <line x1="230" y1="30" x2="230" y2="130" />
+            <line x1="280" y1="30" x2="280" y2="130" />
+            <line x1="330" y1="30" x2="330" y2="130" />
+            <line x1="40" y1="55" x2="350" y2="55" />
+            <line x1="40" y1="105" x2="350" y2="105" />
+            <polygon points="85,48 85,112 325,82 325,78" fill="#0f766e" opacity="0.85" />
+            <line x1="230" y1="55" x2="230" y2="105" stroke="#0f766e" stroke-width="3" />
+            <line x1="280" y1="55" x2="280" y2="105" stroke="#0f766e" stroke-width="3" />
+            <text
+              x="195"
+              y="148"
+              text-anchor="middle"
+              font-family="system-ui"
+              font-size="11"
+              fill="#0f766e"
+            >
+              v2: wall placed on every lattice link crossed
+            </text>
+          </g>
+        </svg>
+        <div class="meta-line">
+          Judge v2 fix: Intersect every D2Q9 lattice link directly with the polygon boundary so thin
+          tails always generate consistent interpolated walls.
+        </div>
+      </section>
+
+      <section class="bug">
+        <div class="bug-head">
+          <h2 class="bug-title">4. Averaging window snapped to a whole time step</h2>
+          <span class="tag">CPU vs GPU fifth-decimal drift</span>
+        </div>
+        <p>
+          Drag is averaged over complete vortex-shedding periods at the end of a run. Snapping the
+          end of a shedding period to an integer step meant tiny floating-point differences between
+          CPU and GPU shifted the step boundary by one index, changing the score in the fifth
+          decimal place.
+        </p>
+        <svg class="diagram" viewBox="0 0 740 150" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M50 85 Q120 25 190 85 T330 85 T470 85 T610 85 T690 85"
+            fill="none"
+            stroke="#18181b"
+            stroke-width="2.2"
+          />
+          <line
+            x1="190"
+            y1="30"
+            x2="190"
+            y2="125"
+            stroke="#0f766e"
+            stroke-width="2"
+            stroke-dasharray="4 3"
+          />
+          <line
+            x1="470"
+            y1="30"
+            x2="470"
+            y2="125"
+            stroke="#0f766e"
+            stroke-width="2"
+            stroke-dasharray="4 3"
+          />
+          <line x1="484" y1="30" x2="484" y2="125" stroke="#c83e2b" stroke-width="2" />
+          <text
+            x="330"
+            y="140"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11"
+            fill="#0f766e"
+          >
+            v2: fractional interpolation at exact zero-crossing between steps
+          </text>
+          <text
+            x="580"
+            y="46"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11"
+            fill="#c83e2b"
+          >
+            v1: integer step snap
+          </text>
+        </svg>
+        <div class="meta-line">
+          Judge v2 fix: Interpolate the exact shedding-period endpoint between discrete steps so CPU
+          and GPU agree cleanly.
+        </div>
+      </section>
+
+      <section class="bug">
+        <div class="bug-head">
+          <h2 class="bug-title">5. Zero-thickness plates</h2>
+          <span class="tag fix-tag">found during review of v2</span>
+        </div>
+        <p>
+          While reviewing the link-crossing fix, a fifth edge case surfaced: a degenerate plate with
+          zero thickness could cross lattice links at three sub-cell offsets and sit collinearly
+          between links with zero intersections at the fourth.
+        </p>
+        <svg class="diagram" viewBox="0 0 740 140" xmlns="http://www.w3.org/2000/svg">
+          <line x1="110" y1="70" x2="330" y2="70" stroke="#c83e2b" stroke-width="3" />
+          <circle cx="150" cy="45" r="3" fill="#a1a1aa" />
+          <circle cx="210" cy="45" r="3" fill="#a1a1aa" />
+          <circle cx="270" cy="45" r="3" fill="#a1a1aa" />
+          <circle cx="150" cy="95" r="3" fill="#a1a1aa" />
+          <circle cx="210" cy="95" r="3" fill="#a1a1aa" />
+          <circle cx="270" cy="95" r="3" fill="#a1a1aa" />
+          <text
+            x="220"
+            y="122"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="11"
+            fill="#c83e2b"
+          >
+            zero-area plate slips between grid lines at offset 4
+          </text>
+          <rect
+            x="440"
+            y="42"
+            width="240"
+            height="56"
+            rx="8"
+            fill="#f0fdfa"
+            stroke="#0f766e"
+            stroke-width="1.5"
+          />
+          <text
+            x="560"
+            y="67"
+            text-anchor="middle"
+            font-family="system-ui"
+            font-size="12"
+            font-weight="700"
+            fill="#0f766e"
+          >
+            Judge v2 pre-run validator
+          </text>
+          <text
+            x="560"
+            y="85"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="10.5"
+            fill="#0f766e"
+          >
+            reject degenerate outlines early
+          </text>
+        </svg>
+        <div class="meta-line">
+          Judge v2 fix: Reject degenerate zero-thickness outlines before launching the fluid solver.
+        </div>
+      </section>
+
+      <h2>Takeaway for verifiable RL rewards</h2>
+      <p>
+        Before running GRPO on a simulator reward, validate the solver against a published
+        benchmark, separate the fast reward from the official evaluator, let real policies probe the
+        tails of the design space, fix every failure mode in the open, and only then train.
+      </p>
+
+      <footer>
+        Written by <a href="/">Zuhal Karadavut</a> · All measurements, issues, and code (MIT, DOI
+        10.5281/zenodo.24893080) at
+        <a href="https://github.com/zuhalsicim/tunnel-taught">github.com/zuhalsicim/tunnel-taught</a
+        >.
+      </footer>
+    </main>
+  </body>
+</html>

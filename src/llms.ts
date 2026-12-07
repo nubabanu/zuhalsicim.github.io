@@ -86,6 +86,9 @@ export function llmsTxt(): string {
 
   const more = [
     `${link("The home page in German", `${SITE_URL}/de/`)}: the same results, in German`,
+    `${link("Why Float32 Eats Small Updates", `${SITE_URL}/float32/`)}: interactive IEEE-754 number-line microscope and live 1D diffusion race`,
+    `${link("SQL Three-Valued Logic and Lean 4 Rewrite Guard", `${SITE_URL}/sql-null/`)}: interactive Kleene 3VL sandbox paired with machine-checked Lean 4 proofs`,
+    `${link("Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward", `${SITE_URL}/five-judge-bugs/`)}: illustrated catalog of five Judge v1 failure modes in tunnel-taught`,
     ...ALIAS_SLUGS.map(
       (slug) =>
         `${link(`Handle alias @${slug}`, `${SITE_URL}/${slug}/`)}: concise overview page for ${slug}`,

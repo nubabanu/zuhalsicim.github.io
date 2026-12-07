@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-GwhccfKjrhoSnoDFxCp+pXlNm8JJ669kTp/uhCaIs0o=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Why Float32 Eats Small Updates: Interactive IEEE-754 Explorable</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Interactive IEEE-754 float32 number-line microscope and live 1D diffusion race showing why 84.5% of updates round away on a 288 K background." />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/float32/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script>
+      // SPDX-License-Identifier: MIT
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="eyebrow">Interactive Explorable · IEEE-754 Floating Point</div>
+      <h1>Why Float32 Eats Small Updates</h1>
+      <p class="lede">
+        In a climate model, diffusing a 0.01 K bump on top of a 288 K background in float32 loses
+        84.5% of all updates to rounding. Even doing the math inside each step in float64 does not
+        save it. Drag the sliders below to watch IEEE-754 rounding happen directly on real 32-bit
+        floats.
+      </p>
+
+      <h2>1. The Float32 Number-Line Microscope</h2>
+      <p>
+        A 32-bit float has 23 mantissa bits. As the stored value <code>T0</code> grows, the spacing
+        between adjacent representable floats (1 ULP) doubles at every power of two. Whenever an
+        update <code>dT</code> is smaller than half a ULP, <code>float32(T0 + dT)</code> rounds
+        straight back to <code>T0</code>.
+      </p>
+
+      <div class="panel">
+        <div class="presets">
+          <button type="button" class="btn" data-preset-t0="0" data-preset-dt="1.2e-5">
+            0 K (Pure tracer)
+          </button>
+          <button type="button" class="btn" data-preset-t0="16" data-preset-dt="1.2e-5">
+            16 K
+          </button>
+          <button type="button" class="btn" data-preset-t0="288" data-preset-dt="1.2e-5">
+            288 K (Earth surface)
+          </button>
+          <button type="button" class="btn" data-preset-t0="1000" data-preset-dt="1.2e-5">
+            1000 m (Ocean depth)
+          </button>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl">
+            <label for="slT0"
+              >Background value T0 <span class="val" id="lblT0">288.0 K</span></label
+            >
+            <input id="slT0" type="range" min="0" max="1000" step="1" value="288" />
+          </div>
+          <div class="ctrl">
+            <label for="slDt"
+              >Update size dT (log scale) <span class="val" id="lblDt">1.20e-5 K</span></label
+            >
+            <input id="slDt" type="range" min="-6.5" max="-3.0" step="0.02" value="-4.92" />
+          </div>
+        </div>
+
+        <canvas id="microCanvas" width="860" height="210"></canvas>
+        <div id="verdictBox" class="verdict lost"></div>
+        <div id="bitsBox" class="bits"></div>
+      </div>
+
+      <h2>2. Live 1D Diffusion Race (0.01 K Bump on 288 K)</h2>
+      <p>
+        Watch four precision variants diffuse the same 0.01 K bump on top of a 288 K background in
+        real time, using live <code>Math.fround</code> (IEEE-754 float32) in your browser. Notice
+        how <strong>f32 state + f64 step</strong> freezes right alongside
+        <strong>all float32</strong>: the loss happens at the single addition where the small
+        increment is stored back into the 32-bit state. Storing <code>T - 288 K</code> restores the
+        exact double-precision curve.
+      </p>
+
+      <div class="panel">
+        <div class="presets">
+          <button type="button" class="btn primary" id="btnToggle">Pause</button>
+          <button type="button" class="btn" id="btnReset">Reset (step 0)</button>
+          <button type="button" class="btn" id="btnStep100">+100 steps</button>
+          <span class="step-label" id="stepLabel">Step 0 / 1000</span>
+        </div>
+
+        <canvas id="simCanvas" width="860" height="310"></canvas>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="name"><span class="swatch sw-exact"></span>Exact (float64)</div>
+            <div class="num" id="stExact">ref, 0.0% lost</div>
+          </div>
+          <div class="stat">
+            <div class="name"><span class="swatch sw-f32"></span>All float32</div>
+            <div class="num" id="stF32">loading</div>
+          </div>
+          <div class="stat">
+            <div class="name"><span class="swatch sw-mix"></span>f32 state + f64 step</div>
+            <div class="num" id="stMix">loading</div>
+          </div>
+          <div class="stat">
+            <div class="name"><span class="swatch sw-pert"></span>f32 perturbation (T - 288)</div>
+            <div class="num" id="stPert">loading</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Built by <a href="/">Zuhal Karadavut</a> · Full 2D benchmark, Fourier-mode exact reference,
+        and gt4py kernel at
+        <a href="https://github.com/zuhalsicim/mixed-precision-stencils"
+          >github.com/zuhalsicim/mixed-precision-stencils</a
+        >.
+      </footer>
+    </main>
+    <script src="/float32/app.js" defer></script>
+  </body>
+</html>

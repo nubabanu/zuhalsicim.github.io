@@ -56,10 +56,14 @@ export function sitemap(): string {
       return `<url><loc>${SITE_URL}${pathOf(route)}</loc><lastmod>${UPDATED}</lastmod>${alternates}</url>`;
     },
   );
+  const staticExplorables = ["/float32/", "/sql-null/", "/five-judge-bugs/"].map(
+    (path) => `<url><loc>${SITE_URL}${path}</loc><lastmod>${UPDATED}</lastmod></url>`,
+  );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
+    ...staticExplorables,
     "</urlset>",
     "",
   ].join("\n");

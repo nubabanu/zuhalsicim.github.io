@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-GwhccfKjrhoSnoDFxCp+pXlNm8JJ669kTp/uhCaIs0o=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>SQL Three-Valued Logic and Lean 4 Rewrite Guard: Interactive Sandbox</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Interactive Kleene three-valued logic sandbox showing why rewriting SQL NOT IN to NOT EXISTS breaks on NULL, paired with machine-checked Lean 4 proofs." />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/sql-null/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script>
+      // SPDX-License-Identifier: MIT
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="eyebrow">Interactive Explorable · Formal Verification &amp; Databases</div>
+      <h1>Why an LLM SQL Rewrite Breaks on NULL, and How Lean 4 Catches It</h1>
+      <p class="lede">
+        Language models routinely rewrite <code>WHERE x NOT IN (SELECT y FROM blocked)</code> into
+        <code>WHERE NOT EXISTS (SELECT 1 FROM blocked b WHERE b.y = x)</code>. On every non-null
+        test table they return identical rows. Click any cell in <code>blocked.y</code> below to
+        toggle <code>NULL</code> and watch Kleene three-valued logic break the rewrite live.
+      </p>
+
+      <h2>1. Interactive Table &amp; Schema Gate</h2>
+      <div class="panel">
+        <div class="toolbar toolbar-between">
+          <div>
+            <span class="inline-label">Table <code>candidates(x)</code>:</span>
+            <span class="mono-muted">[1, 2, 3]</span>
+          </div>
+          <div class="toolbar">
+            <span class="inline-label">Schema constraint on <code>blocked.y</code>:</span>
+            <button type="button" id="btnNullable" class="btn">INTEGER (nullable)</button>
+            <button type="button" id="btnNotNull" class="btn">INTEGER NOT NULL</button>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="inline-label"
+            >Table <code>blocked(y)</code> (click a value to toggle NULL):</span
+          >
+          <div id="blockedChips" class="chip-row"></div>
+        </div>
+
+        <div id="gateBox" class="gate blocked"></div>
+
+        <div class="row-grid">
+          <div id="cardNotIn" class="query-card">
+            <div class="q-title">Original Query (NOT IN)</div>
+            <pre class="sql">
+SELECT x FROM candidates
+WHERE x NOT IN (SELECT y FROM blocked);</pre>
+            <div class="out" id="outNotIn"></div>
+          </div>
+          <div id="cardNotExists" class="query-card">
+            <div class="q-title">LLM Rewrite (NOT EXISTS)</div>
+            <pre class="sql">
+SELECT x FROM candidates
+WHERE NOT EXISTS (
+  SELECT 1 FROM blocked b WHERE b.y = candidates.x
+);</pre>
+            <div class="out" id="outNotExists"></div>
+          </div>
+        </div>
+
+        <h2>2. Row-by-Row Kleene Three-Valued Logic Trace</h2>
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th>Candidate x</th>
+              <th>NOT IN conjunction (x &lt;&gt; y1 AND x &lt;&gt; y2 ...)</th>
+              <th>WHERE passes?</th>
+              <th>NOT EXISTS result</th>
+              <th>Equivalent?</th>
+            </tr>
+          </thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+
+      <h2>3. Machine-Checked Lean 4 Proofs (Zero <code>sorry</code>)</h2>
+      <p>
+        Both the failure counterexample and the exact <code>NOT NULL</code> soundness theorem are
+        proved constructively in Lean 4 (compiled in CI alongside a SQLite 3 verification harness).
+      </p>
+      <pre class="lean">
+-- Theorem 1: Unsound when blocked.y can contain NULL
+theorem not_in_rewrite_unsound :
+    ∃ (x : Int) (t : List (Option Int)),
+      wherePasses (sqlNotIn (some x) t) ≠ sqlNotExists (some x) t := by
+  refine ⟨1, [some 2, none], ?_⟩
+  decide
+
+-- Theorem 2: Sound for every row and table when schema enforces NOT NULL
+theorem not_in_rewrite_sound_when_not_null
+    (x : Int) (t : List (Option Int)) (hnn : AllNotNull t) :
+    wherePasses (sqlNotIn (some x) t) = sqlNotExists (some x) t</pre>
+
+      <footer>
+        Built by <a href="/">Zuhal Karadavut</a> · Lean 4 source, RLS non-interference proofs, and
+        SQLite verifier at
+        <a href="https://github.com/zuhalsicim/lean4-sql-rewrite-guard"
+          >github.com/zuhalsicim/lean4-sql-rewrite-guard</a
+        >.
+      </footer>
+    </main>
+    <script src="/sql-null/app.js" defer></script>
+  </body>
+</html>
