@@ -345,14 +345,12 @@ export function Head({ route }: { route: Route }) {
           <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/notes/${route.slug}/`} />
         </>
       )}
-      {isHome && (
-        <link
-          rel="alternate"
-          type="text/plain"
-          href={`${SITE_URL}/llms.txt`}
-          title="LLM-readable summary"
-        />
-      )}
+      <link
+        rel="alternate"
+        type="text/plain"
+        href={`${SITE_URL}/llms.txt`}
+        title="LLM-readable summary"
+      />
       {isHome && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
       {/* The hero poster is the largest element on the home page; CSS alone would find it late.
           Masks load in CORS mode, so the preload must be CORS too or the file downloads twice. */}
