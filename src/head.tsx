@@ -6,7 +6,6 @@ import { ABOUT, ABOUT_DE, ABOUT_TR, ALTERNATE_NAMES, PERSON, PROFILES } from "./
 import { clipDescription } from "./lib/description.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
-import { plainText } from "./lib/claim.ts";
 import { pathOf, type Route } from "./routes.ts";
 
 interface PageMeta {
@@ -133,26 +132,18 @@ function metaFor(route: Route): PageMeta {
           };
     case "project": {
       const project = PROJECTS[route.slug];
-      const titleSuffix: Readonly<Record<Lang, string>> = {
-        en: "question, answer and proof",
-        de: "Frage, Antwort und Nachweis",
-        tr: "soru, cevap ve kanıt",
-      };
-      const description =
-        route.lang === "en"
-          ? `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`
-          : `${project.hook[route.lang]} ${plainText(project.summary[route.lang])}`;
+      const finding = project.hook[route.lang];
       return {
-        title: `${route.slug}: ${titleSuffix[route.lang]} | Zuhal Karadavut`,
-        description: clipDescription(description),
+        title: `${finding} | Zuhal Karadavut`,
+        description: clipDescription(finding),
         lang: route.lang,
         index: true,
         jsonLd: {
           "@context": "https://schema.org",
           "@type": "SoftwareSourceCode",
           inLanguage: route.lang,
-          name: route.slug,
-          description: route.lang === "en" ? project.question : project.hook[route.lang],
+          name: finding,
+          description: finding,
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
           author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
@@ -354,14 +345,12 @@ export function Head({ route }: { route: Route }) {
           <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/notes/${route.slug}/`} />
         </>
       )}
-      {isHome && (
-        <link
-          rel="alternate"
-          type="text/plain"
-          href={`${SITE_URL}/llms.txt`}
-          title="LLM-readable summary"
-        />
-      )}
+      <link
+        rel="alternate"
+        type="text/plain"
+        href={`${SITE_URL}/llms.txt`}
+        title="LLM-readable summary"
+      />
       {isHome && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
       {/* The hero poster is the largest element on the home page; CSS alone would find it late.
           Masks load in CORS mode, so the preload must be CORS too or the file downloads twice. */}

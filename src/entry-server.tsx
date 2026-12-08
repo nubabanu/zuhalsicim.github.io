@@ -70,6 +70,8 @@ export function sitemap(): string {
     },
   );
   const staticExplorables = [
+    "/llms.txt",
+    "/tunnel-taught/",
     "/float32/",
     "/sql-null/",
     "/five-judge-bugs/",
