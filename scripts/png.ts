@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 // A minimal PNG writer for the build-time posters: 8-bit grey plus alpha, no filters, one IDAT.

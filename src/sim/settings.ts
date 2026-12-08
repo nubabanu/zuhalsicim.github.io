@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 /** Shared by the live hero and the build-time poster, so the poster is a frame of the same system. */

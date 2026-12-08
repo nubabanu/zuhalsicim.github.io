@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 // Renders the hero's still image with the same solver and shading as the live simulation, so

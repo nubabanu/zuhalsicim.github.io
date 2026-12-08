@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 // Checks the built site for rules a unit test cannot see, because they hold for the output:

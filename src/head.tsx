@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";

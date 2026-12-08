@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { cancelBeforeSynthesis } from "./projects/cancel-before-synthesis.ts";

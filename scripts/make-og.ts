@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 // Renders public/og.png (1200x630) with the site's own fonts, palette and portrait. Run `npm run og`

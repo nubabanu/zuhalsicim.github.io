@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
 // Checks open pull requests in src/data/open-source.ts against GitHub and updates any that were
@@ -40,7 +40,7 @@ function renderOpenSource(today: string, pulls: readonly PullRequest[]): string 
   });
 
   return [
-    "// SPDX-License-Identifier: MIT",
+    "// SPDX-License-Identifier: Apache-2.0",
     "// Copyright (c) 2026 Zuhal Karadavut",
     "",
     'import type { Localized } from "./types.ts";',
