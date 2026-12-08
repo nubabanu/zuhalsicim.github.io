@@ -131,5 +131,5 @@ The reasons behind each choice are in [DECISIONS.md](DECISIONS.md).
 
 ## Licences
 
-Code: MIT, see [LICENSE](LICENSE). Content and the CV: all rights reserved. Fonts: Source Serif 4 and IBM Plex Mono under the SIL Open Font License, copies in
+Code: Apache-2.0, see [LICENSE](LICENSE). Content and the CV: all rights reserved. Fonts: Source Serif 4 and IBM Plex Mono under the SIL Open Font License, copies in
 `src/fonts/`.
