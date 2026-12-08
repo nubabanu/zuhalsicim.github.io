@@ -30,8 +30,8 @@ import { STRINGS, formatDate } from "../i18n.ts";
 function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   const t = STRINGS[lang];
   const projectHref =
-    lang === "tr" ? `/tr/projects/${project.slug}/` : `/projects/${project.slug}/`;
-  const projectHrefLang = lang === "tr" ? "tr" : "en";
+    lang === "en" ? `/projects/${project.slug}/` : `/${lang}/projects/${project.slug}/`;
+  const projectHrefLang = lang;
   return (
     <li className="card reveal">
       <a className="card-visual" href={projectHref} aria-hidden="true" tabIndex={-1}>
@@ -62,7 +62,7 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
 export function Home({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const liveDemos = DEMOS.filter((demo) => demo.live);
-  const projectPrefix = lang === "tr" ? "/tr/projects" : "/projects";
+  const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
   return (
     <Layout lang={lang} languages={{ en: "/", de: "/de/", tr: "/tr/" }}>
@@ -134,8 +134,18 @@ export function Home({ lang }: { lang: Lang }) {
           <h2 id="article-title">{t.article}</h2>
           <ul className="plain">
             {ARTICLES.map((article) => {
-              const href = lang === "tr" && article.urlTr ? article.urlTr : article.url;
-              const hrefLang = lang === "tr" && article.urlTr ? "tr" : "en";
+              const href =
+                lang === "de" && article.urlDe
+                  ? article.urlDe
+                  : lang === "tr" && article.urlTr
+                    ? article.urlTr
+                    : article.url;
+              const hrefLang =
+                lang === "de" && article.urlDe
+                  ? "de"
+                  : lang === "tr" && article.urlTr
+                    ? "tr"
+                    : "en";
               return (
                 <li key={article.url}>
                   <a href={href} hrefLang={hrefLang}>

@@ -8,11 +8,94 @@ import { Layout } from "../components/Layout.tsx";
 import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { RESULTS_API } from "../config.ts";
 import { repoUrl } from "../data/github.ts";
+import { PROJECT_BODY_DE } from "../data/projects-de.ts";
 import { PROJECT_BODY_TR } from "../data/projects-tr.ts";
 import { PROJECTS, doiUrl } from "../data/projects.ts";
-import { PROJECT_SLUGS, type ProjectSlug } from "../data/types.ts";
+import { PROJECT_SLUGS, type Lang, type ProjectSlug } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
-import type { ContentLang } from "../routes.ts";
+
+interface ProjectUi {
+  readonly breadcrumb: string;
+  readonly home: string;
+  readonly projects: string;
+  readonly answer: string;
+  readonly analysis: string;
+  readonly results: string;
+  readonly proof: string;
+  readonly proofLede: string;
+  readonly proofDoi: string;
+  readonly reproduce: string;
+  readonly liveDemo: string;
+  readonly repo: string;
+  readonly limits: string;
+  readonly stack: string;
+  readonly moreProjects: string;
+  readonly previous: string;
+  readonly next: string;
+}
+
+const UI: Readonly<Record<Lang, ProjectUi>> = {
+  en: {
+    breadcrumb: "Breadcrumb",
+    home: "Home",
+    projects: "Projects",
+    answer: "Answer",
+    analysis: "Case analysis",
+    results: "Numerical results",
+    proof: "Proof",
+    proofLede:
+      "Every file is pinned to the commit the numbers come from, so the links cannot drift.",
+    proofDoi: " The DOI leads to the Zenodo archive of every release.",
+    reproduce: "Reproduce it",
+    liveDemo: "Live demo",
+    repo: "The repository on GitHub",
+    limits: "Limits",
+    stack: "Built with",
+    moreProjects: "More projects",
+    previous: "Previous",
+    next: "Next",
+  },
+  de: {
+    breadcrumb: "Seitenpfad",
+    home: "Startseite",
+    projects: "Projekte",
+    answer: "Antwort",
+    analysis: "Fallanalyse",
+    results: "Numerische Ergebnisse",
+    proof: "Nachweis",
+    proofLede:
+      "Jede Datei ist auf den Commit festgeschrieben, aus dem die Zahlen stammen, sodass die Links nicht abdriften können.",
+    proofDoi: " Der DOI führt zum Zenodo-Archiv aller Versionen.",
+    reproduce: "Reproduzieren",
+    liveDemo: "Live-Demo",
+    repo: "Repository auf GitHub",
+    limits: "Grenzen",
+    stack: "Technologien",
+    moreProjects: "Weitere Projekte",
+    previous: "Vorheriges",
+    next: "Nächstes",
+  },
+  tr: {
+    breadcrumb: "Sayfa yolu",
+    home: "Ana sayfa",
+    projects: "Projeler",
+    answer: "Yanıt",
+    analysis: "Vaka analizi",
+    results: "Sayısal sonuçlar",
+    proof: "Kanıtlar",
+    proofLede:
+      "Her dosya, sayıların elde edildiği commit'e sabitlenmiştir; bu yüzden bağlantılar kaymaz.",
+    proofDoi: " DOI, tüm sürümlerin Zenodo arşivine gider.",
+    reproduce: "Yeniden üret",
+    liveDemo: "Canlı demo",
+    repo: "GitHub reposu",
+    limits: "Sınırlar",
+    stack: "Kullanılan araçlar",
+    moreProjects: "Diğer projeler",
+    previous: "Önceki",
+    next: "Sonraki",
+  },
+};
 
 function neighbours(slug: ProjectSlug): readonly [ProjectSlug, ProjectSlug] {
   const at = PROJECT_SLUGS.indexOf(slug);
@@ -23,14 +106,15 @@ function neighbours(slug: ProjectSlug): readonly [ProjectSlug, ProjectSlug] {
   return [previous, next];
 }
 
-export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: ContentLang }) {
-  const isTr = lang === "tr";
+export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: Lang }) {
+  const ui = UI[lang];
   const project = PROJECTS[slug];
-  const body = isTr ? PROJECT_BODY_TR[slug] : undefined;
+  const body =
+    lang === "de" ? PROJECT_BODY_DE[slug] : lang === "tr" ? PROJECT_BODY_TR[slug] : undefined;
   const { sources } = project;
   const [previous, next] = neighbours(slug);
-  const home = isTr ? "/tr/" : "/";
-  const projectPrefix = isTr ? "/tr/projects" : "/projects";
+  const home = lang === "en" ? "/" : `/${lang}/`;
+  const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const question = body ? body.question : project.question;
   const answer = body ? body.answer : project.answer;
   const analysis = body ? body.analysis : project.analysis;
@@ -41,12 +125,16 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
   return (
     <Layout
       lang={lang}
-      languages={{ en: `/projects/${slug}/`, de: "/de/#projects", tr: `/tr/projects/${slug}/` }}
+      languages={{
+        en: `/projects/${slug}/`,
+        de: `/de/projects/${slug}/`,
+        tr: `/tr/projects/${slug}/`,
+      }}
     >
-      <nav className="crumbs" aria-label={isTr ? "Sayfa yolu" : "Breadcrumb"}>
-        <a href={home}>{isTr ? "Ana sayfa" : "Home"}</a> <span aria-hidden="true">/</span>{" "}
-        <a href={`${home}#projects`}>{isTr ? "Projeler" : "Projects"}</a>{" "}
-        <span aria-hidden="true">/</span> <span aria-current="page">{slug}</span>
+      <nav className="crumbs" aria-label={ui.breadcrumb}>
+        <a href={home}>{ui.home}</a> <span aria-hidden="true">/</span>{" "}
+        <a href={`${home}#projects`}>{ui.projects}</a> <span aria-hidden="true">/</span>{" "}
+        <span aria-current="page">{slug}</span>
       </nav>
       <article className="project">
         <header className="project-head">
@@ -61,14 +149,14 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
         </header>
 
         <section aria-labelledby="answer">
-          <h2 id="answer">{isTr ? "Yanıt" : "Answer"}</h2>
+          <h2 id="answer">{ui.answer}</h2>
           <p className="answer">
             <ClaimText claim={answer} sources={sources} />
           </p>
         </section>
 
         <section aria-labelledby="analysis" className="reveal">
-          <h2 id="analysis">{isTr ? "Vaka analizi" : "Case analysis"}</h2>
+          <h2 id="analysis">{ui.analysis}</h2>
           <dl className="analysis">
             {analysis.map((item) => (
               <div key={item.label} className="analysis-row">
@@ -82,7 +170,7 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
         </section>
 
         <section aria-labelledby="results" className="reveal">
-          <h2 id="results">{isTr ? "Sayısal sonuçlar" : "Numerical results"}</h2>
+          <h2 id="results">{ui.results}</h2>
           <Chart spec={project.chart} lang={lang} sources={sources} />
           <ul className="plain results-list">
             {results.map((claim) => (
@@ -97,15 +185,10 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
         </section>
 
         <section aria-labelledby="proof" className="reveal">
-          <h2 id="proof">{isTr ? "Kanıtlar" : "Proof"}</h2>
+          <h2 id="proof">{ui.proof}</h2>
           <p className="section-lede">
-            {isTr
-              ? "Her dosya, sayıların elde edildiği commit'e sabitlenmiştir; bu yüzden bağlantılar kaymaz."
-              : "Every file is pinned to the commit the numbers come from, so the links cannot drift."}
-            {project.doi !== undefined &&
-              (isTr
-                ? " DOI, tüm sürümlerin Zenodo arşivine gider."
-                : " The DOI leads to the Zenodo archive of every release.")}
+            {ui.proofLede}
+            {project.doi !== undefined && ui.proofDoi}
           </p>
           <ul className="sources">
             {Object.entries(sources).map(([id, source]) => (
@@ -122,7 +205,7 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
         </section>
 
         <section aria-labelledby="reproduce" className="reveal">
-          <h2 id="reproduce">{isTr ? "Yeniden üret" : "Reproduce it"}</h2>
+          <h2 id="reproduce">{ui.reproduce}</h2>
           <pre className="commands">
             <code>{project.reproduce.commands.join("\n")}</code>
           </pre>
@@ -132,18 +215,16 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
           <p>
             {project.liveUrl && (
               <>
-                <a href={project.liveUrl}>
-                  {project.liveLabel?.[lang] ?? (isTr ? "Canlı demo" : "Live demo")}
-                </a>
+                <a href={project.liveUrl}>{project.liveLabel?.[lang] ?? ui.liveDemo}</a>
                 {" · "}
               </>
             )}
-            <a href={repoUrl(slug)}>{isTr ? "GitHub reposu" : "The repository on GitHub"}</a>
+            <a href={repoUrl(slug)}>{ui.repo}</a>
           </p>
         </section>
 
         <section aria-labelledby="limits" className="reveal">
-          <h2 id="limits">{isTr ? "Sınırlar" : "Limits"}</h2>
+          <h2 id="limits">{ui.limits}</h2>
           <ul className="plain">
             {limits.map((claim) => (
               <li key={claim}>
@@ -154,7 +235,7 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
         </section>
 
         <section aria-labelledby="stack" className="reveal">
-          <h2 id="stack">{isTr ? "Kullanılan araçlar" : "Built with"}</h2>
+          <h2 id="stack">{ui.stack}</h2>
           <ul className="tags">
             {project.stack.map((tool) => (
               <li key={tool}>{tool}</li>
@@ -163,12 +244,12 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: C
         </section>
       </article>
 
-      <nav className="pager" aria-label={isTr ? "Diğer projeler" : "More projects"}>
+      <nav className="pager" aria-label={ui.moreProjects}>
         <a href={`${projectPrefix}/${previous}/`} rel="prev">
-          <span className="pager-label">{isTr ? "Önceki" : "Previous"}</span> {previous}
+          <span className="pager-label">{ui.previous}</span> {previous}
         </a>
         <a href={`${projectPrefix}/${next}/`} rel="next">
-          <span className="pager-label">{isTr ? "Sonraki" : "Next"}</span> {next}
+          <span className="pager-label">{ui.next}</span> {next}
         </a>
       </nav>
     </Layout>

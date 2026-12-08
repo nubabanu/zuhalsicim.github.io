@@ -89,6 +89,14 @@ export function llmsTxt(): string {
     `${link("The home page in Turkish", `${SITE_URL}/tr/`)}: the same results, in Turkish`,
     ...projectList.map(
       (project) =>
+        `${link(`${project.slug} (German)`, `${SITE_URL}/de/projects/${project.slug}/`)}: ${project.hook.de}`,
+    ),
+    ...NOTE_SLUGS.map(
+      (slug) =>
+        `${link(`${slug} (German)`, `${SITE_URL}/de/notes/${slug}/`)}: German edition of the engineering note`,
+    ),
+    ...projectList.map(
+      (project) =>
         `${link(`${project.slug} (Turkish)`, `${SITE_URL}/tr/projects/${project.slug}/`)}: ${project.hook.tr}`,
     ),
     ...NOTE_SLUGS.map(

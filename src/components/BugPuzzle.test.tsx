@@ -20,6 +20,18 @@ describe("BugPuzzle", () => {
     expect(screen.getByText(/order 3\.05 instead of 4/i)).toBeTruthy();
   });
 
+  it("renders German prompts and feedback when lang is de", () => {
+    render(<BugPuzzle lang="de" />);
+
+    fireEvent.click(screen.getByRole("button", { name: /rhs1 = rhs\(v\)/ }));
+    expect(screen.getByText(/Zeile 1:/)).toBeTruthy();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ }),
+    );
+    expect(screen.getByText(/3,05 statt 4/)).toBeTruthy();
+  });
+
   it("renders Turkish prompts and feedback when lang is tr", () => {
     render(<BugPuzzle lang="tr" />);
 

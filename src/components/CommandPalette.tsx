@@ -25,7 +25,7 @@ function go(href: string): () => void {
 function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
   const t = STRINGS[lang];
   const home = lang === "en" ? "/" : `/${lang}/`;
-  const projectPrefix = lang === "tr" ? "/tr/projects" : "/projects";
+  const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const sections = [
     ["summary", t.summary],
     ["projects", t.projects],

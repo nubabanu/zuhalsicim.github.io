@@ -56,11 +56,13 @@ export function sitemap(): string {
       } else if (route.page === "project") {
         alternates = [
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/projects/${route.slug}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/projects/${route.slug}/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/projects/${route.slug}/"/>`,
         ].join("");
       } else {
         alternates = [
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/notes/${route.slug}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/notes/${route.slug}/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/notes/${route.slug}/"/>`,
         ].join("");
       }

@@ -70,6 +70,18 @@ describe("SidebarDrawer", () => {
     expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBeNull();
   });
 
+  it("highlights Projekte when opened on a German project page", () => {
+    window.history.replaceState(null, "", "/de/projects/cooling-surrogate/");
+    const onClose = vi.fn<() => void>();
+    render(<SidebarDrawer lang="de" onClose={onClose} />);
+    expect(screen.getByRole("link", { name: "Projekte" }).getAttribute("aria-current")).toBe(
+      "location",
+    );
+    expect(
+      screen.getByRole("link", { name: "Startseite" }).getAttribute("aria-current"),
+    ).toBeNull();
+  });
+
   it("closes when the close button is clicked", async () => {
     const user = userEvent.setup();
     const onClose = vi.fn<() => void>();

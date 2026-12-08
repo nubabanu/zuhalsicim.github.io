@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
 import { SQL_PRINTED } from "./live.ts";
+import { PROJECT_BODY_DE } from "./projects-de.ts";
 import { PROJECT_BODY_TR } from "./projects-tr.ts";
 import { PROJECTS, projectList } from "./projects.ts";
 import { RESULTS } from "./results.ts";
@@ -69,6 +70,7 @@ interface Checked {
 
 const claims: Checked[] = [
   ...projectList.flatMap((project) => {
+    const de = PROJECT_BODY_DE[project.slug];
     const tr = PROJECT_BODY_TR[project.slug];
     return [
       project.summary.en,
@@ -80,6 +82,12 @@ const claims: Checked[] = [
       ...project.results,
       ...project.limits,
       project.reproduce.note,
+      de.question,
+      de.answer,
+      ...de.analysis.map((item) => item.detail),
+      ...de.results,
+      ...de.limits,
+      de.reproduceNote,
       tr.question,
       tr.answer,
       ...tr.analysis.map((item) => item.detail),

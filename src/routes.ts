@@ -13,12 +13,10 @@ export const NOTE_SLUGS = [
 ] as const;
 export type NoteSlug = (typeof NOTE_SLUGS)[number];
 
-export type ContentLang = "en" | "tr";
-
 export type Route =
   | { readonly page: "home"; readonly lang: Lang }
-  | { readonly page: "project"; readonly slug: ProjectSlug; readonly lang: ContentLang }
-  | { readonly page: "note"; readonly slug: NoteSlug; readonly lang: ContentLang }
+  | { readonly page: "project"; readonly slug: ProjectSlug; readonly lang: Lang }
+  | { readonly page: "note"; readonly slug: NoteSlug; readonly lang: Lang }
   | { readonly page: "alias"; readonly slug: AliasSlug }
   | { readonly page: "notFound" };
 
@@ -27,8 +25,10 @@ export const ROUTES: readonly Route[] = [
   { page: "home", lang: "de" },
   { page: "home", lang: "tr" },
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "en" as const })),
+  ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "de" as const })),
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "tr" as const })),
   ...NOTE_SLUGS.map((slug) => ({ page: "note" as const, slug, lang: "en" as const })),
+  ...NOTE_SLUGS.map((slug) => ({ page: "note" as const, slug, lang: "de" as const })),
   ...NOTE_SLUGS.map((slug) => ({ page: "note" as const, slug, lang: "tr" as const })),
   ...ALIAS_SLUGS.map((slug) => ({ page: "alias" as const, slug })),
   { page: "notFound" },
@@ -39,9 +39,11 @@ export function pathOf(route: Route): string {
     case "home":
       return route.lang === "en" ? "/" : `/${route.lang}/`;
     case "project":
-      return route.lang === "tr" ? `/tr/projects/${route.slug}/` : `/projects/${route.slug}/`;
+      return route.lang === "en"
+        ? `/projects/${route.slug}/`
+        : `/${route.lang}/projects/${route.slug}/`;
     case "note":
-      return route.lang === "tr" ? `/tr/notes/${route.slug}/` : `/notes/${route.slug}/`;
+      return route.lang === "en" ? `/notes/${route.slug}/` : `/${route.lang}/notes/${route.slug}/`;
     case "alias":
       return `/${route.slug}/`;
     case "notFound":

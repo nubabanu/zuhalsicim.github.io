@@ -48,8 +48,20 @@ function itemsFor(lang: Lang): readonly NavItem[] {
 function detectActiveId(items: readonly NavItem[]): string {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname;
-  if (path.startsWith("/projects/") || path.startsWith("/tr/projects/")) return "projects";
-  if (path.startsWith("/notes/") || path.startsWith("/tr/notes/")) return "article";
+  if (
+    path.startsWith("/projects/") ||
+    path.startsWith("/de/projects/") ||
+    path.startsWith("/tr/projects/")
+  ) {
+    return "projects";
+  }
+  if (
+    path.startsWith("/notes/") ||
+    path.startsWith("/de/notes/") ||
+    path.startsWith("/tr/notes/")
+  ) {
+    return "article";
+  }
 
   let current = "home";
   for (const item of items) {

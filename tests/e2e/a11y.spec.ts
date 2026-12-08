@@ -9,7 +9,9 @@ const PAGES = [
   "/de/",
   "/tr/",
   "/projects/sql-under-compression/",
+  "/de/projects/sql-under-compression/",
   "/tr/projects/sql-under-compression/",
+  "/de/notes/silent-numerical-bugs/",
   "/no-such-page",
 ];
 

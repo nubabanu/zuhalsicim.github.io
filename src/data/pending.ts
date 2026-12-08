@@ -80,6 +80,8 @@ export const DEMOS: readonly Demo[] = [
 
 export interface Article {
   readonly url: string;
+  /** Optional German edition URL for notes translated on this site. */
+  readonly urlDe?: string;
   /** Optional Turkish edition URL for notes translated on this site. */
   readonly urlTr?: string;
   readonly title: Localized<string>;
@@ -99,10 +101,11 @@ export const ARTICLES: readonly Article[] = [
   },
   {
     url: "https://zuhalsicimkaradavut.com/notes/ghg-precision-audit/",
+    urlDe: "/de/notes/ghg-precision-audit/",
     urlTr: "/tr/notes/ghg-precision-audit/",
     title: {
       en: "Atmospheric greenhouse gas and pressure precision audit: float32 and CF int16 drift",
-      de: "Atmospheric greenhouse gas and pressure precision audit: float32 and CF int16 drift (auf Englisch)",
+      de: "Präzisionsprüfung für atmosphärische Treibhausgase und Luftdruck: float32- und CF-int16-Drift",
       tr: "Atmosferik sera gazı ve basınç precision denetimi: float32 ve CF int16 kayması",
     },
     published: "2026-12-07",
@@ -127,20 +130,22 @@ export const ARTICLES: readonly Article[] = [
   },
   {
     url: "https://zuhalsicimkaradavut.com/notes/silent-numerical-bugs/",
+    urlDe: "/de/notes/silent-numerical-bugs/",
     urlTr: "/tr/notes/silent-numerical-bugs/",
     title: {
       en: "Six bugs where the code returned a plausible number",
-      de: "Six bugs where the code returned a plausible number (auf Englisch)",
+      de: "Sechs Fehler, bei denen der Code eine plausible Zahl zurückgab",
       tr: "Kodun makul görünen bir sayı döndürdüğü altı hata",
     },
     published: "2026-12-07",
   },
   {
     url: "https://zuhalsicimkaradavut.com/notes/reward-hacking-negative-result/",
+    urlDe: "/de/notes/reward-hacking-negative-result/",
     urlTr: "/tr/notes/reward-hacking-negative-result/",
     title: {
       en: "Testing for reward hacking on a coarse fluid grid (and finding none)",
-      de: "Testing for reward hacking on a coarse fluid grid (and finding none, auf Englisch)",
+      de: "Test auf Reward Hacking auf einem groben Strömungsgitter (ohne Befund)",
       tr: "Kaba bir akışkan ızgarasında reward hacking testi (ve bulunmaması)",
     },
     published: "2026-12-07",

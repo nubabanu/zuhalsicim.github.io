@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { doiUrl, projectList } from "../data/projects.ts";
 import { Head } from "../head.tsx";
+import { NOTE_SLUGS } from "../routes.ts";
+import { NotePage } from "./NotePage.tsx";
 import { ProjectPage } from "./ProjectPage.tsx";
 
 function jsonLdOf(head: string): Record<string, unknown> {
@@ -36,6 +38,63 @@ describe("archive DOIs", () => {
       }
       expect(sources).toContain(`<a href="${doiUrl(doi)}">DOI ${doi}</a>`);
       expect(ld).toHaveProperty("identifier", doiUrl(doi));
+    },
+  );
+});
+
+describe("German project pages", () => {
+  it.each(projectList)(
+    "$slug: renders German headings, symmetric 3-way language switcher, and German head metadata",
+    ({ slug }) => {
+      const page = renderToStaticMarkup(<ProjectPage slug={slug} lang="de" />);
+      expect(page).toContain(">Antwort<");
+      expect(page).toContain(">Fallanalyse<");
+      expect(page).toContain(">Numerische Ergebnisse<");
+      expect(page).toContain(">Nachweis<");
+      expect(page).toContain(">Reproduzieren<");
+      expect(page).toContain(">Grenzen<");
+      expect(page).toContain(">Technologien<");
+      expect(page).toContain(`href="/projects/${slug}/"`);
+      expect(page).toContain(`href="/tr/projects/${slug}/"`);
+      expect(page).toContain('href="/de/"');
+      expect(page).toContain('href="/de/#projects"');
+
+      const head = renderToStaticMarkup(<Head route={{ page: "project", slug, lang: "de" }} />);
+      expect(head).toContain(
+        `hrefLang="en" href="https://zuhalsicimkaradavut.com/projects/${slug}/"`,
+      );
+      expect(head).toContain(
+        `hrefLang="de" href="https://zuhalsicimkaradavut.com/de/projects/${slug}/"`,
+      );
+      expect(head).toContain(
+        `hrefLang="tr" href="https://zuhalsicimkaradavut.com/tr/projects/${slug}/"`,
+      );
+      expect(head).toContain('property="og:locale" content="de_DE"');
+      expect(jsonLdOf(head)).toHaveProperty("inLanguage", "de");
+    },
+  );
+});
+
+describe("German note pages", () => {
+  it.each(NOTE_SLUGS)(
+    "%s: renders German navigation, symmetric 3-way language switcher, and German head metadata",
+    (slug) => {
+      const page = renderToStaticMarkup(<NotePage slug={slug} lang="de" />);
+      expect(page).toContain(">Startseite<");
+      expect(page).toContain(">Artikel<");
+      expect(page).toContain(`href="/notes/${slug}/"`);
+      expect(page).toContain(`href="/tr/notes/${slug}/"`);
+
+      const head = renderToStaticMarkup(<Head route={{ page: "note", slug, lang: "de" }} />);
+      expect(head).toContain(`hrefLang="en" href="https://zuhalsicimkaradavut.com/notes/${slug}/"`);
+      expect(head).toContain(
+        `hrefLang="de" href="https://zuhalsicimkaradavut.com/de/notes/${slug}/"`,
+      );
+      expect(head).toContain(
+        `hrefLang="tr" href="https://zuhalsicimkaradavut.com/tr/notes/${slug}/"`,
+      );
+      expect(head).toContain('property="og:locale" content="de_DE"');
+      expect(jsonLdOf(head)).toHaveProperty("inLanguage", "de");
     },
   );
 });

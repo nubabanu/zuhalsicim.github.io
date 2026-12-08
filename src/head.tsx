@@ -133,16 +133,18 @@ function metaFor(route: Route): PageMeta {
           };
     case "project": {
       const project = PROJECTS[route.slug];
-      const isTr = route.lang === "tr";
+      const titleSuffix: Readonly<Record<Lang, string>> = {
+        en: "question, answer and proof",
+        de: "Frage, Antwort und Nachweis",
+        tr: "soru, cevap ve kanıt",
+      };
+      const description =
+        route.lang === "en"
+          ? `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`
+          : `${project.hook[route.lang]} ${plainText(project.summary[route.lang])}`;
       return {
-        title: isTr
-          ? `${route.slug}: soru, cevap ve kanıt | Zuhal Karadavut`
-          : `${route.slug}: question, answer and proof | Zuhal Karadavut`,
-        description: clipDescription(
-          isTr
-            ? `${project.hook.tr} ${plainText(project.summary.tr)}`
-            : `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`,
-        ),
+        title: `${route.slug}: ${titleSuffix[route.lang]} | Zuhal Karadavut`,
+        description: clipDescription(description),
         lang: route.lang,
         index: true,
         jsonLd: {
@@ -150,7 +152,7 @@ function metaFor(route: Route): PageMeta {
           "@type": "SoftwareSourceCode",
           inLanguage: route.lang,
           name: route.slug,
-          description: isTr ? project.hook.tr : project.question,
+          description: route.lang === "en" ? project.question : project.hook[route.lang],
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
           author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
@@ -159,25 +161,43 @@ function metaFor(route: Route): PageMeta {
       };
     }
     case "note": {
-      const isTr = route.lang === "tr";
       if (route.slug === "ghg-precision-audit") {
-        const headline = isTr
-          ? "Atmosferik sera gazı ve basınç precision denetimi: float32 ve CF int16 paketlemesinin arka plan kaymasını sildiği yerler"
-          : "Atmospheric greenhouse gas and pressure precision audit: where float32 and CF int16 packing erase background drift";
+        const meta = {
+          en: {
+            headline:
+              "Atmospheric greenhouse gas and pressure precision audit: where float32 and CF int16 packing erase background drift",
+            title:
+              "Atmospheric greenhouse gas and pressure precision audit: float32 and int16 drift | Zuhal Karadavut",
+            description:
+              "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing how float32 drops 38 to 54 percent of updates and daily CF int16 packing erases background trends.",
+          },
+          de: {
+            headline:
+              "Präzisionsprüfung für atmosphärische Treibhausgase und Luftdruck: wo float32 und CF-int16-Packing Hintergrunddrift auslöschen",
+            title:
+              "Präzisionsprüfung für atmosphärische Treibhausgase und Luftdruck: float32- und int16-Drift | Zuhal Karadavut",
+            description:
+              "Einjährige stündliche Akkumulationsprüfung für Säulen-CO2 (420 ppm), CH4 (1.920 ppb) und Bodendruck (101.325 Pa): wie float32 38 bis 54 Prozent der Updates verwirft und tägliches CF-int16-Packing Hintergrundtrends löscht.",
+          },
+          tr: {
+            headline:
+              "Atmosferik sera gazı ve basınç precision denetimi: float32 ve CF int16 paketlemesinin arka plan kaymasını sildiği yerler",
+            title:
+              "Atmosferik sera gazı ve basınç precision denetimi: float32 ve int16 kayması | Zuhal Karadavut",
+            description:
+              "Sütun CO2 (420 ppm), CH4 (1.920 ppb) ve yüzey basıncının (101.325 Pa) bir yıllık saatlik birikim denetimi: float32'nin güncellemelerin yüzde 38 ile 54'ünü nasıl düşürdüğü ve günlük CF int16 paketlemesinin arka plan trendlerini nasıl sildiği.",
+          },
+        }[route.lang];
         return {
-          title: isTr
-            ? "Atmosferik sera gazı ve basınç precision denetimi: float32 ve int16 kayması | Zuhal Karadavut"
-            : "Atmospheric greenhouse gas and pressure precision audit: float32 and int16 drift | Zuhal Karadavut",
-          description: isTr
-            ? "Sütun CO2 (420 ppm), CH4 (1.920 ppb) ve yüzey basıncının (101.325 Pa) bir yıllık saatlik birikim denetimi: float32'nin güncellemelerin yüzde 38 ile 54'ünü nasıl düşürdüğü ve günlük CF int16 paketlemesinin arka plan trendlerini nasıl sildiği."
-            : "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing how float32 drops 38 to 54 percent of updates and daily CF int16 packing erases background trends.",
+          title: meta.title,
+          description: meta.description,
           lang: route.lang,
           index: true,
           jsonLd: {
             "@context": "https://schema.org",
             "@type": "TechArticle",
             inLanguage: route.lang,
-            headline,
+            headline: meta.headline,
             datePublished: "2026-12-07",
             url: `${SITE_URL}${pathOf(route)}`,
             author: {
@@ -190,21 +210,33 @@ function metaFor(route: Route): PageMeta {
         };
       }
       if (route.slug === "silent-numerical-bugs") {
-        const headline = isTr
-          ? "Kodun makul görünen bir sayı döndürdüğü altı hata"
-          : "Six bugs where the code returned a plausible number";
+        const meta = {
+          en: {
+            headline: "Six bugs where the code returned a plausible number",
+            description:
+              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+          },
+          de: {
+            headline: "Sechs Fehler, bei denen der Code eine plausible Zahl zurückgab",
+            description:
+              "Sechs konkrete numerische Fehler und Invariantenverletzungen in PhiFlow, Diffrax, winnow, mistral-common, einem Diffusions-Stencil und einem thermischen Surrogat, bei denen der Code fehlerfrei mit verfälschter Ausgabe endete.",
+          },
+          tr: {
+            headline: "Kodun makul görünen bir sayı döndürdüğü altı hata",
+            description:
+              "PhiFlow, Diffrax, winnow, mistral-common, bir difüzyon stencil'i ve bir termal surrogate üzerinde kodun hatasız tamamlanıp bozuk çıktı verdiği altı somut nümerik ve değişmez ihlali.",
+          },
+        }[route.lang];
         return {
-          title: `${headline} | Zuhal Karadavut`,
-          description: isTr
-            ? "PhiFlow, Diffrax, winnow, mistral-common, bir difüzyon stencil'i ve bir termal surrogate üzerinde kodun hatasız tamamlanıp bozuk çıktı verdiği altı somut nümerik ve değişmez ihlali."
-            : "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+          title: `${meta.headline} | Zuhal Karadavut`,
+          description: meta.description,
           lang: route.lang,
           index: true,
           jsonLd: {
             "@context": "https://schema.org",
             "@type": "TechArticle",
             inLanguage: route.lang,
-            headline,
+            headline: meta.headline,
             datePublished: "2026-12-07",
             url: `${SITE_URL}${pathOf(route)}`,
             author: {
@@ -216,21 +248,33 @@ function metaFor(route: Route): PageMeta {
           },
         };
       }
-      const headline = isTr
-        ? "Kaba bir akışkan ızgarasında reward hacking testi (ve bulunmaması)"
-        : "Testing for reward hacking on a coarse fluid grid (and finding none)";
+      const meta = {
+        en: {
+          headline: "Testing for reward hacking on a coarse fluid grid (and finding none)",
+          description:
+            "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts when rescored on a 48-cell reference grid.",
+        },
+        de: {
+          headline: "Test auf Reward Hacking auf einem groben Strömungsgitter (ohne Befund)",
+          description:
+            "Vorab festgelegtes RL-Experiment zur Frage, ob Policy Gradient auf einem 12-Zellen-Lattice-Boltzmann-Gitter Diskretisierungsartefakte ausnutzt, wenn es auf einem 48-Zellen-Referenzgitter neu bewertet wird.",
+        },
+        tr: {
+          headline: "Kaba bir akışkan ızgarasında reward hacking testi (ve bulunmaması)",
+          description:
+            "12 hücrelik bir lattice Boltzmann ızgarasında eğitilen policy gradient politikasının, 48 hücrelik referans ızgarasında yeniden puanlandığında ayrıklaştırma kusurlarını sömürüp sömürmediğini ölçen ön-kayıtlı RL deneyi.",
+        },
+      }[route.lang];
       return {
-        title: `${headline} | Zuhal Karadavut`,
-        description: isTr
-          ? "12 hücrelik bir lattice Boltzmann ızgarasında eğitilen policy gradient politikasının, 48 hücrelik referans ızgarasında yeniden puanlandığında ayrıklaştırma kusurlarını sömürüp sömürmediğini ölçen ön-kayıtlı RL deneyi."
-          : "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts when rescored on a 48-cell reference grid.",
+        title: `${meta.headline} | Zuhal Karadavut`,
+        description: meta.description,
         lang: route.lang,
         index: true,
         jsonLd: {
           "@context": "https://schema.org",
           "@type": "TechArticle",
           inLanguage: route.lang,
-          headline,
+          headline: meta.headline,
           datePublished: "2026-12-07",
           url: `${SITE_URL}${pathOf(route)}`,
           author: {
@@ -277,12 +321,11 @@ export function Head({ route }: { route: Route }) {
   const isHome = route.page === "home";
   const isProject = route.page === "project";
   const isNote = route.page === "note";
-  const alternateLocales: readonly string[] = isHome
-    ? (["en", "de", "tr"] as const)
-        .filter((code) => code !== meta.lang)
-        .map((code) => OG_LOCALE[code])
-    : isProject || isNote
-      ? [meta.lang === "tr" ? OG_LOCALE.en : OG_LOCALE.tr]
+  const alternateLocales: readonly string[] =
+    isHome || isProject || isNote
+      ? (["en", "de", "tr"] as const)
+          .filter((code) => code !== meta.lang)
+          .map((code) => OG_LOCALE[code])
       : [];
   return (
     <>
@@ -298,6 +341,7 @@ export function Head({ route }: { route: Route }) {
       {isProject && (
         <>
           <link rel="alternate" hrefLang="en" href={`${SITE_URL}/projects/${route.slug}/`} />
+          <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/projects/${route.slug}/`} />
           <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/projects/${route.slug}/`} />
           <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/projects/${route.slug}/`} />
         </>
@@ -305,6 +349,7 @@ export function Head({ route }: { route: Route }) {
       {isNote && (
         <>
           <link rel="alternate" hrefLang="en" href={`${SITE_URL}/notes/${route.slug}/`} />
+          <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/notes/${route.slug}/`} />
           <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/notes/${route.slug}/`} />
           <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/notes/${route.slug}/`} />
         </>

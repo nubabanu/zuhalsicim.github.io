@@ -36,20 +36,34 @@ test("hreflang links point all three ways", async ({ page }) => {
   }
 });
 
-test("Turkish project and note pages switch cleanly with English counterparts", async ({
+test("German and Turkish project and note pages switch cleanly in all three languages", async ({
   page,
 }) => {
-  await page.goto("/tr/projects/cooling-surrogate/");
+  await page.goto("/de/projects/cooling-surrogate/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.getByRole("heading", { name: "Antwort", level: 2 })).toBeVisible();
+  await page.getByRole("link", { name: "Türkçe" }).click();
+  await expect(page).toHaveURL(/\/tr\/projects\/cooling-surrogate\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.getByRole("heading", { name: "Yanıt", level: 2 })).toBeVisible();
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/projects\/cooling-surrogate\/$/);
-  await page.getByRole("link", { name: "Türkçe" }).click();
-  await expect(page).toHaveURL(/\/tr\/projects\/cooling-surrogate\/$/);
+  await page.getByRole("link", { name: "Deutsch" }).click();
+  await expect(page).toHaveURL(/\/de\/projects\/cooling-surrogate\/$/);
 
-  await page.goto("/tr/notes/silent-numerical-bugs/");
+  await page.goto("/de/notes/silent-numerical-bugs/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(
+    page.getByRole("heading", { name: "Den stillen Fehler finden", level: 2 }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Türkçe" }).click();
+  await expect(page).toHaveURL(/\/tr\/notes\/silent-numerical-bugs\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.getByRole("heading", { name: "Sessiz hatayı bul", level: 2 })).toBeVisible();
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/notes\/silent-numerical-bugs\/$/);
+  await page.getByRole("link", { name: "Deutsch" }).click();
+  await expect(page).toHaveURL(/\/de\/notes\/silent-numerical-bugs\/$/);
 });
 
 test("a project page answers its question with proof and how to reproduce it", async ({ page }) => {

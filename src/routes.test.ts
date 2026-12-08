@@ -19,10 +19,20 @@ describe("resolve", () => {
       slug: "tenant-guard",
       lang: "en",
     });
+    expect(resolve("/de/projects/tenant-guard")).toEqual({
+      page: "project",
+      slug: "tenant-guard",
+      lang: "de",
+    });
     expect(resolve("/tr/projects/tenant-guard")).toEqual({
       page: "project",
       slug: "tenant-guard",
       lang: "tr",
+    });
+    expect(resolve("/de/notes/silent-numerical-bugs")).toEqual({
+      page: "note",
+      slug: "silent-numerical-bugs",
+      lang: "de",
     });
     expect(resolve("/tr/notes/silent-numerical-bugs")).toEqual({
       page: "note",
