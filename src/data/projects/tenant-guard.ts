@@ -12,8 +12,8 @@ export const tenantGuard: Project = {
   area: "llm",
   commit,
   hook: {
-    en: "I attacked my own API 252 times. App filters leaked 108 times; PostgreSQL RLS leaked zero.",
-    de: "Ich griff meine eigene API 252-mal an. App-Filter ließen 108 durch, PostgreSQL RLS null.",
+    en: "I attacked my own API 252 times. With ORM filters alone, buggy endpoints leaked 108 times; PostgreSQL RLS leaked zero.",
+    de: "Ich griff meine eigene API 252-mal an. Mit ORM-Filtern allein ließen fehlerhafte Endpunkte 108 durch, PostgreSQL RLS null.",
   },
   badge: { en: "108 leaks → 0", de: "108 Lecks → 0" },
   summary: {

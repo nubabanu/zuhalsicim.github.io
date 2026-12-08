@@ -84,8 +84,8 @@ export const RESULTS: readonly Result[] = [
   {
     id: "tenant-guard",
     claim: {
-      en: "Tenant isolation: with PostgreSQL row-level security on, {0 of 252|isolation} cross-tenant reads and writes got through; with the app's query filter alone, {108|isolation} did. Real Keycloak tokens: {13 of 13|tokens} bad ones rejected, key rotation included.",
-      de: "Mandantentrennung: Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Lese- und Schreibversuchen durch, mit dem Query-Filter der App allein {108|isolation}. Echte Keycloak-Tokens: {13 von 13|tokens} ungültigen abgelehnt, Schlüsselrotation eingeschlossen.",
+      en: "Tenant isolation: with PostgreSQL row-level security on, {0 of 252|isolation} cross-tenant reads and writes got through; with the app's query filter alone, {108|isolation} did (all through the buggy endpoints). Real Keycloak tokens: {13 of 13|tokens} bad ones rejected, key rotation included.",
+      de: "Mandantentrennung: Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Lese- und Schreibversuchen durch, mit dem Query-Filter der App allein {108|isolation} (alle über die fehlerhaften Endpunkte). Echte Keycloak-Tokens: {13 von 13|tokens} ungültigen abgelehnt, Schlüsselrotation eingeschlossen.",
     },
     sources: PROJECTS["tenant-guard"].sources,
     proof: ["isolation", "tokens", "ci"],
