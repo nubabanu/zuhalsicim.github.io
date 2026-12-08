@@ -437,8 +437,8 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   {
     name: "results-api",
     what: {
-      en: "Read-only API over the public result files. Each number the site prints is traced back to a file.",
-      de: "Nur-Lese-API über die öffentlichen Ergebnisdateien. Jede Zahl, die die Seite zeigt, verweist auf eine Datei.",
+      en: "Read-only API over the public result files, backing the live summary check for sql-under-compression.",
+      de: "Nur-Lese-API über die öffentlichen Ergebnisdateien, die den Live-Check für sql-under-compression speist.",
     },
   },
 ];
