@@ -12,15 +12,21 @@ export const tunnelTaught: Project = {
   area: "science",
   commit,
   liveUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
-  liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal" },
+  liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal", tr: "Canlı rüzgar tüneli" },
   hook: {
     en: "A 2D wind tunnel scored 23 designers, including blind random search. Most models got lucky once, then fell apart.",
     de: "Ein 2D-Windkanal bewertete 23 Designer, darunter blinde Zufallssuche. Die meisten Modelle hatten einmal Glück und brachen dann ein.",
+    tr: "2D bir rüzgar tüneli, kör rastgele arama dahil 23 tasarımcıyı puanladı. Çoğu model bir kez şanslıydı, sonra dağıldı.",
   },
-  badge: { en: "drag 1.519 → 1.104", de: "Widerstand 1,519 → 1,104" },
+  badge: {
+    en: "drag 1.519 → 1.104",
+    de: "Widerstand 1,519 → 1,104",
+    tr: "sürüklenme 1,519 → 1,104",
+  },
   summary: {
     en: "A 2D lattice-Boltzmann wind tunnel in Python/NVIDIA Warp and browser WebGPU scoring aerodynamic fairings from {23|board} AI designers: single attempts ranked shapes rather than models, web and code tools did not beat plain text, and sub-cell grid averaging kept a {2,048|curse}-run optimiser from cheating the coarse grid.",
     de: "Ein 2D-Lattice-Boltzmann-Windkanal in Python/NVIDIA Warp und WebGPU im Browser bewertet Verkleidungen von {23|board} KI-Designern: Einzelversuche ordneten eher Formen als Modelle ein, Web- und Code-Tools schlugen reinen Text nicht, und Subzell-Mittelung verhinderte, dass ein Optimierer mit {2.048|curse} Läufen das grobe Gitter ausnutzte.",
+    tr: "Python/NVIDIA Warp ve tarayıcı WebGPU üzerinde çalışan bir 2D lattice-Boltzmann rüzgar tüneli {23|board} AI tasarımcısının aerodinamik kaportalarını puanlıyor: tek denemeler modelleri değil şekilleri sıraladı, web ve kod araçları düz metni geçemedi ve hücre-altı ızgara ortalaması {2.048|curse} koşuluk bir optimize edicinin kaba ızgarayı kandırmasını engelledi.",
   },
   question:
     "When a real fluid-dynamics solver replaces an LLM judge, how well do language models design low-drag fairings in eight tunnel runs, can a long optimiser cheat the coarse practice grid, and how stable is a single-attempt leaderboard?",
@@ -104,16 +110,21 @@ export const tunnelTaught: Project = {
     title: {
       en: "Official median drag coefficient by designer, lower is better",
       de: "Offizieller Median-Widerstandsbeiwert je Designer, kleiner ist besser",
+      tr: "Tasarımcıya göre resmi medyan sürüklenme katsayısı, küçük olan daha iyi",
     },
-    unit: { en: "drag coefficient", de: "Widerstandsbeiwert" },
+    unit: { en: "drag coefficient", de: "Widerstandsbeiwert", tr: "sürüklenme katsayısı" },
     scale: "linear",
     reference: {
       value: 1.519,
-      label: { en: "bare cargo (1.519)", de: "nackte Fracht (1,519)" },
+      label: { en: "bare cargo (1.519)", de: "nackte Fracht (1,519)", tr: "çıplak yük (1,519)" },
     },
     data: [
       {
-        name: { en: "CMA-ES (2,048 tries)", de: "CMA-ES (2.048 Versuche)" },
+        name: {
+          en: "CMA-ES (2,048 tries)",
+          de: "CMA-ES (2.048 Versuche)",
+          tr: "CMA-ES (2.048 deneme)",
+        },
         value: 1.093,
         label: "1.093",
         source: "curse",
@@ -143,19 +154,23 @@ export const tunnelTaught: Project = {
         source: "board",
       },
       {
-        name: { en: "Grok 4.7 (no tools)", de: "Grok 4.7 (ohne Tools)" },
+        name: { en: "Grok 4.7 (no tools)", de: "Grok 4.7 (ohne Tools)", tr: "Grok 4.7 (araçsız)" },
         value: 1.169,
         label: "1.169",
         source: "board",
       },
       {
-        name: { en: "Grok 4.7 Heavy (tools)", de: "Grok 4.7 Heavy (Tools)" },
+        name: {
+          en: "Grok 4.7 Heavy (tools)",
+          de: "Grok 4.7 Heavy (Tools)",
+          tr: "Grok 4.7 Heavy (araçlı)",
+        },
         value: 1.173,
         label: "1.173",
         source: "board",
       },
       {
-        name: { en: "Random search", de: "Zufallssuche" },
+        name: { en: "Random search", de: "Zufallssuche", tr: "Rastgele arama" },
         value: 1.236,
         label: "1.236",
         source: "board",

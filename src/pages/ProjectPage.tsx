@@ -8,9 +8,11 @@ import { Layout } from "../components/Layout.tsx";
 import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { RESULTS_API } from "../config.ts";
 import { repoUrl } from "../data/github.ts";
+import { PROJECT_BODY_TR } from "../data/projects-tr.ts";
 import { PROJECTS, doiUrl } from "../data/projects.ts";
 import { PROJECT_SLUGS, type ProjectSlug } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
+import type { ContentLang } from "../routes.ts";
 
 function neighbours(slug: ProjectSlug): readonly [ProjectSlug, ProjectSlug] {
   const at = PROJECT_SLUGS.indexOf(slug);
@@ -21,40 +23,54 @@ function neighbours(slug: ProjectSlug): readonly [ProjectSlug, ProjectSlug] {
   return [previous, next];
 }
 
-/** Project pages are in English; the language link goes to the German home page. */
-export function ProjectPage({ slug }: { slug: ProjectSlug }) {
+export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: ContentLang }) {
+  const isTr = lang === "tr";
   const project = PROJECTS[slug];
+  const body = isTr ? PROJECT_BODY_TR[slug] : undefined;
   const { sources } = project;
   const [previous, next] = neighbours(slug);
+  const home = isTr ? "/tr/" : "/";
+  const projectPrefix = isTr ? "/tr/projects" : "/projects";
+  const question = body ? body.question : project.question;
+  const answer = body ? body.answer : project.answer;
+  const analysis = body ? body.analysis : project.analysis;
+  const results = body ? body.results : project.results;
+  const limits = body ? body.limits : project.limits;
+  const reproduceNote = body ? body.reproduceNote : project.reproduce.note;
+
   return (
-    <Layout lang="en" otherLanguage={{ href: "/de/#projects", lang: "de" }}>
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#projects">Projects</a>{" "}
+    <Layout
+      lang={lang}
+      languages={{ en: `/projects/${slug}/`, de: "/de/#projects", tr: `/tr/projects/${slug}/` }}
+    >
+      <nav className="crumbs" aria-label={isTr ? "Sayfa yolu" : "Breadcrumb"}>
+        <a href={home}>{isTr ? "Ana sayfa" : "Home"}</a> <span aria-hidden="true">/</span>{" "}
+        <a href={`${home}#projects`}>{isTr ? "Projeler" : "Projects"}</a>{" "}
         <span aria-hidden="true">/</span> <span aria-current="page">{slug}</span>
       </nav>
       <article className="project">
         <header className="project-head">
           <p className="kicker">
-            {project.area === "llm" ? STRINGS.en.areaLlm : STRINGS.en.areaScience} · {slug}
+            {project.area === "llm" ? STRINGS[lang].areaLlm : STRINGS[lang].areaScience} · {slug}
           </p>
-          <h1>{project.hook.en}</h1>
-          <p className="question">{project.question}</p>
+          <h1>{project.hook[lang]}</h1>
+          <p className="question">{question}</p>
           <div className="project-visual">
-            <ProjectVisual slug={slug} badge={project.badge.en} eager />
+            <ProjectVisual slug={slug} badge={project.badge[lang]} eager />
           </div>
         </header>
 
         <section aria-labelledby="answer">
-          <h2 id="answer">Answer</h2>
+          <h2 id="answer">{isTr ? "Yanıt" : "Answer"}</h2>
           <p className="answer">
-            <ClaimText claim={project.answer} sources={sources} />
+            <ClaimText claim={answer} sources={sources} />
           </p>
         </section>
 
         <section aria-labelledby="analysis" className="reveal">
-          <h2 id="analysis">Case analysis</h2>
+          <h2 id="analysis">{isTr ? "Vaka analizi" : "Case analysis"}</h2>
           <dl className="analysis">
-            {project.analysis.map((item) => (
+            {analysis.map((item) => (
               <div key={item.label} className="analysis-row">
                 <dt>{item.label}</dt>
                 <dd>
@@ -66,25 +82,30 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
         </section>
 
         <section aria-labelledby="results" className="reveal">
-          <h2 id="results">Numerical results</h2>
-          <Chart spec={project.chart} lang="en" sources={sources} />
+          <h2 id="results">{isTr ? "Sayısal sonuçlar" : "Numerical results"}</h2>
+          <Chart spec={project.chart} lang={lang} sources={sources} />
           <ul className="plain results-list">
-            {project.results.map((claim) => (
+            {results.map((claim) => (
               <li key={claim}>
                 <ClaimText claim={claim} sources={sources} />
               </li>
             ))}
           </ul>
           {slug === "sql-under-compression" && RESULTS_API.enabled && (
-            <Island name="live" lang="en" />
+            <Island name="live" lang={lang} />
           )}
         </section>
 
         <section aria-labelledby="proof" className="reveal">
-          <h2 id="proof">Proof</h2>
+          <h2 id="proof">{isTr ? "Kanıtlar" : "Proof"}</h2>
           <p className="section-lede">
-            Every file is pinned to the commit the numbers come from, so the links cannot drift.
-            {project.doi !== undefined && " The DOI leads to the Zenodo archive of every release."}
+            {isTr
+              ? "Her dosya, sayıların elde edildiği commit'e sabitlenmiştir; bu yüzden bağlantılar kaymaz."
+              : "Every file is pinned to the commit the numbers come from, so the links cannot drift."}
+            {project.doi !== undefined &&
+              (isTr
+                ? " DOI, tüm sürümlerin Zenodo arşivine gider."
+                : " The DOI leads to the Zenodo archive of every release.")}
           </p>
           <ul className="sources">
             {Object.entries(sources).map(([id, source]) => (
@@ -101,28 +122,30 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
         </section>
 
         <section aria-labelledby="reproduce" className="reveal">
-          <h2 id="reproduce">Reproduce it</h2>
+          <h2 id="reproduce">{isTr ? "Yeniden üret" : "Reproduce it"}</h2>
           <pre className="commands">
             <code>{project.reproduce.commands.join("\n")}</code>
           </pre>
           <p>
-            <ClaimText claim={project.reproduce.note} sources={sources} />
+            <ClaimText claim={reproduceNote} sources={sources} />
           </p>
           <p>
             {project.liveUrl && (
               <>
-                <a href={project.liveUrl}>{project.liveLabel?.en ?? "Live demo"}</a>
+                <a href={project.liveUrl}>
+                  {project.liveLabel?.[lang] ?? (isTr ? "Canlı demo" : "Live demo")}
+                </a>
                 {" · "}
               </>
             )}
-            <a href={repoUrl(slug)}>The repository on GitHub</a>
+            <a href={repoUrl(slug)}>{isTr ? "GitHub reposu" : "The repository on GitHub"}</a>
           </p>
         </section>
 
         <section aria-labelledby="limits" className="reveal">
-          <h2 id="limits">Limits</h2>
+          <h2 id="limits">{isTr ? "Sınırlar" : "Limits"}</h2>
           <ul className="plain">
-            {project.limits.map((claim) => (
+            {limits.map((claim) => (
               <li key={claim}>
                 <ClaimText claim={claim} sources={sources} />
               </li>
@@ -131,7 +154,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
         </section>
 
         <section aria-labelledby="stack" className="reveal">
-          <h2 id="stack">Built with</h2>
+          <h2 id="stack">{isTr ? "Kullanılan araçlar" : "Built with"}</h2>
           <ul className="tags">
             {project.stack.map((tool) => (
               <li key={tool}>{tool}</li>
@@ -140,12 +163,12 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
         </section>
       </article>
 
-      <nav className="pager" aria-label="More projects">
-        <a href={`/projects/${previous}/`} rel="prev">
-          <span className="pager-label">Previous</span> {previous}
+      <nav className="pager" aria-label={isTr ? "Diğer projeler" : "More projects"}>
+        <a href={`${projectPrefix}/${previous}/`} rel="prev">
+          <span className="pager-label">{isTr ? "Önceki" : "Previous"}</span> {previous}
         </a>
-        <a href={`/projects/${next}/`} rel="next">
-          <span className="pager-label">Next</span> {next}
+        <a href={`${projectPrefix}/${next}/`} rel="next">
+          <span className="pager-label">{isTr ? "Sonraki" : "Next"}</span> {next}
         </a>
       </nav>
     </Layout>

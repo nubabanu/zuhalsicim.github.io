@@ -14,11 +14,13 @@ export const howManyQuestions: Project = {
   hook: {
     en: "A 200-question LLM eval has only a 26.9 % chance of catching this 4-bit drop. You need 668.",
     de: "Eine 200-Fragen-Eval erkennt diesen 4-Bit-Abfall nur zu 26,9 %. Für 80 % braucht man 668 Fragen.",
+    tr: "200 soruluk bir LLM eval'inin bu 4-bit düşüşü yakalama şansı yalnızca %26,9. 668 soru gerekir.",
   },
-  badge: { en: "200 Q = 26.9 % chance", de: "200 Fragen = 26,9 %" },
+  badge: { en: "200 Q = 26.9 % chance", de: "200 Fragen = 26,9 %", tr: "200 soru = %26,9 şans" },
   summary: {
     en: "How many questions an eval needs to see a loss, by the exact sign test. A {200-question|readme} run sees the 4-bit loss of sql-under-compression with a chance of {26.9 %|readme}; {668 questions|readme} give {80 %|readme}.",
     de: "Wie viele Fragen eine Evaluation braucht, um mit dem exakten Vorzeichentest einen Verlust zu sehen. Ein Lauf mit {200 Fragen|readme} sieht den 4-Bit-Verlust aus sql-under-compression mit einer Wahrscheinlichkeit von {26,9 %|readme}, einer mit {668 Fragen|readme} mit {80 %|readme}.",
+    tr: "Kesin işaret testine göre bir eval'in kaybı görebilmesi için kaç soruya ihtiyacı var. {200 soruluk|readme} bir koşu sql-under-compression'daki 4-bit kaybını {%26,9|readme} olasılıkla görür; {668 soru|readme} {%80|readme} güç verir.",
   },
   question:
     "How many questions does an eval need before it can see that a new version of a model, a 4-bit copy for example, answers worse than the old one?",
@@ -84,42 +86,55 @@ export const howManyQuestions: Project = {
     title: {
       en: "Power by run size, with the counts from sql-under-compression",
       de: "Teststärke nach Laufgröße, mit den Zahlen aus sql-under-compression",
+      tr: "Koşu boyutuna göre istatistiksel güç, sql-under-compression sayılarıyla",
     },
-    unit: { en: "% of runs that show the loss", de: "% der Läufe, die den Verlust zeigen" },
+    unit: {
+      en: "% of runs that show the loss",
+      de: "% der Läufe, die den Verlust zeigen",
+      tr: "kaybı gösteren koşuların yüzdesi",
+    },
     scale: "linear",
     data: [
       {
-        name: { en: "100 questions", de: "100 Fragen" },
+        name: { en: "100 questions", de: "100 Fragen", tr: "100 soru" },
         value: 11,
         label: "11 %",
         source: "powerTests",
       },
       {
-        name: { en: "200 questions, my first run", de: "200 Fragen, mein erster Lauf" },
+        name: {
+          en: "200 questions, my first run",
+          de: "200 Fragen, mein erster Lauf",
+          tr: "200 soru, ilk koşum",
+        },
         value: 26.9,
         label: "26.9 %",
         source: "powerTests",
       },
       {
-        name: { en: "400 questions", de: "400 Fragen" },
+        name: { en: "400 questions", de: "400 Fragen", tr: "400 soru" },
         value: 54,
         label: "54 %",
         source: "powerTests",
       },
       {
-        name: { en: "600 questions", de: "600 Fragen" },
+        name: { en: "600 questions", de: "600 Fragen", tr: "600 soru" },
         value: 75,
         label: "75 %",
         source: "powerTests",
       },
       {
-        name: { en: "800 questions", de: "800 Fragen" },
+        name: { en: "800 questions", de: "800 Fragen", tr: "800 soru" },
         value: 87,
         label: "87 %",
         source: "powerTests",
       },
       {
-        name: { en: "1,034 questions, the full run", de: "1.034 Fragen, der volle Lauf" },
+        name: {
+          en: "1,034 questions, the full run",
+          de: "1.034 Fragen, der volle Lauf",
+          tr: "1.034 soru, tam koşu",
+        },
         value: 94,
         label: "94 %",
         source: "powerTests",

@@ -29,26 +29,24 @@ import { STRINGS, formatDate } from "../i18n.ts";
 
 function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   const t = STRINGS[lang];
+  const projectHref =
+    lang === "tr" ? `/tr/projects/${project.slug}/` : `/projects/${project.slug}/`;
+  const projectHrefLang = lang === "tr" ? "tr" : "en";
   return (
     <li className="card reveal">
-      <a
-        className="card-visual"
-        href={`/projects/${project.slug}/`}
-        aria-hidden="true"
-        tabIndex={-1}
-      >
+      <a className="card-visual" href={projectHref} aria-hidden="true" tabIndex={-1}>
         <ProjectVisual slug={project.slug} badge={project.badge[lang]} />
       </a>
       <div className="card-body">
         <p className="card-slug">{project.slug}</p>
         <h4>
-          <a href={`/projects/${project.slug}/`}>{project.hook[lang]}</a>
+          <a href={projectHref}>{project.hook[lang]}</a>
         </h4>
         <p className="card-summary">
           <ClaimText claim={project.summary[lang]} sources={project.sources} />
         </p>
         <p className="card-links">
-          <a href={`/projects/${project.slug}/`} hrefLang="en">
+          <a href={projectHref} hrefLang={projectHrefLang}>
             {t.readProject}
           </a>
           {project.liveUrl && (
@@ -64,10 +62,10 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
 export function Home({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const liveDemos = DEMOS.filter((demo) => demo.live);
-  const other =
-    lang === "en" ? { href: "/de/", lang: "de" as const } : { href: "/", lang: "en" as const };
+  const projectPrefix = lang === "tr" ? "/tr/projects" : "/projects";
+  const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
   return (
-    <Layout lang={lang} otherLanguage={other}>
+    <Layout lang={lang} languages={{ en: "/", de: "/de/", tr: "/tr/" }}>
       <Island name="automaton" lang={lang} />
 
       <section className="intro" aria-labelledby="name">
@@ -75,7 +73,7 @@ export function Home({ lang }: { lang: Lang }) {
           <h1 id="name">
             {PERSON.name}{" "}
             <span className="nee">
-              {lang === "de" ? "geb." : "née"} {PERSON.birthName} · @zuhalsicim
+              {neeLabel} {PERSON.birthName} · @zuhalsicim
             </span>
           </h1>
           <div className="intro-meta">
@@ -124,7 +122,7 @@ export function Home({ lang }: { lang: Lang }) {
             {liveDemos.map((demo) => (
               <li key={demo.space}>
                 <a href={`https://huggingface.co/spaces/${demo.space}`}>{demo.space}</a>:{" "}
-                {demo.what[lang]} <a href={`/projects/${demo.project}/`}>{t.projectPage}</a>
+                {demo.what[lang]} <a href={`${projectPrefix}/${demo.project}/`}>{t.projectPage}</a>
               </li>
             ))}
           </ul>
@@ -135,14 +133,18 @@ export function Home({ lang }: { lang: Lang }) {
         <section id="article" aria-labelledby="article-title">
           <h2 id="article-title">{t.article}</h2>
           <ul className="plain">
-            {ARTICLES.map((article) => (
-              <li key={article.url}>
-                <a href={article.url} hrefLang="en">
-                  {article.title[lang]}
-                </a>
-                , {formatDate(article.published, lang)}
-              </li>
-            ))}
+            {ARTICLES.map((article) => {
+              const href = lang === "tr" && article.urlTr ? article.urlTr : article.url;
+              const hrefLang = lang === "tr" && article.urlTr ? "tr" : "en";
+              return (
+                <li key={article.url}>
+                  <a href={href} hrefLang={hrefLang}>
+                    {article.title[lang]}
+                  </a>
+                  , {formatDate(article.published, lang)}
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

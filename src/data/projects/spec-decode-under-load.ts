@@ -14,11 +14,17 @@ export const specDecodeUnderLoad: Project = {
   hook: {
     en: "BF16 EAGLE-3 with 3 draft tokens slows past about 112 requests on MT-Bench. One draft token still wins at 128.",
     de: "BF16-EAGLE-3 mit 3 Entwurfs-Tokens bremst auf MT-Bench ab etwa 112 Anfragen. Ein Entwurfs-Token gewinnt noch bei 128.",
+    tr: "3 taslak token'lı BF16 EAGLE-3, MT-Bench'te yaklaşık 112 istekten sonra yavaşlatıyor. Tek taslak token 128'de hâlâ kazanıyor.",
   },
-  badge: { en: "MT-Bench, 3 drafts, ~112", de: "MT-Bench, 3 Entwürfe, ~112" },
+  badge: {
+    en: "MT-Bench, 3 drafts, ~112",
+    de: "MT-Bench, 3 Entwürfe, ~112",
+    tr: "MT-Bench, 3 taslak, ~112",
+  },
   summary: {
     en: "When speculative decoding stops paying under vLLM load on an A100: BF16 EAGLE-3 with {3|tables} draft tokens doubles single-stream speed on MT-Bench ({2.03 times|tables}) and stays ahead until about {112|tables} requests in flight. With {1|tables} draft token it still wins at {128|tables}. A standalone Qwen3-0.6B draft model slows every run.",
     de: "Wann sich spekulatives Dekodieren unter vLLM-Last auf einer A100 nicht mehr lohnt: BF16-EAGLE-3 mit {3|tables} Entwurfs-Tokens verdoppelt auf MT-Bench den Einzelstrom ({2,03-mal|tables}) und bleibt bis etwa {112|tables} parallele Anfragen schneller. Mit {1|tables} Entwurfs-Token gewinnt es noch bei {128|tables}. Ein eigenständiges Qwen3-0.6B-Draft-Modell bremst jeden Lauf.",
+    tr: "Bir A100 üzerinde vLLM yükü altında speculative decoding ne zaman avantajını yitiriyor: {3|tables} taslak token'lı BF16 EAGLE-3, MT-Bench'te tek akış hızını ikiye katlıyor ({2,03 kat|tables}) ve yaklaşık {112|tables} eşzamanlı isteğe kadar önde kalıyor. {1|tables} taslak token ile {128|tables} yükte hâlâ kazanıyor. Ayrı bir Qwen3-0.6B taslak modeli ise her koşuyu yavaşlatıyor.",
   },
   question:
     "Speculative decoding speeds up one request on an idle GPU, where checking draft tokens is nearly free. Under concurrent vLLM load, rejected guesses take compute from other requests: at what concurrency does each drafter stop paying, and does speculation change greedy answers?",
@@ -80,46 +86,71 @@ export const specDecodeUnderLoad: Project = {
     title: {
       en: "MT-Bench output throughput speedup vs BF16 baseline, Qwen3-8B on A100",
       de: "MT-Bench-Durchsatzfaktor gegenüber BF16-Baseline, Qwen3-8B auf A100",
+      tr: "BF16 baseline'a göre MT-Bench çıktı hızlanması, A100 üzerinde Qwen3-8B",
     },
-    unit: { en: "times baseline", de: "mal Baseline" },
+    unit: { en: "times baseline", de: "mal Baseline", tr: "baseline katı" },
     scale: "linear",
     reference: {
       value: 1,
-      label: { en: "same as baseline", de: "wie Baseline" },
+      label: { en: "same as baseline", de: "wie Baseline", tr: "baseline ile aynı" },
     },
     data: [
       {
-        name: { en: "EAGLE-3 (k=3), 1 in flight", de: "EAGLE-3 (k=3), Last 1" },
+        name: {
+          en: "EAGLE-3 (k=3), 1 in flight",
+          de: "EAGLE-3 (k=3), Last 1",
+          tr: "EAGLE-3 (k=3), yük 1",
+        },
         value: 2.03,
         label: "2.03x",
         source: "tables",
       },
       {
-        name: { en: "EAGLE-3 (k=3), 8 in flight", de: "EAGLE-3 (k=3), Last 8" },
+        name: {
+          en: "EAGLE-3 (k=3), 8 in flight",
+          de: "EAGLE-3 (k=3), Last 8",
+          tr: "EAGLE-3 (k=3), yük 8",
+        },
         value: 1.86,
         label: "1.86x",
         source: "tables",
       },
       {
-        name: { en: "EAGLE-3 (k=3), 32 in flight", de: "EAGLE-3 (k=3), Last 32" },
+        name: {
+          en: "EAGLE-3 (k=3), 32 in flight",
+          de: "EAGLE-3 (k=3), Last 32",
+          tr: "EAGLE-3 (k=3), yük 32",
+        },
         value: 1.59,
         label: "1.59x",
         source: "tables",
       },
       {
-        name: { en: "EAGLE-3 (k=3), 128 in flight", de: "EAGLE-3 (k=3), Last 128" },
+        name: {
+          en: "EAGLE-3 (k=3), 128 in flight",
+          de: "EAGLE-3 (k=3), Last 128",
+          tr: "EAGLE-3 (k=3), yük 128",
+        },
         value: 0.94,
         label: "0.94x",
         source: "tables",
       },
       {
-        name: { en: "EAGLE-3 (k=1), 128 in flight", de: "EAGLE-3 (k=1), Last 128" },
+        name: {
+          en: "EAGLE-3 (k=1), 128 in flight",
+          de: "EAGLE-3 (k=1), Last 128",
+          tr: "EAGLE-3 (k=1), yük 128",
+        },
         value: 1.06,
         label: "1.06x",
         source: "tables",
       },
       {
-        name: { en: "Qwen3-0.6B draft, 1 in flight", de: "Qwen3-0.6B-Draft, Last 1" },
+        name: {
+          en: "Qwen3-0.6B draft, 1 in flight",
+          de: "Qwen3-0.6B-Draft, Last 1",
+          tr: "Qwen3-0.6B draft, yük 1",
+        },
         value: 0.62,
         label: "0.62x",
         source: "tables",

@@ -6,25 +6,30 @@ import { PROJECT_SLUGS, type Lang, type ProjectSlug } from "./data/types.ts";
 export const ALIAS_SLUGS = ["zuhalsicim", "zuhalkaradavut", "zuhalsicimkaradavut"] as const;
 export type AliasSlug = (typeof ALIAS_SLUGS)[number];
 
-const NOTE_SLUGS = [
+export const NOTE_SLUGS = [
   "silent-numerical-bugs",
   "reward-hacking-negative-result",
   "ghg-precision-audit",
 ] as const;
 export type NoteSlug = (typeof NOTE_SLUGS)[number];
 
+export type ContentLang = "en" | "tr";
+
 export type Route =
   | { readonly page: "home"; readonly lang: Lang }
-  | { readonly page: "project"; readonly slug: ProjectSlug }
-  | { readonly page: "note"; readonly slug: NoteSlug }
+  | { readonly page: "project"; readonly slug: ProjectSlug; readonly lang: ContentLang }
+  | { readonly page: "note"; readonly slug: NoteSlug; readonly lang: ContentLang }
   | { readonly page: "alias"; readonly slug: AliasSlug }
   | { readonly page: "notFound" };
 
 export const ROUTES: readonly Route[] = [
   { page: "home", lang: "en" },
   { page: "home", lang: "de" },
-  ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug })),
-  ...NOTE_SLUGS.map((slug) => ({ page: "note" as const, slug })),
+  { page: "home", lang: "tr" },
+  ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "en" as const })),
+  ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "tr" as const })),
+  ...NOTE_SLUGS.map((slug) => ({ page: "note" as const, slug, lang: "en" as const })),
+  ...NOTE_SLUGS.map((slug) => ({ page: "note" as const, slug, lang: "tr" as const })),
   ...ALIAS_SLUGS.map((slug) => ({ page: "alias" as const, slug })),
   { page: "notFound" },
 ];
@@ -32,11 +37,11 @@ export const ROUTES: readonly Route[] = [
 export function pathOf(route: Route): string {
   switch (route.page) {
     case "home":
-      return route.lang === "en" ? "/" : "/de/";
+      return route.lang === "en" ? "/" : `/${route.lang}/`;
     case "project":
-      return `/projects/${route.slug}/`;
+      return route.lang === "tr" ? `/tr/projects/${route.slug}/` : `/projects/${route.slug}/`;
     case "note":
-      return `/notes/${route.slug}/`;
+      return route.lang === "tr" ? `/tr/notes/${route.slug}/` : `/notes/${route.slug}/`;
     case "alias":
       return `/${route.slug}/`;
     case "notFound":
@@ -45,7 +50,10 @@ export function pathOf(route: Route): string {
 }
 
 export function langOf(route: Route): Lang {
-  return route.page === "home" ? route.lang : "en";
+  if (route.page === "home" || route.page === "project" || route.page === "note") {
+    return route.lang;
+  }
+  return "en";
 }
 
 /** GitHub Pages serves 404.html for every unknown path, so anything unmatched is the 404 page. */

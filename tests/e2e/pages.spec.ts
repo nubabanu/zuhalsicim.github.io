@@ -6,7 +6,9 @@ import { expect, test } from "./api.ts";
 const PAGES = [
   "/",
   "/de/",
+  "/tr/",
   "/projects/tunnel-taught/",
+  "/tr/projects/tunnel-taught/",
   "/projects/spec-decode-under-load/",
   "/projects/sql-under-compression/",
   "/projects/release-gate/",
@@ -16,9 +18,13 @@ const PAGES = [
   "/projects/int4-gemv-cuda/",
   "/projects/gpu-fleet-scheduling/",
   "/projects/cooling-surrogate/",
+  "/tr/projects/cooling-surrogate/",
   "/projects/mixed-precision-stencils/",
   "/projects/differentiable-optics/",
   "/projects/cancel-before-synthesis/",
+  "/tr/notes/silent-numerical-bugs/",
+  "/tr/notes/reward-hacking-negative-result/",
+  "/tr/notes/ghg-precision-audit/",
 ];
 
 for (const path of PAGES) {

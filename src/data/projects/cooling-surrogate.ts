@@ -14,11 +14,17 @@ export const coolingSurrogate: Project = {
   hook: {
     en: "The int8 copy passed its accuracy gates, then failed a physics check on 749 of 1,000 cases.",
     de: "Die int8-Kopie bestand ihre Genauigkeits-Gates und verfehlte dann einen Physik-Check in 749 von 1.000 Fällen.",
+    tr: "int8 kopyası doğruluk kapılarını geçti, sonra 1.000 vakanın 749'unda bir fizik kontrolünden kaldı.",
   },
-  badge: { en: "749 / 1,000 blocked", de: "749 / 1.000 gestoppt" },
+  badge: {
+    en: "749 / 1,000 blocked",
+    de: "749 / 1.000 gestoppt",
+    tr: "749 / 1.000 engellendi",
+  },
   summary: {
     en: "A neural surrogate for a cooling solver I verified against the exact solution: {0.055 %|evaluation} mean error at {1,266 times|speed} the speed, behind a physics-checked release gate.",
     de: "Ein neuronales Surrogat für einen Abkühl-Solver, den ich gegen die exakte Lösung geprüft habe: {0,055 %|evaluation} mittlerer Fehler bei {1.266-facher|speed} Geschwindigkeit, hinter einem Release-Gate mit Physik-Checks.",
+    tr: "Tam çözüme karşı doğruladığım bir soğuma solverı için nöral surrogate: {1.266 kat|speed} hızda {%0,055|evaluation} ortalama hata, fizik kontrollü bir release gate arkasında.",
   },
   question:
     "Can a neural surrogate stand in for a verified physics solver, and will the release gate stop a copy that should not ship?",
@@ -79,8 +85,9 @@ export const coolingSurrogate: Project = {
     title: {
       en: "Test cases failing a physics check, per model version",
       de: "Testfälle mit verletztem Physik-Check, je Modellversion",
+      tr: "Model sürümüne göre fizik kontrolünü geçemeyen test vakaları",
     },
-    unit: { en: "of 1,000 cases", de: "von 1.000 Fällen" },
+    unit: { en: "of 1,000 cases", de: "von 1.000 Fällen", tr: "1.000 vakadan" },
     scale: "linear",
     data: [
       { name: "v1 float32, promoted", value: 1, label: "1", source: "evaluation" },

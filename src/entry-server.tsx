@@ -46,13 +46,24 @@ export function securityTags(inlineScriptHash: string): string {
 export function sitemap(): string {
   const urls = ROUTES.filter((route) => route.page !== "notFound" && route.page !== "alias").map(
     (route) => {
-      const alternates =
-        route.page === "home"
-          ? [
-              `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/>`,
-              `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
-            ].join("")
-          : "";
+      let alternates: string;
+      if (route.page === "home") {
+        alternates = [
+          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
+          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/"/>`,
+        ].join("");
+      } else if (route.page === "project") {
+        alternates = [
+          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/projects/${route.slug}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/projects/${route.slug}/"/>`,
+        ].join("");
+      } else {
+        alternates = [
+          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/notes/${route.slug}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/notes/${route.slug}/"/>`,
+        ].join("");
+      }
       return `<url><loc>${SITE_URL}${pathOf(route)}</loc><lastmod>${UPDATED}</lastmod>${alternates}</url>`;
     },
   );

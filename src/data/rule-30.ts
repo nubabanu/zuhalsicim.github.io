@@ -60,4 +60,22 @@ export const RULE_SECTION: Localized<RuleSectionText> = {
       "Der Browser berechnet das Band und zeichnet es einmal. Das Wachsen ist eine Animation, die der Compositor des Browsers abspielt; dabei wird nichts neu gezeichnet, und außerhalb des Bildschirms hält sie an. Bei reduzierter Bewegung oder ohne JavaScript erscheint ein Standbild derselben Regel, berechnet beim Bauen der Seite.",
     code: "Code und Tests (englisch)",
   },
+  tr: {
+    title: "Kural 30: sayfanın üstündeki şerit",
+    what: "Bu sayfanın en üstündeki şerit, tarayıcınızda hesaplanan basit bir hücresel otomattır. Tek bir aydınlık hücreyle başlar. Her sütun bir nesli gösterir ve zaman soldan sağa doğru akar.",
+    how: "Her nesilde her hücre kendisine ve iki komşusuna bakar, bir sonraki değerini aşağıdaki tablodan alır. Şeritte bir hücrenin sol komşusu üstündeki, sağ komşusu ise altındaki hücredir. Her biri açık ya da koyu olan üç hücre sekiz farklı desen oluşturur; yani kuralın tamamı sekiz bittir. İkili sayı olarak okunduğunda 00011110, 30'a eşittir; adı buradan gelir. Tek satırda: sonraki = sol XOR (orta OR sağ).",
+    tableCaption:
+      "Kuralın tamamı: üç hücreden oluşan her desen ve ortadaki hücrenin sonraki değeri.",
+    now: "Şimdi",
+    next: "Sonraki",
+    whyBefore:
+      "Kural sadece sekiz bit olsa da ürettiği desen hiç basit değildir. Üst kenar boyunca düzenlidir; altında ise farklı boyutlarda boş üçgenlerle rastgele görünür. Orta sütununun bir gün tekrar etmeye başlayıp başlamayacağı hâlâ",
+    openQuestion: "açık bir sorudur",
+    whyAfter:
+      ". Fiziği, matematiği ve simülasyonu seviyorum; basit bir yasanın karmaşık davranış üretmesine bildiğim en net örnek bu. Sayfamda yer almasının nedeni bu.",
+    flip: "Bir hücreyi ters çevirmek için şeride tıklayın ya da dokunun. Bu yüzden değişen hücreler turuncuya döner. Değişim aşağı doğru her nesilde tam bir satır ilerler, çünkü sol komşusu değişen her hücre mutlaka ters döner. Yukarı doğru ise daha yavaş yayılır. Her hücre yalnızca komşularını gördüğü için hiçbir şey nesil başına bir hücreden hızlı yayılamaz.",
+    built:
+      "Tarayıcınız şeridi bir kez hesaplar ve çizer. Büyüme, tarayıcının compositor katmanında çalışan bir animasyondur; büyürken hiçbir şey yeniden çizilmez ve ekran dışındayken duraklar. Azaltılmış hareket tercihinde veya JavaScript kapalıyken, site derlenirken aynı kuralla oluşturulmuş sabit bir görüntü gösterilir.",
+    code: "Kod ve testler",
+  },
 };

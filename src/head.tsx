@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
-import { ABOUT, ABOUT_DE, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
+import { ABOUT, ABOUT_DE, ABOUT_TR, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
 import { clipDescription } from "./lib/description.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
@@ -20,6 +20,24 @@ interface PageMeta {
 
 const PERSON_ID = `${SITE_URL}/#person`;
 
+const OG_LOCALE: Readonly<Record<Lang, string>> = {
+  en: "en_GB",
+  de: "de_DE",
+  tr: "tr_TR",
+};
+
+const JOB_TITLE: Readonly<Record<Lang, string>> = {
+  en: "Computer Scientist & Software Engineer",
+  de: "Informatikerin & Softwareentwicklerin",
+  tr: "Bilgisayar Bilimci & Yazılım Mühendisi",
+};
+
+const PERSON_ABOUT: Readonly<Record<Lang, string>> = {
+  en: ABOUT,
+  de: ABOUT_DE,
+  tr: ABOUT_TR,
+};
+
 function personLd(lang: Lang) {
   return {
     "@type": "Person",
@@ -29,12 +47,9 @@ function personLd(lang: Lang) {
     familyName: "Karadavut",
     // Birth name, full combined name and all handles, so any exact-match query finds the same person.
     alternateName: ALTERNATE_NAMES,
-    jobTitle:
-      lang === "de"
-        ? "Informatikerin & Softwareentwicklerin"
-        : "Computer Scientist & Software Engineer",
+    jobTitle: JOB_TITLE[lang],
     // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
-    description: lang === "de" ? ABOUT_DE : ABOUT,
+    description: PERSON_ABOUT[lang],
     image: `${SITE_URL}/portrait.jpg`,
     url: `${SITE_URL}/`,
     email: `mailto:${PERSON.email}`,
@@ -78,7 +93,7 @@ function profilePageLd(lang: Lang) {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     inLanguage: lang,
-    url: lang === "de" ? `${SITE_URL}/de/` : `${SITE_URL}/`,
+    url: lang === "en" ? `${SITE_URL}/` : `${SITE_URL}/${lang}/`,
     mainEntity: personLd(lang),
   };
 }
@@ -86,6 +101,17 @@ function profilePageLd(lang: Lang) {
 function metaFor(route: Route): PageMeta {
   switch (route.page) {
     case "home":
+      if (route.lang === "tr") {
+        return {
+          title:
+            "Zuhal Karadavut (Zuhal Sicim): AI for Science, nümerik solverlar ve formel doğrulama",
+          description:
+            "Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi: AI for Science, nümerik solverlar, formel doğrulama ve SciPy ile PhiFlow'a merge edilen düzeltmeler.",
+          lang: "tr",
+          index: true,
+          jsonLd: profilePageLd("tr"),
+        };
+      }
       return route.lang === "en"
         ? {
             title:
@@ -107,18 +133,24 @@ function metaFor(route: Route): PageMeta {
           };
     case "project": {
       const project = PROJECTS[route.slug];
+      const isTr = route.lang === "tr";
       return {
-        title: `${route.slug}: question, answer and proof | Zuhal Karadavut`,
+        title: isTr
+          ? `${route.slug}: soru, cevap ve kanıt | Zuhal Karadavut`
+          : `${route.slug}: question, answer and proof | Zuhal Karadavut`,
         description: clipDescription(
-          `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`,
+          isTr
+            ? `${project.hook.tr} ${plainText(project.summary.tr)}`
+            : `${project.question} ${plainText(project.answer).split(". ")[0] ?? ""}.`,
         ),
-        lang: "en",
+        lang: route.lang,
         index: true,
         jsonLd: {
           "@context": "https://schema.org",
           "@type": "SoftwareSourceCode",
+          inLanguage: route.lang,
           name: route.slug,
-          description: project.question,
+          description: isTr ? project.hook.tr : project.question,
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
           author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
@@ -127,19 +159,25 @@ function metaFor(route: Route): PageMeta {
       };
     }
     case "note": {
+      const isTr = route.lang === "tr";
       if (route.slug === "ghg-precision-audit") {
+        const headline = isTr
+          ? "Atmosferik sera gazı ve basınç precision denetimi: float32 ve CF int16 paketlemesinin arka plan kaymasını sildiği yerler"
+          : "Atmospheric greenhouse gas and pressure precision audit: where float32 and CF int16 packing erase background drift";
         return {
-          title:
-            "Atmospheric greenhouse gas and pressure precision audit: float32 and int16 drift | Zuhal Karadavut",
-          description:
-            "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing how float32 drops 38 to 54 percent of updates and daily CF int16 packing erases background trends.",
-          lang: "en",
+          title: isTr
+            ? "Atmosferik sera gazı ve basınç precision denetimi: float32 ve int16 kayması | Zuhal Karadavut"
+            : "Atmospheric greenhouse gas and pressure precision audit: float32 and int16 drift | Zuhal Karadavut",
+          description: isTr
+            ? "Sütun CO2 (420 ppm), CH4 (1.920 ppb) ve yüzey basıncının (101.325 Pa) bir yıllık saatlik birikim denetimi: float32'nin güncellemelerin yüzde 38 ile 54'ünü nasıl düşürdüğü ve günlük CF int16 paketlemesinin arka plan trendlerini nasıl sildiği."
+            : "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing how float32 drops 38 to 54 percent of updates and daily CF int16 packing erases background trends.",
+          lang: route.lang,
           index: true,
           jsonLd: {
             "@context": "https://schema.org",
             "@type": "TechArticle",
-            headline:
-              "Atmospheric greenhouse gas and pressure precision audit: where float32 and CF int16 packing erase background drift",
+            inLanguage: route.lang,
+            headline,
             datePublished: "2026-12-07",
             url: `${SITE_URL}${pathOf(route)}`,
             author: {
@@ -151,48 +189,58 @@ function metaFor(route: Route): PageMeta {
           },
         };
       }
-      return route.slug === "silent-numerical-bugs"
-        ? {
-            title: "Six bugs where the code returned a plausible number | Zuhal Karadavut",
-            description:
-              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
-            lang: "en",
-            index: true,
-            jsonLd: {
-              "@context": "https://schema.org",
-              "@type": "TechArticle",
-              headline: "Six bugs where the code returned a plausible number",
-              datePublished: "2026-12-07",
-              url: `${SITE_URL}${pathOf(route)}`,
-              author: {
-                "@type": "Person",
-                "@id": PERSON_ID,
-                name: PERSON.name,
-                url: `${SITE_URL}/`,
-              },
+      if (route.slug === "silent-numerical-bugs") {
+        const headline = isTr
+          ? "Kodun makul görünen bir sayı döndürdüğü altı hata"
+          : "Six bugs where the code returned a plausible number";
+        return {
+          title: `${headline} | Zuhal Karadavut`,
+          description: isTr
+            ? "PhiFlow, Diffrax, winnow, mistral-common, bir difüzyon stencil'i ve bir termal surrogate üzerinde kodun hatasız tamamlanıp bozuk çıktı verdiği altı somut nümerik ve değişmez ihlali."
+            : "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+          lang: route.lang,
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            inLanguage: route.lang,
+            headline,
+            datePublished: "2026-12-07",
+            url: `${SITE_URL}${pathOf(route)}`,
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
             },
-          }
-        : {
-            title:
-              "Testing for reward hacking on a coarse fluid grid (and finding none) | Zuhal Karadavut",
-            description:
-              "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts when rescored on a 48-cell reference grid.",
-            lang: "en",
-            index: true,
-            jsonLd: {
-              "@context": "https://schema.org",
-              "@type": "TechArticle",
-              headline: "Testing for reward hacking on a coarse fluid grid (and finding none)",
-              datePublished: "2026-12-07",
-              url: `${SITE_URL}${pathOf(route)}`,
-              author: {
-                "@type": "Person",
-                "@id": PERSON_ID,
-                name: PERSON.name,
-                url: `${SITE_URL}/`,
-              },
-            },
-          };
+          },
+        };
+      }
+      const headline = isTr
+        ? "Kaba bir akışkan ızgarasında reward hacking testi (ve bulunmaması)"
+        : "Testing for reward hacking on a coarse fluid grid (and finding none)";
+      return {
+        title: `${headline} | Zuhal Karadavut`,
+        description: isTr
+          ? "12 hücrelik bir lattice Boltzmann ızgarasında eğitilen policy gradient politikasının, 48 hücrelik referans ızgarasında yeniden puanlandığında ayrıklaştırma kusurlarını sömürüp sömürmediğini ölçen ön-kayıtlı RL deneyi."
+          : "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts when rescored on a 48-cell reference grid.",
+        lang: route.lang,
+        index: true,
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          inLanguage: route.lang,
+          headline,
+          datePublished: "2026-12-07",
+          url: `${SITE_URL}${pathOf(route)}`,
+          author: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: PERSON.name,
+            url: `${SITE_URL}/`,
+          },
+        },
+      };
     }
     case "alias":
       return {
@@ -209,7 +257,7 @@ function metaFor(route: Route): PageMeta {
       return {
         title: "Page not found | Zuhal Karadavut",
         description:
-          "This page does not exist. The home page lists every result with its proof, in English and German.",
+          "This page does not exist. The home page lists every result with its proof, in English, German and Turkish.",
         lang: "en",
         index: false,
         jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Page not found" },
@@ -227,6 +275,15 @@ export function Head({ route }: { route: Route }) {
   const url = `${SITE_URL}${pathOf(route)}`;
   const canonical = meta.canonicalUrl ?? url;
   const isHome = route.page === "home";
+  const isProject = route.page === "project";
+  const isNote = route.page === "note";
+  const alternateLocales: readonly string[] = isHome
+    ? (["en", "de", "tr"] as const)
+        .filter((code) => code !== meta.lang)
+        .map((code) => OG_LOCALE[code])
+    : isProject || isNote
+      ? [meta.lang === "tr" ? OG_LOCALE.en : OG_LOCALE.tr]
+      : [];
   return (
     <>
       <title>{meta.title}</title>
@@ -236,7 +293,22 @@ export function Head({ route }: { route: Route }) {
       {meta.index && <link rel="canonical" href={canonical} />}
       {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
       {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
+      {isHome && <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/`} />}
       {isHome && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
+      {isProject && (
+        <>
+          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/projects/${route.slug}/`} />
+          <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/projects/${route.slug}/`} />
+          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/projects/${route.slug}/`} />
+        </>
+      )}
+      {isNote && (
+        <>
+          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/notes/${route.slug}/`} />
+          <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/notes/${route.slug}/`} />
+          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/notes/${route.slug}/`} />
+        </>
+      )}
       {isHome && (
         <link
           rel="alternate"
@@ -257,7 +329,7 @@ export function Head({ route }: { route: Route }) {
           crossOrigin="anonymous"
         />
       )}
-      {route.page === "project" && (
+      {isProject && (
         <link rel="preload" href={`/thumbs/${route.slug}.webp`} as="image" fetchPriority="high" />
       )}
       <meta property="og:type" content={isHome || route.page === "alias" ? "profile" : "website"} />
@@ -272,10 +344,10 @@ export function Head({ route }: { route: Route }) {
         property="og:image:alt"
         content={`${PERSON.name} (Zuhal Sicim), computer scientist and software engineer, with checkable results`}
       />
-      <meta property="og:locale" content={meta.lang === "de" ? "de_DE" : "en_GB"} />
-      {isHome && (
-        <meta property="og:locale:alternate" content={meta.lang === "de" ? "en_GB" : "de_DE"} />
-      )}
+      <meta property="og:locale" content={OG_LOCALE[meta.lang]} />
+      {alternateLocales.map((locale) => (
+        <meta key={locale} property="og:locale:alternate" content={locale} />
+      ))}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:creator" content="@zuhalsicim" />
       <script

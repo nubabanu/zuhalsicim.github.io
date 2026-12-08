@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
 import { SQL_PRINTED } from "./live.ts";
+import { PROJECT_BODY_TR } from "./projects-tr.ts";
 import { PROJECTS, projectList } from "./projects.ts";
 import { RESULTS } from "./results.ts";
 import type { Claim, Lang, Localized, Sources } from "./types.ts";
@@ -67,20 +68,28 @@ interface Checked {
 }
 
 const claims: Checked[] = [
-  ...projectList.flatMap((project) =>
-    [
+  ...projectList.flatMap((project) => {
+    const tr = PROJECT_BODY_TR[project.slug];
+    return [
       project.summary.en,
       project.summary.de,
+      project.summary.tr,
       project.question,
       project.answer,
       ...project.analysis.map((item) => item.detail),
       ...project.results,
       ...project.limits,
       project.reproduce.note,
-    ].map((claim) => ({ where: project.slug, claim, sources: project.sources })),
-  ),
+      tr.question,
+      tr.answer,
+      ...tr.analysis.map((item) => item.detail),
+      ...tr.results,
+      ...tr.limits,
+      tr.reproduceNote,
+    ].map((claim) => ({ where: project.slug, claim, sources: project.sources }));
+  }),
   ...RESULTS.flatMap((result) =>
-    [result.claim.en, result.claim.de].map((claim) => ({
+    [result.claim.en, result.claim.de, result.claim.tr].map((claim) => ({
       where: result.id,
       claim,
       sources: result.sources,
@@ -141,14 +150,18 @@ describe("every number carries its proof", () => {
   });
 });
 
-describe("the German page states the same numbers as the English page", () => {
+describe("the German and Turkish pages state the same numbers as the English page", () => {
   const pairs: { where: string; text: Localized<Claim> }[] = [
     ...projectList.map((project) => ({ where: project.slug, text: project.summary })),
     ...RESULTS.map((result) => ({ where: result.id, text: result.claim })),
   ];
 
-  it.each(pairs)("$where", ({ text }) => {
+  it.each(pairs)("$where (de)", ({ text }) => {
     expect(figureValues(text.de, "de")).toEqual(figureValues(text.en, "en"));
+  });
+
+  it.each(pairs)("$where (tr)", ({ text }) => {
+    expect(figureValues(text.tr, "tr")).toEqual(figureValues(text.en, "en"));
   });
 });
 

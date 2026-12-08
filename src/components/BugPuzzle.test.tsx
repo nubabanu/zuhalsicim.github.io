@@ -19,4 +19,16 @@ describe("BugPuzzle", () => {
     );
     expect(screen.getByText(/order 3\.05 instead of 4/i)).toBeTruthy();
   });
+
+  it("renders Turkish prompts and feedback when lang is tr", () => {
+    render(<BugPuzzle lang="tr" />);
+
+    fireEvent.click(screen.getByRole("button", { name: /rhs1 = rhs\(v\)/ }));
+    expect(screen.getByText(/Satır 1:/)).toBeTruthy();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ }),
+    );
+    expect(screen.getByText(/4 yerine 3,05/)).toBeTruthy();
+  });
 });

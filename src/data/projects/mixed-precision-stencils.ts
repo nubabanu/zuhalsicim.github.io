@@ -14,11 +14,17 @@ export const mixedPrecisionStencils: Project = {
   hook: {
     en: "On a 288 K background, float32 erased 84.5 % of the updates of a 0.01 K bump. This is a diffusion stencil, not a climate model.",
     de: "Auf einem 288-K-Hintergrund löschte float32 84,5 % der Updates eines 0,01-K-Stoßes. Das ist eine Diffusionsschablone, kein Klimamodell.",
+    tr: "288 K arka plan üzerinde float32, 0,01 K'lik bir artışın güncellemelerinin %84,5'ini sildi. Bu bir iklim modeli değil, difüzyon stencil'i.",
   },
-  badge: { en: "84.5 % erased → fixed", de: "84,5 % gelöscht → behoben" },
+  badge: {
+    en: "84.5 % erased → fixed",
+    de: "84,5 % gelöscht → behoben",
+    tr: "%84,5 silindi → düzeltildi",
+  },
   summary: {
     en: "Where float32 is safe in a climate-model-style stencil: it rounds away {84.5 %|diffusion} of the updates of a small perturbation on {288 K|diffusion}; storing the deviation instead fixes it.",
     de: "Wo float32 in einer Schablone wie im Klimamodell sicher ist: Es rundet {84,5 %|diffusion} der Updates einer kleinen Störung auf {288 K|diffusion} weg; die Abweichung zu speichern behebt das.",
+    tr: "İklim modeli tarzı bir stencil'de float32 nerede güvenli: {288 K|diffusion} üzerindeki küçük bir sapmanın güncellemelerinin {%84,5'ini|diffusion} sıfıra yuvarlıyor; bunun yerine sapmayı saklamak sorunu çözüyor.",
   },
   question:
     "In a climate-model-style stencil, where is float32 safe, where does it break, and which mixed-precision fix restores the float64 answer, measured rather than assumed?",
@@ -76,14 +82,20 @@ export const mixedPrecisionStencils: Project = {
     title: {
       en: "Rounding error after the last step, as a multiple of the discretisation error",
       de: "Rundungsfehler nach dem letzten Schritt, als Vielfaches des Diskretisierungsfehlers",
+      tr: "Son adımdan sonraki yuvarlama hatası, ayrıklaştırma hatasının katı olarak",
     },
-    unit: { en: "times the discretisation error", de: "mal Diskretisierungsfehler" },
+    unit: {
+      en: "times the discretisation error",
+      de: "mal Diskretisierungsfehler",
+      tr: "ayrıklaştırma hatası katı",
+    },
     scale: "log",
     reference: {
       value: 1,
       label: {
         en: "as large as the discretisation error",
         de: "so groß wie der Diskretisierungsfehler",
+        tr: "ayrıklaştırma hatası kadar büyük",
       },
     },
     data: [

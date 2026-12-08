@@ -13,7 +13,8 @@ function hydrateIslands(): void {
     const name = element.dataset.island ?? "";
     if (!isIslandName(name)) throw new Error(`Unknown island "${name}"`);
     const Component = ISLANDS[name];
-    const lang = element.dataset.lang === "de" ? "de" : "en";
+    const rawLang = element.dataset.lang;
+    const lang = rawLang === "de" || rawLang === "tr" ? rawLang : "en";
     hydrateRoot(
       element,
       <StrictMode>

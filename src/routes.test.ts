@@ -13,7 +13,22 @@ describe("resolve", () => {
 
   it("accepts a path without its trailing slash", () => {
     expect(resolve("/de")).toEqual({ page: "home", lang: "de" });
-    expect(resolve("/projects/tenant-guard")).toEqual({ page: "project", slug: "tenant-guard" });
+    expect(resolve("/tr")).toEqual({ page: "home", lang: "tr" });
+    expect(resolve("/projects/tenant-guard")).toEqual({
+      page: "project",
+      slug: "tenant-guard",
+      lang: "en",
+    });
+    expect(resolve("/tr/projects/tenant-guard")).toEqual({
+      page: "project",
+      slug: "tenant-guard",
+      lang: "tr",
+    });
+    expect(resolve("/tr/notes/silent-numerical-bugs")).toEqual({
+      page: "note",
+      slug: "silent-numerical-bugs",
+      lang: "tr",
+    });
     expect(resolve("/zuhalkaradavut")).toEqual({ page: "alias", slug: "zuhalkaradavut" });
     expect(resolve("/zuhalsicim")).toEqual({ page: "alias", slug: "zuhalsicim" });
     expect(resolve("/zuhalsicimkaradavut")).toEqual({

@@ -14,11 +14,13 @@ export const differentiableOptics: Project = {
   hook: {
     en: "Sculpting a laser beam by letting gradients flow straight through wave optics.",
     de: "Laserlicht formen, indem Gradienten direkt durch die Wellenoptik fließen.",
+    tr: "Gradyanları doğrudan dalga optiğinden geçirerek lazer ışını şekillendirme.",
   },
-  badge: { en: "8.43e-16 exact", de: "8,43e-16 exakt" },
+  badge: { en: "8.43e-16 exact", de: "8,43e-16 exakt", tr: "8,43e-16 kesin" },
   summary: {
     en: "Wave propagation in JAX that matches the exact Gaussian beam to {8.43e-16|verification} in float64, then designs phase masks by gradient.",
     de: "Wellenausbreitung in JAX, die den exakten Gauß-Strahl in float64 auf {8,43e-16|verification} trifft und dann Phasenmasken per Gradient entwirft.",
+    tr: "JAX içinde float64'te tam Gauss ışınıyla {8,43e-16|verification} hassasiyetinde örtüşen dalga yayılımı, ardından gradyanla faz maskesi tasarımı.",
   },
   question:
     "Can I write a wave-optics simulator in JAX that is right to round-off, and is its gradient worth having?",
@@ -76,8 +78,9 @@ export const differentiableOptics: Project = {
     title: {
       en: "Top-hat design: RMS error inside the target, median over the starts",
       de: "Top-Hat-Entwurf: RMS-Fehler im Zielbereich, Median über die Starts",
+      tr: "Top-hat tasarımı: hedef içindeki RMS hatası, başlangıçların medyanı",
     },
-    unit: { en: "RMS error", de: "RMS-Fehler" },
+    unit: { en: "RMS error", de: "RMS-Fehler", tr: "RMS hatası" },
     scale: "linear",
     data: [
       { name: "jax.grad (Adam)", value: 0.0735, label: "0.0735", source: "design" },

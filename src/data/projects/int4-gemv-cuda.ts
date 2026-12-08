@@ -14,11 +14,13 @@ export const int4GemvCuda: Project = {
   hook: {
     en: "Unpacking 4-bit weights inside GPU registers runs 3.57× faster than fp16 cuBLAS.",
     de: "4-Bit-Gewichte direkt in GPU-Registern entpacken läuft 3,57-mal schneller als fp16-cuBLAS.",
+    tr: "4-bit ağırlıkları GPU yazmaçlarında açmak fp16 cuBLAS'tan 3,57 kat daha hızlı çalışıyor.",
   },
-  badge: { en: "3.57× faster", de: "3,57× schneller" },
+  badge: { en: "3.57× faster", de: "3,57× schneller", tr: "3,57× daha hızlı" },
   summary: {
     en: "Hand-written CUDA 4-bit GEMV kernel for single-token decode: {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS on RTX PRO 6000 Blackwell, matching PyTorch tinygemm with {10 times|blackwell} lower numerical error.",
     de: "Handgeschriebener CUDA-4-Bit-GEMV-Kernel für Einzel-Token-Decode: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS auf RTX PRO 6000 Blackwell, auf Augenhöhe mit PyTorch tinygemm bei {10-mal|blackwell} kleinerem Rechenfehler.",
+    tr: "Tek token decode için elle yazılmış CUDA 4-bit GEMV kerneli: RTX PRO 6000 Blackwell üzerinde fp16 cuBLAS'tan {2,91 ile 3,57 kat|blackwell} daha hızlı, PyTorch tinygemm hızında ve {10 kat|blackwell} daha düşük nümerik hatayla.",
   },
   question:
     "Single-token LLM decode reads every layer weight once for a single multiply-add, making it memory-bandwidth bound: how close to the DRAM ceiling can a custom CUDA 4-bit weight-only GEMV kernel get across Turing, Ampere and Blackwell GPUs?",
@@ -86,18 +88,27 @@ export const int4GemvCuda: Project = {
     title: {
       en: "Achieved DRAM bandwidth at batch 1 on 8192 × 8192, RTX PRO 6000 Blackwell",
       de: "Erreichte DRAM-Bandbreite bei Batch 1 auf 8192 × 8192, RTX PRO 6000 Blackwell",
+      tr: "RTX PRO 6000 Blackwell üzerinde 8192 × 8192 ve batch 1 için ulaşılan DRAM bant genişliği",
     },
-    unit: { en: "GB/s", de: "GB/s" },
+    unit: { en: "GB/s", de: "GB/s", tr: "GB/s" },
     scale: "linear",
     data: [
       {
-        name: { en: "4-bit naive (dequant + cuBLAS)", de: "4-Bit naiv (Dequant + cuBLAS)" },
+        name: {
+          en: "4-bit naive (dequant + cuBLAS)",
+          de: "4-Bit naiv (Dequant + cuBLAS)",
+          tr: "4-bit saf (dequant + cuBLAS)",
+        },
         value: 215,
         label: "215",
         source: "blackwell",
       },
       {
-        name: { en: "4-bit fused (this repo, 3.57x fp16)", de: "4-Bit fusioniert (3,57x fp16)" },
+        name: {
+          en: "4-bit fused (this repo, 3.57x fp16)",
+          de: "4-Bit fusioniert (3,57x fp16)",
+          tr: "4-bit birleştirilmiş (3,57x fp16)",
+        },
         value: 1289,
         label: "1,289",
         source: "blackwell",
@@ -115,7 +126,11 @@ export const int4GemvCuda: Project = {
         source: "blackwell",
       },
       {
-        name: { en: "plain read kernel (ceiling)", de: "reiner Lese-Kernel (Obergrenze)" },
+        name: {
+          en: "plain read kernel (ceiling)",
+          de: "reiner Lese-Kernel (Obergrenze)",
+          tr: "saf okuma kerneli (tavan)",
+        },
         value: 1530,
         label: "1,530",
         source: "blackwell",

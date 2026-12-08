@@ -14,11 +14,17 @@ export const gpuFleetScheduling: Project = {
   hook: {
     en: "Benchmark speeds show a 53 % scheduling gain. The 6.7 % figure is a sensitivity case, not the Alibaba trace.",
     de: "Benchmark-Geschwindigkeiten zeigen 53 % Scheduling-Gewinn. Die 6,7 % sind ein Sensitivitätsfall, nicht der Alibaba-Trace.",
+    tr: "Benchmark hızları %53 scheduling kazancı gösteriyor. %6,7 değeri Alibaba trace'i değil, bir duyarlılık senaryosu.",
   },
-  badge: { en: "53 % benchmark, 6.7 % scaled", de: "53 % Benchmark, 6,7 % skaliert" },
+  badge: {
+    en: "53 % benchmark, 6.7 % scaled",
+    de: "53 % Benchmark, 6,7 % skaliert",
+    tr: "%53 benchmark, %6,7 ölçekli",
+  },
   summary: {
     en: "Replaying Alibaba's GPU cluster trace in a simulator first checked against queueing theory: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} at benchmark GPU speeds, and by {6.7 %|sensitivity} when every benchmark speed gap is raised to the power {0.1|sensitivity}. That power is still slightly above the fit to the trace's own repeated jobs ({-0.12|calibration}).",
     de: "Replay des GPU-Cluster-Traces von Alibaba in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit bei Benchmark-Geschwindigkeiten um {53 %|main} und um {6,7 %|sensitivity}, wenn jeder Benchmark-Abstand in die Potenz {0,1|sensitivity} gehoben wird. Diese Potenz liegt noch leicht über dem Fit an die wiederholten Jobs des Traces ({-0,12|calibration}).",
+    tr: "Alibaba'nın GPU cluster trace'ini önce kuyruk teorisine karşı doğrulanan bir simülatörde tekrar oynatma: GPU tipini bilen scheduler, benchmark hızlarında ortalama bitiş süresini {%53|main}, her benchmark hız farkı {0,1|sensitivity} üssüne yükseltildiğinde ise {%6,7|sensitivity} kısaltıyor. Bu üs, trace'in kendi tekrarlanan işlerine uydurulan değerin ({-0,12|calibration}) hâlâ biraz üzerinde.",
   },
   question:
     "On a fleet that mixes old and new GPUs, how much sooner do jobs finish when the scheduler knows which job runs best on which GPU type?",
@@ -82,30 +88,35 @@ export const gpuFleetScheduling: Project = {
     title: {
       en: "Gain of the type-aware scheduler as the speed gaps are scaled",
       de: "Gewinn des typbewussten Schedulers, wenn die Geschwindigkeitsunterschiede skaliert werden",
+      tr: "Hız farkları ölçeklendikçe tip duyarlı scheduler kazancı",
     },
-    unit: { en: "% shorter mean completion time", de: "% kürzere mittlere Durchlaufzeit" },
+    unit: {
+      en: "% shorter mean completion time",
+      de: "% kürzere mittlere Durchlaufzeit",
+      tr: "% daha kısa ortalama bitiş süresi",
+    },
     scale: "linear",
     data: [
       {
-        name: { en: "no speed gaps", de: "keine Unterschiede" },
+        name: { en: "no speed gaps", de: "keine Unterschiede", tr: "hız farkı yok" },
         value: 0,
         label: "0 %",
         source: "sensitivity",
       },
       {
-        name: { en: "gaps halved", de: "Unterschiede halbiert" },
+        name: { en: "gaps halved", de: "Unterschiede halbiert", tr: "farklar yarıya inince" },
         value: 30.5,
         label: "30.5 %",
         source: "sensitivity",
       },
       {
-        name: { en: "gaps as assumed", de: "wie angenommen" },
+        name: { en: "gaps as assumed", de: "wie angenommen", tr: "varsayıldığı gibi" },
         value: 52.9,
         label: "52.9 %",
         source: "sensitivity",
       },
       {
-        name: { en: "gaps squared", de: "Unterschiede quadriert" },
+        name: { en: "gaps squared", de: "Unterschiede quadriert", tr: "farkların karesi" },
         value: 80.9,
         label: "80.9 %",
         source: "sensitivity",

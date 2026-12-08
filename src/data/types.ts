@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Zuhal Karadavut
 
-export type Lang = "en" | "de";
+export type Lang = "en" | "de" | "tr";
 
 export type Localized<T> = Readonly<Record<Lang, T>>;
 

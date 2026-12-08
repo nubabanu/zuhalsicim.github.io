@@ -62,7 +62,7 @@ for (const file of pages) {
   const csp = html.indexOf('http-equiv="Content-Security-Policy"');
   expect(csp > 0 && csp < html.indexOf("<title>"), "the CSP meta tag comes before anything else");
   expect(html.includes('<meta name="referrer"'), "has a referrer policy");
-  expect(/<html lang="(en|de)">/.test(html), "declares its language");
+  expect(/<html lang="(en|de|tr)">/.test(html), "declares its language");
   expect(/<title>[^<]{10,}<\/title>/.test(html), "has a title");
   expect(/<meta name="description" content="[^"]{50,}"/.test(html), "has a description");
   expect(!/\sstyle="/.test(html), "no inline style attributes (the CSP blocks them)");

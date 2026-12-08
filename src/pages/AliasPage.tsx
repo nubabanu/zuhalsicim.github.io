@@ -12,7 +12,7 @@ import type { AliasSlug } from "../routes.ts";
 export function AliasPage({ slug }: { slug: AliasSlug }) {
   const t = STRINGS.en;
   return (
-    <Layout lang="en" otherLanguage={{ href: "/de/", lang: "de" }}>
+    <Layout lang="en" languages={{ en: "/", de: "/de/", tr: "/tr/" }}>
       <section className="intro" aria-labelledby="name">
         <div className="intro-head">
           <p className="kicker">@{slug}</p>
@@ -34,6 +34,11 @@ export function AliasPage({ slug }: { slug: AliasSlug }) {
           <li>
             <a href="/de/" hrefLang="de" lang="de">
               {t.germanPortfolio}
+            </a>
+          </li>
+          <li>
+            <a href="/tr/" hrefLang="tr" lang="tr">
+              {t.turkishPortfolio}
             </a>
           </li>
           <li>

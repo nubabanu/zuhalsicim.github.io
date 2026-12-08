@@ -14,11 +14,13 @@ export const tenantGuard: Project = {
   hook: {
     en: "I attacked my own API 252 times. With ORM filters alone, buggy endpoints leaked 108 times; PostgreSQL RLS leaked zero.",
     de: "Ich griff meine eigene API 252-mal an. Mit ORM-Filtern allein ließen fehlerhafte Endpunkte 108 durch, PostgreSQL RLS null.",
+    tr: "Kendi API'ma 252 kez saldırdım. Yalnızca ORM filtreleriyle hatalı uç noktalar 108 kez sızdırdı; PostgreSQL RLS sıfır.",
   },
-  badge: { en: "108 leaks → 0", de: "108 Lecks → 0" },
+  badge: { en: "108 leaks → 0", de: "108 Lecks → 0", tr: "108 sızıntı → 0" },
   summary: {
     en: "Multi-tenancy and OIDC auth for FastAPI. With PostgreSQL row-level security, {0 of 252|isolation} cross-tenant attempts got through.",
     de: "Mandantentrennung und OIDC-Authentifizierung für FastAPI. Mit Row-Level Security in PostgreSQL kamen {0 von 252|isolation} mandantenübergreifenden Versuchen durch.",
+    tr: "FastAPI için çok kiracılı mimari ve OIDC kimlik doğrulama. PostgreSQL row-level security ile {252 kiracılar arası denemeden 0'ı|isolation} geçti.",
   },
   question:
     "Can one tenant of a multi-tenant API read or change another tenant's data, even through an endpoint that forgets the tenant filter?",
@@ -78,8 +80,9 @@ export const tenantGuard: Project = {
     title: {
       en: "Cross-tenant attempts that got through",
       de: "Mandantenübergreifende Versuche, die durchkamen",
+      tr: "Sızabilen kiracılar arası denemeler",
     },
-    unit: { en: "attempts", de: "Versuche" },
+    unit: { en: "attempts", de: "Versuche", tr: "deneme" },
     scale: "linear",
     data: [
       { name: "filter + RLS", value: 0, label: "0", source: "isolation" },

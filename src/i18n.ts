@@ -21,6 +21,7 @@ const en = {
   handlesLabel: "Handles",
   fullPortfolio: "Read full portfolio (English)",
   germanPortfolio: "Vollständiges Portfolio (Deutsch)",
+  turkishPortfolio: "Tam portfolyo (Türkçe)",
   projectPage: "Project page",
   projects: "Projects",
   areaLlm: "Database security, grounded AI and inference systems",
@@ -57,7 +58,6 @@ const en = {
   groupProjects: "Projects",
   groupActions: "Actions",
   groupProfiles: "Profiles",
-  otherLanguage: "Deutsche Version",
   themeTo: "Theme",
   heroCaption:
     "The damped wave equation, solved live with a leapfrog scheme. Move the pointer over it to disturb the field.",
@@ -95,6 +95,7 @@ const de: Strings = {
   handlesLabel: "Handles",
   fullPortfolio: "Read full portfolio (English)",
   germanPortfolio: "Vollständiges Portfolio (Deutsch)",
+  turkishPortfolio: "Tam portfolyo (Türkçe)",
   projectPage: "Projektseite (englisch)",
   projects: "Projekte",
   areaLlm: "Datenbanksicherheit, fundierte KI und Inferenzsysteme",
@@ -131,7 +132,6 @@ const de: Strings = {
   groupProjects: "Projekte",
   groupActions: "Aktionen",
   groupProfiles: "Profile",
-  otherLanguage: "English version",
   themeTo: "Farbschema",
   heroCaption:
     "Die gedämpfte Wellengleichung, live gelöst mit einem Leapfrog-Verfahren. Mit dem Zeiger lässt sich das Feld anstoßen.",
@@ -149,11 +149,89 @@ const de: Strings = {
   correct: "Richtig",
 };
 
-export const STRINGS: Readonly<Record<Lang, Strings>> = { en, de };
+const tr: Strings = {
+  skip: "İçeriğe geç",
+  home: "Ana sayfa",
+  menuOpen: "Gezinme menüsünü aç",
+  menuClose: "Gezinme menüsünü kapat",
+  menuLabel: "Gezinme",
+  menuNav: "Sayfa bölümleri",
+  demosNav: "Canlı demolar",
+  openSourceNav: "Açık kaynak",
+  educationNav: "Eğitim",
+  rule30Nav: "Kural 30",
+  summary: "Kısa özet",
+  demosShort: "6 canlı HF demosu",
+  portraitAlt: "Zuhal Karadavut'un portresi",
+  proofStripLabel: "Doğrulanmış çalışmalar",
+  handlesLabel: "Kullanıcı adları",
+  fullPortfolio: "Read full portfolio (English)",
+  germanPortfolio: "Vollständiges Portfolio (Deutsch)",
+  turkishPortfolio: "Tam portfolyo (Türkçe)",
+  projectPage: "Proje sayfası",
+  projects: "Projeler",
+  areaLlm: "Veritabanı güvenliği, doğrulanabilir AI ve inference sistemleri",
+  areaScience: "Simülasyon, nümerik hesaplama ve sistemler",
+  readProject: "Vaka analizini oku",
+  code: "Kod",
+  demos: "Hugging Face canlı demoları",
+  article: "Yazılar",
+  openSource: "Açık kaynak katkıları",
+  checkedOn: "Kontrol tarihi:",
+  merged: "Merge edildi",
+  open: "Açık",
+  pullRequest: "Pull request",
+  whatItDoes: "Ne değiştiriyor",
+  state: "Durum",
+  work: "Production deneyimi",
+  moreRepos: "Diğer repolar",
+  education: "Eğitim, başarılar ve diller",
+  cvPdf: "CV (PDF)",
+  updated: "Güncellendi:",
+  siteSource: "Bu sitenin kaynak kodu",
+  language: "Dil",
+  theme: "Tema",
+  themeSystem: "Sistem",
+  themeLight: "Açık",
+  themeDark: "Koyu",
+  palette: "Hızlı geçiş",
+  paletteLabel: "Bir bölüme, projeye, profile veya işleme git",
+  paletteEmpty: "Eşleşen sonuç yok.",
+  copyEmail: "E-posta adresini kopyala",
+  copied: "E-posta adresi kopyalandı",
+  copyFailed: "Kopyalama burada engellenmiş. Adres:",
+  groupSections: "Bölümler",
+  groupProjects: "Projeler",
+  groupActions: "İşlemler",
+  groupProfiles: "Profiller",
+  themeTo: "Tema",
+  heroCaption:
+    "Sönümlü dalga denklemi, leapfrog şemasıyla canlı olarak çözülüyor. Alanı bozmak için imleci üzerinde gezdirin.",
+  heroAlt: "Birkaç noktadan yayılan bir dalga alanının eşyükselti çizgileri.",
+  automatonAlt:
+    "Tek bir hücreden büyüyen Kural 30, zaman sağa doğru akıyor: mavi geçişli bir zeminde açık renkli hücrelerden oluşan bir kama, üst kenarı çizgili, altı düzensiz ve farklı boyutlarda boş üçgenlerle dolu.",
+  automatonCaption: "Kural 30",
+  automatonCaptionMore: ", tek hücreden büyüyen",
+  liveTitle: "Her precision seviyesindeki doğru cevaplar",
+  liveChecking: "Bu sayılar sonuç API'si ile karşılaştırılıyor.",
+  liveSame: "Sonuç API'si bu sayfadaki sayılarla aynı değerleri veriyor.",
+  liveDiffers: "Sonuç API'si şu precision seviyeleri için farklı sayılar veriyor:",
+  liveFallback: "Sonuç API'sinden kullanılabilir yanıt alınamadı; bunlar depodaki kayıtlı sayılar.",
+  precision: "Precision",
+  correct: "Doğru",
+};
+
+export const STRINGS: Readonly<Record<Lang, Strings>> = { en, de, tr };
+
+const LOCALE: Readonly<Record<Lang, string>> = {
+  en: "en-GB",
+  de: "de-DE",
+  tr: "tr-TR",
+};
 
 /** Dates as each language writes them, fixed to UTC so the build machine's zone does not matter. */
 export function formatDate(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
+  return new Intl.DateTimeFormat(LOCALE[lang], {
     day: "numeric",
     month: "long",
     year: "numeric",

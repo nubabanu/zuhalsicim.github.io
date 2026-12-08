@@ -29,11 +29,13 @@ export const sqlUnderCompression: Project = {
   hook: {
     en: "Shrinking an SQL model to 4-bit drops accuracy and surprisingly uses more RAM than 5-bit.",
     de: "4-Bit-Quantisierung kostet SQL-Antworten und braucht überraschend mehr RAM als 5 Bit.",
+    tr: "Bir SQL modelini 4-bit'e küçültmek doğruluğu düşürüyor ve şaşırtıcı biçimde 5-bit'ten fazla RAM kullanıyor.",
   },
-  badge: { en: "q4 > q5 RAM", de: "q4 > q5 RAM" },
+  badge: { en: "q4 > q5 RAM", de: "q4 > q5 RAM", tr: "q4 > q5 RAM" },
   summary: {
     en: "One small code model at four llama.cpp precisions on {1,034|full} Spider questions. 4-bit costs {3.2 points|accuracyRun}; 8-bit costs nothing this run can see.",
     de: "Ein kleines Code-Modell in vier llama.cpp-Präzisionen auf {1.034|full} Spider-Fragen. 4-Bit kostet {3,2 Punkte|accuracyRun}, 8-Bit nichts, was dieser Lauf sehen kann.",
+    tr: "{1.034|full} Spider sorusunda dört llama.cpp precision seviyesinde küçük bir kod modeli. 4-bit {3,2 puan|accuracyRun} kaybettiriyor; 8-bit bu koşunun görebileceği bir kayıp oluşturmuyor.",
   },
   question:
     "When a small open code model is quantized for llama.cpp, how many correct SQL answers does it lose, and what does it save in file size, memory and speed?",
@@ -87,9 +89,14 @@ export const sqlUnderCompression: Project = {
     title: {
       en: "Questions lost and gained against f16",
       de: "Verlorene und gewonnene Fragen gegenüber f16",
+      tr: "f16'ya karşı kaybedilen ve kazanılan sorular",
     },
-    unit: { en: "questions", de: "Fragen" },
-    legend: { en: ["lost", "gained"], de: ["verloren", "gewonnen"] },
+    unit: { en: "questions", de: "Fragen", tr: "soru" },
+    legend: {
+      en: ["lost", "gained"],
+      de: ["verloren", "gewonnen"],
+      tr: ["kaybedilen", "kazanılan"],
+    },
     data: [
       { name: "q8_0", left: 6, right: 5, source: "q8Full" },
       { name: "q5_k_m", left: 14, right: 20, source: "q5Full" },

@@ -24,7 +24,8 @@ function go(href: string): () => void {
 
 function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
   const t = STRINGS[lang];
-  const home = lang === "de" ? "/de/" : "/";
+  const home = lang === "en" ? "/" : `/${lang}/`;
+  const projectPrefix = lang === "tr" ? "/tr/projects" : "/projects";
   const sections = [
     ["summary", t.summary],
     ["projects", t.projects],
@@ -33,6 +34,15 @@ function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
     ["education", t.education],
   ] as const;
   const themeLabel = { system: t.themeSystem, light: t.themeLight, dark: t.themeDark };
+  const langTargets: readonly {
+    readonly code: Lang;
+    readonly label: string;
+    readonly href: string;
+  }[] = [
+    { code: "en", label: "English", href: "/" },
+    { code: "de", label: "Deutsch", href: "/de/" },
+    { code: "tr", label: "Türkçe", href: "/tr/" },
+  ];
   return [
     ...sections.map(([id, label]) => ({
       id: `section-${id}`,
@@ -45,21 +55,23 @@ function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
       id: `project-${slug}`,
       group: t.groupProjects,
       label: slug,
-      keywords: "project projekt",
-      run: go(`/projects/${slug}/`),
+      keywords: "project projekt proje",
+      run: go(`${projectPrefix}/${slug}/`),
     })),
-    {
-      id: "language",
-      group: t.groupActions,
-      label: t.otherLanguage,
-      keywords: "language sprache deutsch english",
-      run: go(lang === "de" ? "/" : "/de/"),
-    },
+    ...langTargets
+      .filter((target) => target.code !== lang)
+      .map((target) => ({
+        id: `language-${target.code}`,
+        group: t.groupActions,
+        label: `${t.language}: ${target.label}`,
+        keywords: "language sprache dil deutsch english türkçe turkce",
+        run: go(target.href),
+      })),
     ...THEME_CHOICES.map((choice) => ({
       id: `theme-${choice}`,
       group: t.groupActions,
       label: `${t.themeTo}: ${themeLabel[choice]}`,
-      keywords: "theme dark light farbschema hell dunkel",
+      keywords: "theme dark light farbschema hell dunkel tema açık koyu",
       run: () => {
         setTheme(choice);
       },
@@ -68,7 +80,7 @@ function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
       id: "copy-email",
       group: t.groupActions,
       label: t.copyEmail,
-      keywords: "mail e-mail contact kontakt",
+      keywords: "mail e-mail contact kontakt e-posta iletişim",
       run: () => {
         navigator.clipboard.writeText(PERSON.email).then(
           () => {
@@ -84,7 +96,7 @@ function itemsFor(lang: Lang, onStatus: (status: string) => void): Item[] {
       id: "cv",
       group: t.groupActions,
       label: t.cvPdf,
-      keywords: "cv resume lebenslauf pdf",
+      keywords: "cv resume lebenslauf özgeçmiş pdf",
       run: go(cvFor(lang)),
     },
     ...PROFILES.map((profile) => ({

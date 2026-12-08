@@ -3,19 +3,23 @@
 
 import { expect, test } from "./api.ts";
 
-test("the language switch goes to German and back", async ({ page }) => {
+test("the language switch goes to German, Turkish, and back", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Deutsch" }).click();
   await expect(page).toHaveURL(/\/de\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
   await expect(page.getByRole("heading", { name: "Projekte" })).toBeVisible();
+  await page.getByRole("link", { name: "Türkçe" }).click();
+  await expect(page).toHaveURL(/\/tr\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await expect(page.getByRole("heading", { name: "Projeler" })).toBeVisible();
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("hreflang links point both ways", async ({ page }) => {
-  for (const path of ["/", "/de/"]) {
+test("hreflang links point all three ways", async ({ page }) => {
+  for (const path of ["/", "/de/", "/tr/"]) {
     await page.goto(path);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
       "href",
@@ -25,7 +29,27 @@ test("hreflang links point both ways", async ({ page }) => {
       "href",
       "https://zuhalsicimkaradavut.com/de/",
     );
+    await expect(page.locator('link[rel="alternate"][hreflang="tr"]')).toHaveAttribute(
+      "href",
+      "https://zuhalsicimkaradavut.com/tr/",
+    );
   }
+});
+
+test("Turkish project and note pages switch cleanly with English counterparts", async ({
+  page,
+}) => {
+  await page.goto("/tr/projects/cooling-surrogate/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await expect(page.getByRole("heading", { name: "Yanıt", level: 2 })).toBeVisible();
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/projects\/cooling-surrogate\/$/);
+  await page.getByRole("link", { name: "Türkçe" }).click();
+  await expect(page).toHaveURL(/\/tr\/projects\/cooling-surrogate\/$/);
+
+  await page.goto("/tr/notes/silent-numerical-bugs/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await expect(page.getByRole("heading", { name: "Sessiz hatayı bul", level: 2 })).toBeVisible();
 });
 
 test("a project page answers its question with proof and how to reproduce it", async ({ page }) => {

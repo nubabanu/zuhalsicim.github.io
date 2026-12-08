@@ -56,6 +56,17 @@ main .hero {
 
 .tools {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lang-current {
+  color: var(--ink);
+}
+
+.lang-sep {
+  color: var(--ink-2);
 }
 
 .footer {

@@ -4,7 +4,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./api.ts";
 
-const PAGES = ["/", "/de/", "/projects/sql-under-compression/", "/no-such-page"];
+const PAGES = [
+  "/",
+  "/de/",
+  "/tr/",
+  "/projects/sql-under-compression/",
+  "/tr/projects/sql-under-compression/",
+  "/no-such-page",
+];
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of PAGES) {

@@ -23,10 +23,12 @@ describe("archive DOIs", () => {
   it.each(projectList)(
     "$slug: listed with the proof and named in the JSON-LD, if it has one",
     ({ slug, doi }) => {
-      const page = renderToStaticMarkup(<ProjectPage slug={slug} />);
+      const page = renderToStaticMarkup(<ProjectPage slug={slug} lang="en" />);
       const sources = /<ul class="sources">(.*?)<\/ul>/s.exec(page)?.[1];
       if (sources === undefined) throw new Error("the page has no proof list");
-      const ld = jsonLdOf(renderToStaticMarkup(<Head route={{ page: "project", slug }} />));
+      const ld = jsonLdOf(
+        renderToStaticMarkup(<Head route={{ page: "project", slug, lang: "en" }} />),
+      );
       if (doi === undefined) {
         expect(sources).not.toContain("doi.org");
         expect(ld).not.toHaveProperty("identifier");

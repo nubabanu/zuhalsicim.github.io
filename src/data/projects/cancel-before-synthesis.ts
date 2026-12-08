@@ -14,11 +14,13 @@ export const cancelBeforeSynthesis: Project = {
   hook: {
     en: "Qiskit shatters cancelling quantum gates before noticing they undo each other.",
     de: "Qiskit zerlegt sich aufhebende Quantengatter, bevor es merkt, dass sie sich auslöschen.",
+    tr: "Qiskit birbirini götüren kuantum kapılarını, birbirini sildiğini fark etmeden parçalıyor.",
   },
-  badge: { en: "0.07 % on MQT Bench", de: "0,07 % auf MQT Bench" },
+  badge: { en: "0.07 % on MQT Bench", de: "0,07 % auf MQT Bench", tr: "MQT Bench'te %0,07" },
   summary: {
     en: "An exact Qiskit cancellation pass before multi-controlled gates are split: on {209|mqt} MQT Bench circuits it changes almost nothing ({0.07 %|mqt}), while on lowered compute-use-uncompute conditionals it cuts two-qubit gates by up to {62.7 %|lowered}.",
     de: "Ein exakter Qiskit-Pass vor dem Zerlegen mehrfach gesteuerter Gatter: Auf {209|mqt} MQT-Bench-Schaltungen ändert er fast nichts ({0,07 %|mqt}), bei einzeln gelowerten Compute-Use-Uncompute-Bedingungen spart er bis zu {62,7 %|lowered} Zwei-Qubit-Gatter.",
+    tr: "Çok kontrollü kapılar bölünmeden önce çalışan kesin bir Qiskit sadeleştirme geçişi: {209|mqt} MQT Bench devresinde neredeyse hiçbir şeyi değiştirmiyor ({%0,07|mqt}), ama indirgenmiş compute-use-uncompute koşullularında iki kübitlik kapıları {%62,7|lowered} oranına kadar azaltıyor.",
   },
   question:
     "Does an exact cancellation pass save two-qubit gates when it runs before Qiskit splits multi-controlled gates?",
@@ -80,36 +82,61 @@ export const cancelBeforeSynthesis: Project = {
     title: {
       en: "Two-qubit gates saved against the best of four stock Qiskit pipelines",
       de: "Eingesparte Zwei-Qubit-Gatter gegenüber der besten von vier unveränderten Qiskit-Pipelines",
+      tr: "Dört standart Qiskit pipeline'ının en iyisine göre tasarruf edilen iki kübitlik kapılar",
     },
-    unit: { en: "% fewer two-qubit gates", de: "% weniger Zwei-Qubit-Gatter" },
+    unit: {
+      en: "% fewer two-qubit gates",
+      de: "% weniger Zwei-Qubit-Gatter",
+      tr: "% daha az iki kübitlik kapı",
+    },
     scale: "linear",
     data: [
       {
-        name: { en: "fibonacci-repeated, 10 qubits", de: "fibonacci-repeated, 10 Qubits" },
+        name: {
+          en: "fibonacci-repeated, 10 qubits",
+          de: "fibonacci-repeated, 10 Qubits",
+          tr: "fibonacci-repeated, 10 kübit",
+        },
         value: 61.7,
         label: "61.7 %",
         source: "lowered",
       },
       {
-        name: { en: "cantor-repeated, 10 qubits", de: "cantor-repeated, 10 Qubits" },
+        name: {
+          en: "cantor-repeated, 10 qubits",
+          de: "cantor-repeated, 10 Qubits",
+          tr: "cantor-repeated, 10 kübit",
+        },
         value: 60.6,
         label: "60.6 %",
         source: "lowered",
       },
       {
-        name: { en: "cantor-repeated, 8 qubits", de: "cantor-repeated, 8 Qubits" },
+        name: {
+          en: "cantor-repeated, 8 qubits",
+          de: "cantor-repeated, 8 Qubits",
+          tr: "cantor-repeated, 8 kübit",
+        },
         value: 0,
         label: "0 %",
         source: "lowered",
       },
       {
-        name: { en: "alternating, 10 qubits", de: "alternating, 10 Qubits" },
+        name: {
+          en: "alternating, 10 qubits",
+          de: "alternating, 10 Qubits",
+          tr: "alternating, 10 kübit",
+        },
         value: 0,
         label: "0 %",
         source: "lowered",
       },
       {
-        name: { en: "MQT Bench, all 209 circuits", de: "MQT Bench, alle 209 Schaltungen" },
+        name: {
+          en: "MQT Bench, all 209 circuits",
+          de: "MQT Bench, alle 209 Schaltungen",
+          tr: "MQT Bench, tüm 209 devre",
+        },
         value: 0.07,
         label: "0.07 %",
         source: "mqt",

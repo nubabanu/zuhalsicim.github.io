@@ -18,7 +18,8 @@ function easeOutCubic(t: number): number {
  */
 export function enhanceFigures(): void {
   if (prefersReducedMotion()) return;
-  const lang = document.documentElement.lang === "de" ? "de" : "en";
+  const docLang = document.documentElement.lang;
+  const lang = docLang === "de" || docLang === "tr" ? docLang : "en";
   // Every layout read comes before the first write, so the browser lays out the page once.
   const counted = [...document.querySelectorAll<HTMLElement>(".fig")].filter(
     (figure) =>

@@ -48,6 +48,18 @@ describe("SidebarDrawer", () => {
     );
   });
 
+  it("renders Turkish labels and links to /tr/ anchors and English CV PDF", () => {
+    const onClose = vi.fn<() => void>();
+    render(<SidebarDrawer lang="tr" onClose={onClose} />);
+    expect(screen.getByRole("link", { name: "Ana sayfa" }).getAttribute("href")).toBe("/tr/");
+    expect(screen.getByRole("link", { name: "Projeler" }).getAttribute("href")).toBe(
+      "/tr/#projects",
+    );
+    expect(screen.getByRole("link", { name: "CV (PDF)" }).getAttribute("href")).toBe(
+      "/Zuhal_Karadavut_CV.pdf",
+    );
+  });
+
   it("highlights Projects when opened on a project page", () => {
     window.history.replaceState(null, "", "/projects/cooling-surrogate/");
     const onClose = vi.fn<() => void>();

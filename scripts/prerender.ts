@@ -18,6 +18,13 @@ const PRELOADED_FONTS = [
   /^ibm-plex-mono-latin-400-normal-.*\.woff2$/,
 ];
 
+/** Extra latin-ext subsets preloaded only on Turkish pages (EN/DE pages never download them). */
+const PRELOADED_FONTS_TR = [
+  /^source-serif-4-latin-ext-400-normal-.*\.woff2$/,
+  /^source-serif-4-latin-ext-600-normal-.*\.woff2$/,
+  /^ibm-plex-mono-latin-ext-400-normal-.*\.woff2$/,
+];
+
 type Server = typeof import("../src/entry-server.tsx");
 
 /** Replaces a placeholder that must occur exactly once; a changed template fails the build. */
@@ -33,17 +40,23 @@ const template = await readFile(join(DIST, "index.html"), "utf8");
 const themeBoot = await readFile("src/theme-boot.js", "utf8");
 const themeBootHash = `sha256-${createHash("sha256").update(themeBoot).digest("base64")}`;
 const assets = await readdir(join(DIST, "assets"));
-const preloads = PRELOADED_FONTS.map((pattern) => {
-  const file = assets.find((name) => pattern.test(name));
-  if (!file) throw new Error(`No built font matches ${String(pattern)}`);
-  return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`;
-}).join("");
+function fontPreloads(patterns: readonly RegExp[]): string {
+  return patterns
+    .map((pattern) => {
+      const file = assets.find((name) => pattern.test(name));
+      if (!file) throw new Error(`No built font matches ${String(pattern)}`);
+      return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`;
+    })
+    .join("");
+}
+const preloads = fontPreloads(PRELOADED_FONTS);
+const preloadsTr = preloads + fontPreloads(PRELOADED_FONTS_TR);
 
 for (const page of server.renderPages()) {
   let html = fill(template, '<html lang="en">', `<html lang="${page.lang}">`);
   html = fill(html, "<!--security-->", server.securityTags(themeBootHash));
   html = fill(html, "<!--theme-boot-->", `<script>${themeBoot}</script>`);
-  html = fill(html, "<!--head-->", page.head + preloads);
+  html = fill(html, "<!--head-->", page.head + (page.lang === "tr" ? preloadsTr : preloads));
   html = fill(html, "<!--app-->", page.body);
   const file = page.path.endsWith(".html")
     ? join(DIST, page.path)

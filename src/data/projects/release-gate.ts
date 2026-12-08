@@ -14,11 +14,17 @@ export const releaseGate: Project = {
   hook: {
     en: "Most release gates force pass or fail. Mine knows when an eval is too small to tell.",
     de: "Die meisten Release-Gates kennen nur Ja oder Nein. Meins sagt auch: nicht entscheidbar.",
+    tr: "Çoğu release gate geçer veya kalır der. Benimki bir eval karar vermek için fazla küçükse bunu söylüyor.",
   },
-  badge: { en: "ship / hold / ?", de: "freigeben / stopp / ?" },
+  badge: {
+    en: "ship / hold / ?",
+    de: "freigeben / stopp / ?",
+    tr: "yayınla / beklet / ?",
+  },
   summary: {
     en: "Ship, hold or cannot tell for a model release, with the statistics behind each answer. FastAPI and React, {134 tests|ci} in CI.",
     de: "Freigeben, zurückhalten oder „nicht entscheidbar“ für ein Modell-Release, mit der Statistik hinter jeder Antwort. FastAPI und React, {134 Tests|ci} in der CI.",
+    tr: "Bir model release'i için yayınla, beklet veya karar verilemez sonucu ve her yanıtın arkasındaki istatistik. FastAPI ve React, CI'da {134 test|ci}.",
   },
   question:
     "May this candidate model replace the current release, and if not, why? And what should the answer be when the benchmark cannot tell?",
@@ -75,9 +81,14 @@ export const releaseGate: Project = {
     title: {
       en: "Lost and gained against f16, and the decision",
       de: "Verloren und gewonnen gegenüber f16, und die Entscheidung",
+      tr: "f16'ya karşı kaybedilen ve kazanılan sorular ile karar",
     },
-    unit: { en: "questions", de: "Fragen" },
-    legend: { en: ["lost", "gained"], de: ["verloren", "gewonnen"] },
+    unit: { en: "questions", de: "Fragen", tr: "soru" },
+    legend: {
+      en: ["lost", "gained"],
+      de: ["verloren", "gewonnen"],
+      tr: ["kaybedilen", "kazanılan"],
+    },
     data: [
       { name: "q8_0 ship", left: 6, right: 5, source: "q8Data" },
       { name: "q5_k_m cannot tell", left: 14, right: 20, source: "q5Data" },

@@ -3,15 +3,17 @@
 
 import type { Lang } from "../data/types.ts";
 
-/** English groups thousands with "," and uses "." for decimals; German does the opposite. */
+/** English groups thousands with "," and uses "." for decimals; German and Turkish do the opposite. */
 const NUMBER: Readonly<Record<Lang, RegExp>> = {
   en: /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?(?:e-?\d+)?/g,
   de: /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?(?:e-?\d+)?/g,
+  tr: /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?(?:e-?\d+)?/g,
 };
 
 const SEPARATORS: Readonly<Record<Lang, { group: string; decimal: string }>> = {
   en: { group: ",", decimal: "." },
   de: { group: ".", decimal: "," },
+  tr: { group: ".", decimal: "," },
 };
 
 function toNumber(token: string, lang: Lang): number {

@@ -13,9 +13,9 @@ export function App({ route }: { route: Route }) {
     case "home":
       return <Home lang={route.lang} />;
     case "project":
-      return <ProjectPage slug={route.slug} />;
+      return <ProjectPage slug={route.slug} lang={route.lang} />;
     case "note":
-      return <NotePage slug={route.slug} />;
+      return <NotePage slug={route.slug} lang={route.lang} />;
     case "alias":
       return <AliasPage slug={route.slug} />;
     case "notFound":

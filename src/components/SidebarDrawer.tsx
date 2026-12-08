@@ -16,7 +16,7 @@ interface NavItem {
 
 function itemsFor(lang: Lang): readonly NavItem[] {
   const t = STRINGS[lang];
-  const home = lang === "de" ? "/de/" : "/";
+  const home = lang === "en" ? "/" : `/${lang}/`;
   const hasLiveDemos = DEMOS.some((demo) => demo.live);
   const items: NavItem[] = [
     { id: "home", label: t.home, href: home },
@@ -48,7 +48,8 @@ function itemsFor(lang: Lang): readonly NavItem[] {
 function detectActiveId(items: readonly NavItem[]): string {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname;
-  if (path.startsWith("/projects/")) return "projects";
+  if (path.startsWith("/projects/") || path.startsWith("/tr/projects/")) return "projects";
+  if (path.startsWith("/notes/") || path.startsWith("/tr/notes/")) return "article";
 
   let current = "home";
   for (const item of items) {
@@ -73,7 +74,7 @@ interface Props {
  */
 export function SidebarDrawer({ lang, onClose }: Props) {
   const t = STRINGS[lang];
-  const home = lang === "de" ? "/de/" : "/";
+  const home = lang === "en" ? "/" : `/${lang}/`;
   const dialog = useRef<HTMLDialogElement>(null);
   const items = useMemo(() => itemsFor(lang), [lang]);
   const [activeId] = useState(() => detectActiveId(items));

@@ -14,11 +14,13 @@ export const tableAwareChunking: Project = {
   hook: {
     en: "Keeping table headers intact adds 11.7 recall@5 points at 128 tokens, against fixed windows.",
     de: "Ganze Tabellenköpfe bringen plus 11,7 recall@5-Punkte bei 128 Tokens, gegenüber festen Fenstern.",
+    tr: "Tablo başlıklarını bütün tutmak, 128 token'da sabit pencerelere kıyasla 11,7 recall@5 puanı kazandırıyor.",
   },
-  badge: { en: "+11.7 at 128 tokens", de: "+11,7 bei 128 Tokens" },
+  badge: { en: "+11.7 at 128 tokens", de: "+11,7 bei 128 Tokens", tr: "128 token'da +11,7" },
   summary: {
     en: "Keeping tables whole when chunking finds the evidence more often: {+11.7|cmp} recall@5 points at {128 tokens|cmp} against fixed windows, on {1,147|cmp} FinQA questions. Against a recursive splitter the gain at that size is {+3.3|cmp}.",
     de: "Tabellen beim Chunking ganz zu lassen findet die Belege öfter: {+11,7|cmp} Punkte recall@5 bei {128 Tokens|cmp} gegenüber festen Fenstern, auf {1.147|cmp} FinQA-Fragen. Gegenüber einem rekursiven Splitter beträgt der Gewinn bei dieser Größe {+3,3|cmp}.",
+    tr: "Chunking sırasında tabloları bütün tutmak kanıtı daha sık buluyor: {1.147|cmp} FinQA sorusunda sabit pencerelere kıyasla {128 token'da|cmp} {+11,7|cmp} recall@5 puanı. Özyinelemeli bölücüye karşı bu boyuttaki kazanç {+3,3|cmp}.",
   },
   question:
     "Does a chunker that keeps tables whole find the evidence for a question more often than one that cuts by length, at the same size budget and with the same embedding model?",
@@ -75,13 +77,21 @@ export const tableAwareChunking: Project = {
     title: {
       en: "Gain in evidence recall@5, with the 95 % interval",
       de: "Gewinn bei evidence recall@5, mit 95-%-Intervall",
+      tr: "Kanıt recall@5 kazancı, %95 güven aralığıyla",
     },
-    unit: { en: "points", de: "Punkte" },
+    unit: { en: "points", de: "Punkte", tr: "puan" },
     scale: "linear",
-    reference: { value: 0, label: { en: "no difference", de: "kein Unterschied" } },
+    reference: {
+      value: 0,
+      label: { en: "no difference", de: "kein Unterschied", tr: "fark yok" },
+    },
     data: [
       {
-        name: { en: "vs fixed, 256 tokens", de: "vs. fest, 256 Tokens" },
+        name: {
+          en: "vs fixed, 256 tokens",
+          de: "vs. fest, 256 Tokens",
+          tr: "sabit pencereye karşı, 256 token",
+        },
         value: 9.3,
         low: 5.7,
         high: 13.0,
@@ -89,7 +99,11 @@ export const tableAwareChunking: Project = {
         source: "cmp",
       },
       {
-        name: { en: "vs fixed, 128 tokens", de: "vs. fest, 128 Tokens" },
+        name: {
+          en: "vs fixed, 128 tokens",
+          de: "vs. fest, 128 Tokens",
+          tr: "sabit pencereye karşı, 128 token",
+        },
         value: 11.7,
         low: 8.1,
         high: 15.3,
@@ -97,7 +111,11 @@ export const tableAwareChunking: Project = {
         source: "cmp",
       },
       {
-        name: { en: "vs recursive, 256 tokens", de: "vs. rekursiv, 256 Tokens" },
+        name: {
+          en: "vs recursive, 256 tokens",
+          de: "vs. rekursiv, 256 Tokens",
+          tr: "özyinelemeliye karşı, 256 token",
+        },
         value: 1.2,
         low: -0.6,
         high: 3.1,
@@ -105,7 +123,11 @@ export const tableAwareChunking: Project = {
         source: "cmp",
       },
       {
-        name: { en: "vs recursive, 128 tokens", de: "vs. rekursiv, 128 Tokens" },
+        name: {
+          en: "vs recursive, 128 tokens",
+          de: "vs. rekursiv, 128 Tokens",
+          tr: "özyinelemeliye karşı, 128 token",
+        },
         value: 3.3,
         low: 1.6,
         high: 5.0,
