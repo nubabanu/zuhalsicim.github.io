@@ -165,7 +165,7 @@ const html = `<!doctype html>
           <div class="metric metric-ok">● Upstream OSS</div>
           <div class="desc"><span class="mono-inline">SciPy · PhiFlow (TUM) · solver-benchmark · ClickHouse · NVIDIA/warp</span></div>
           <div class="metric">Physics &amp; Solvers</div>
-          <div class="desc">2D lattice-Boltzmann fluid solver on Warp and WebGPU, float32 climate stencil analysis, and a conservation-gated neural thermal surrogate.</div>
+          <div class="desc">2D lattice-Boltzmann fluid solver on Warp and WebGPU, float32 diffusion stencil analysis, and a physics-gated neural thermal surrogate.</div>
           <div class="metric">Formal &amp; Security</div>
           <div class="desc">Constructive Lean 4 proofs paired with a bit-parallel Rust engine, plus PostgreSQL row-level security and schema-grounded tool pipelines.</div>
           <div class="metric">Production &amp; Bio</div>

@@ -12,13 +12,13 @@ export const specDecodeUnderLoad: Project = {
   area: "llm",
   commit,
   hook: {
-    en: "Speculative decoding doubles idle GPU speed, then flips into a slowdown past 112 requests.",
-    de: "Spekulatives Dekodieren verdoppelt den Leerlauf-Speed und bremst ab 112 Anfragen aus.",
+    en: "BF16 EAGLE-3 with 3 draft tokens slows past about 112 requests on MT-Bench. One draft token still wins at 128.",
+    de: "BF16-EAGLE-3 mit 3 Entwurfs-Tokens bremst auf MT-Bench ab etwa 112 Anfragen. Ein Entwurfs-Token gewinnt noch bei 128.",
   },
-  badge: { en: "breaks past 112", de: "kippt ab 112" },
+  badge: { en: "MT-Bench, 3 drafts, ~112", de: "MT-Bench, 3 Entwürfe, ~112" },
   summary: {
-    en: "When speculative decoding stops paying under vLLM load on an A100: EAGLE-3 doubles single-stream speed ({2.03 times|tables}) and stays ahead to {112|tables} requests in flight, while a standalone Qwen3-0.6B draft model slows every run.",
-    de: "Wann sich spekulatives Dekodieren unter vLLM-Last auf einer A100 nicht mehr lohnt: EAGLE-3 verdoppelt den Einzelstrom ({2,03-mal|tables}) und bleibt bis {112|tables} parallele Anfragen schneller, während ein eigenständiges Qwen3-0.6B-Draft-Modell jeden Lauf bremst.",
+    en: "When speculative decoding stops paying under vLLM load on an A100: BF16 EAGLE-3 with {3|tables} draft tokens doubles single-stream speed on MT-Bench ({2.03 times|tables}) and stays ahead until about {112|tables} requests in flight. With {1|tables} draft token it still wins at {128|tables}. A standalone Qwen3-0.6B draft model slows every run.",
+    de: "Wann sich spekulatives Dekodieren unter vLLM-Last auf einer A100 nicht mehr lohnt: BF16-EAGLE-3 mit {3|tables} Entwurfs-Tokens verdoppelt auf MT-Bench den Einzelstrom ({2,03-mal|tables}) und bleibt bis etwa {112|tables} parallele Anfragen schneller. Mit {1|tables} Entwurfs-Token gewinnt es noch bei {128|tables}. Ein eigenständiges Qwen3-0.6B-Draft-Modell bremst jeden Lauf.",
   },
   question:
     "Speculative decoding speeds up one request on an idle GPU, where checking draft tokens is nearly free. Under concurrent vLLM load, rejected guesses take compute from other requests: at what concurrency does each drafter stop paying, and does speculation change greedy answers?",

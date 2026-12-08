@@ -14,8 +14,8 @@ export const tunnelTaught: Project = {
   liveUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
   liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal" },
   hook: {
-    en: "Put 23 AI models in a real wind tunnel. Most got lucky once, then fell apart.",
-    de: "23 KI-Modelle im echten Windkanal. Die meisten hatten einmal Glück und brachen dann ein.",
+    en: "A 2D wind tunnel scored 23 designers, including blind random search. Most models got lucky once, then fell apart.",
+    de: "Ein 2D-Windkanal bewertete 23 Designer, darunter blinde Zufallssuche. Die meisten Modelle hatten einmal Glück und brachen dann ein.",
   },
   badge: { en: "drag 1.519 → 1.104", de: "Widerstand 1,519 → 1,104" },
   summary: {
@@ -40,7 +40,7 @@ export const tunnelTaught: Project = {
     {
       label: "Solver validation",
       detail:
-        "Validated against the Schaefer and Turek cylinder-in-a-channel benchmark in both steady low-Reynolds and vortex-shedding regimes, cross-checked between Python/NVIDIA Warp and browser WebGPU, and fuzzed with Hypothesis ({10,000|commit} generated inputs per rule).",
+        "Compared with the Schaefer and Turek cylinder-in-a-channel benchmark in both steady low-Reynolds and vortex-shedding regimes, cross-checked between Python/NVIDIA Warp and browser WebGPU, and fuzzed with Hypothesis ({10,000|commit} generated inputs per rule).",
     },
     {
       label: "Repeat & optimiser checks",
@@ -56,6 +56,7 @@ export const tunnelTaught: Project = {
     "Throughput: {746 million|referee} cell updates per second on a laptop RTX 3050 ({27 times|referee} CPU) and {2,455 million|refereeT4} cell updates per second on a Tesla T4 in batches of {16|refereeT4}.",
   ],
   limits: [
+    "Steady cylinder drag and peak drag sit just above the Schaefer and Turek bands cited in the repository. Lift, peak lift, and the Strouhal number fall inside those bands.",
     "One aerodynamic task and at most five attempts per model route; tall outlines spanning nearly the full build box destabilised the coarse practice run in {94 of 623|board} answers.",
     "The five routes into the exam (provider endpoints, Kaggle, desktop agent files and chat app) give designers different thinking budgets, so each row ranks a model as served by that route.",
   ],

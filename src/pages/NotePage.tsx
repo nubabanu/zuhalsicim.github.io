@@ -29,7 +29,7 @@ const CASES: readonly BugCase[] = [
   },
   {
     id: "float32-stencil",
-    heading: "2. A climate stencil where float32 dropped most small updates",
+    heading: "2. A diffusion stencil where float32 dropped most small updates",
     where: "zuhalsicim/mixed-precision-stencils",
     href: "https://github.com/zuhalsicim/mixed-precision-stencils",
     status: "Measured study",
@@ -40,14 +40,14 @@ const CASES: readonly BugCase[] = [
   },
   {
     id: "cooling-surrogate",
-    heading: "3. A quantized surrogate passing error metrics while breaking heat conservation",
+    heading: "3. A quantized surrogate passing accuracy gates while failing other physics checks",
     where: "zuhalsicim/cooling-surrogate",
     href: "https://github.com/zuhalsicim/cooling-surrogate",
     status: "Measured study",
     mechanism:
-      "After post-training quantization, a neural thermal surrogate still looked accurate under standard mean absolute error on held-out plates. Checking energy balance across boundary fluxes told a different story: the quantized predictions violated physical conservation laws on geometries where pointwise error stayed low.",
+      "The int8 copy of a one-dimensional mould-cooling surrogate passed its accuracy gates and still failed a physics check on 749 of 1,000 test cases. 677 of those put the coolest point away from the wall face, and 272 left the temperature bounds. Energy balance failed 6 times, so the block is not mainly a conservation failure.",
     lesson:
-      "Aggregate error metrics reward being close on average. A physics gate that checks conservation laws before accepting a model catches failures that pointwise loss functions miss.",
+      "Aggregate error metrics reward being close on average. A physics gate that checks several invariants, not only energy balance, catches failures that pointwise loss functions miss.",
   },
   {
     id: "diffrax-sliver",
@@ -115,7 +115,7 @@ function SilentNumericalBugsNote() {
           <h2 id="pattern">The shared failure mode</h2>
           <p>
             Over the past few months I ran into the same pattern across six different codebases: a
-            fluid solver, a climate stencil, a thermal surrogate, an ODE step-size controller, a
+            fluid solver, a diffusion stencil, a thermal surrogate, an ODE step-size controller, a
             mass-spectrometry data loader, and an audio request converter. None of them raised an
             exception on the failing input. Each one quietly degraded an order of accuracy, a
             conservation law, a data join, or bit depth while keeping its output syntactically

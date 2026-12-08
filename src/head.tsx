@@ -155,7 +155,7 @@ function metaFor(route: Route): PageMeta {
         ? {
             title: "Six bugs where the code returned a plausible number | Zuhal Karadavut",
             description:
-              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a climate stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
             lang: "en",
             index: true,
             jsonLd: {

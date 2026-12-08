@@ -12,18 +12,18 @@ export const gpuFleetScheduling: Project = {
   area: "science",
   commit,
   hook: {
-    en: "Benchmarks promised 53 % faster GPU scheduling. Alibaba's real cluster jobs showed 6.7 %.",
-    de: "Benchmarks versprachen 53 % schnelleres GPU-Scheduling. Alibabas echte Jobs zeigten 6,7 %.",
+    en: "Benchmark speeds show a 53 % scheduling gain. The 6.7 % figure is a sensitivity case, not the Alibaba trace.",
+    de: "Benchmark-Geschwindigkeiten zeigen 53 % Scheduling-Gewinn. Die 6,7 % sind ein Sensitivitätsfall, nicht der Alibaba-Trace.",
   },
-  badge: { en: "53 % → 6.7 %", de: "53 % → 6,7 %" },
+  badge: { en: "53 % benchmark, 6.7 % scaled", de: "53 % Benchmark, 6,7 % skaliert" },
   summary: {
-    en: "Replaying Alibaba's GPU cluster trace in a simulator first checked against queueing theory: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} at benchmark GPU speeds, a few percent at the speeds the trace's own repeated jobs show.",
-    de: "Replay des GPU-Cluster-Traces von Alibaba in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit bei Benchmark-Geschwindigkeiten um {53 %|main}, bei den Geschwindigkeiten, die wiederholte Jobs im Trace selbst zeigen, um wenige Prozent.",
+    en: "Replaying Alibaba's GPU cluster trace in a simulator first checked against queueing theory: a scheduler that knows the GPU type cuts mean job completion time by {53 %|main} at benchmark GPU speeds, and by {6.7 %|sensitivity} when every benchmark speed gap is raised to the power {0.1|sensitivity}. That power is still slightly above the fit to the trace's own repeated jobs ({-0.12|calibration}).",
+    de: "Replay des GPU-Cluster-Traces von Alibaba in einem Simulator, den ich zuerst gegen die Warteschlangentheorie geprüft habe: Ein Scheduler, der den GPU-Typ kennt, senkt die mittlere Job-Durchlaufzeit bei Benchmark-Geschwindigkeiten um {53 %|main} und um {6,7 %|sensitivity}, wenn jeder Benchmark-Abstand in die Potenz {0,1|sensitivity} gehoben wird. Diese Potenz liegt noch leicht über dem Fit an die wiederholten Jobs des Traces ({-0,12|calibration}).",
   },
   question:
     "On a fleet that mixes old and new GPUs, how much sooner do jobs finish when the scheduler knows which job runs best on which GPU type?",
   answer:
-    "Under benchmark GPU speedups, type-aware placement cuts mean job completion time roughly in half, driven by placing jobs on faster free GPUs rather than shorter queues. Checking the Alibaba trace's own repeated jobs tells a different story: jobs run on both older and newer GPUs barely sped up, shrinking the realistic scheduling gain to a few percent.",
+    "Under benchmark GPU speedups, type-aware placement cuts mean job completion time roughly in half, driven by placing jobs on faster free GPUs rather than shorter queues. The trace's own repeated jobs barely sped up on a newer GPU. The {6.7 %|sensitivity} figure is that comparison with every benchmark gap raised to the power {0.1|sensitivity}, still slightly above the fitted power, not a gain the trace itself measured.",
   analysis: [
     {
       label: "Cluster trace & fleet",
